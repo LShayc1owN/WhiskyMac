@@ -38,6 +38,8 @@
 	<string>Über diese App</string>
 	<key>Accent color</key>
 	<string>Akzentfarbe</string>
+	<key>Accent light and dark variants</key>
+	<string>Helle und dunkle Akzentvariante</string>
 	<key>Accessibility</key>
 	<string>Bedienungshilfen</string>
 	<key>Accessibility access is needed to check sharing toolbars. Content is hidden as a precaution.</key>
@@ -94,6 +96,10 @@
 	<string>Diese App war beim Erfassen im Vordergrund. Die Herkunft des Eintrags ist nicht bestätigt.</string>
 	<key>Applies when you turn on privacy protection and set Hover to Preview. Blur softens the edge of the visible area. Screen recordings can capture that area. Protection triggered by detection keeps all content hidden.</key>
 	<string>Gilt, wenn du den Privatsphärenschutz einschaltest und „Vorschau“ fürs Verweilen auswählst. Die Unschärfe macht den Rand des sichtbaren Bereichs weicher. Bildschirmaufnahmen können diesen Bereich erfassen. Wenn die Erkennung den Schutz auslöst, bleibt alles ausgeblendet.</string>
+	<key>Apply a flavor theme</key>
+	<string>Geschmacksthema anwenden</string>
+	<key>Apply a matching icon and accent, then adjust either one separately.</key>
+	<string>Wähle ein passendes Symbol mit Akzentfarbe. Beide lassen sich einzeln ändern.</string>
 	<key>Apply interface font size to plain text</key>
 	<string>Oberflächenschriftgröße auf reinen Text anwenden</string>
 	<key>Automatic detection covers only supported Zoom and Teams screen sharing sessions.</key>
@@ -120,6 +126,8 @@
 	<string>Beta- und stabile Versionen</string>
 	<key>Beta only</key>
 	<string>Nur Beta-Versionen</string>
+	<key>Blossom</key>
+	<string>Orangenblüte und Malz</string>
 	<key>Blue tag</key>
 	<string>Blaues Tag</string>
 	<key>By line</key>
@@ -128,6 +136,8 @@
 	<string>Nach Absatz</string>
 	<key>By separator</key>
 	<string>Nach Trennzeichen</string>
+	<key>Cacao</key>
+	<string>Kakao und Eiche</string>
 	<key>Cancel</key>
 	<string>Abbrechen</string>
 	<key>Card group</key>
@@ -168,6 +178,8 @@
 	<string>Original oder aufgeteilte Abschnitte wählen</string>
 	<key>Choose what clicking or hovering over a clipboard card does.</key>
 	<string>Lege fest, was beim Klicken auf eine Karte oder beim Verweilen darüber passiert.</string>
+	<key>Citrus</key>
+	<string>Zitrus</string>
 	<key>Clear Unpinned Items</key>
 	<string>Nicht angeheftete Einträge löschen</string>
 	<key>Clear the search</key>
@@ -192,6 +204,8 @@
 	<string>Zwischenablagekarten</string>
 	<key>Close the panel</key>
 	<string>Zwischenablagefenster schließen</string>
+	<key>Coastal Peat</key>
+	<string>Küstentorf</string>
 	<key>Collapse apps</key>
 	<string>Weniger Apps anzeigen</string>
 	<key>Collapsed</key>
@@ -354,6 +368,10 @@
 	<string>Sichtbare Inhalte genauer festlegen</string>
 	<key>First card</key>
 	<string>Erste Karte</string>
+	<key>Flavor color</key>
+	<string>Geschmacksfarbe</string>
+	<key>Flavor themes</key>
+	<string>Geschmacksthemen</string>
 	<key>Focus a field in the destination app and check Accessibility. You can also copy the card and press ⌘V.</key>
 	<string>Wähle ein Feld in der Ziel-App und prüfe die Bedienungshilfen. Alternativ kannst du die Karte kopieren und ⌘V drücken.</string>
 	<key>Focus the row above</key>
@@ -414,6 +432,8 @@
 	<string>Maximale Eintragszahl</string>
 	<key>History shortcut</key>
 	<string>Verlauf-Kurzbefehl</string>
+	<key>Honey</key>
+	<string>Honig und Vanille</string>
 	<key>Hover after a short delay</key>
 	<string>Nach kurzem Verweilen</string>
 	<key>Hover delay (seconds)</key>
@@ -428,6 +448,8 @@
 	<string>So behandelt WhiskyMac vertrauliche Einträge</string>
 	<key>Human contributors</key>
 	<string>Menschliche Mitwirkende</string>
+	<key>Icon light and dark variants</key>
+	<string>Helle und dunkle Symbolvariante</string>
 	<key>Illustration: pin useful cards and arrange a paste stack.</key>
 	<string>Abbildung von angehefteten Karten und einer sortierten Einfügefolge.</string>
 	<key>Illustration: the menu bar opens a searchable row of clipboard cards.</key>
@@ -614,6 +636,8 @@
 	<string>Optional. Aktiviere WhiskyMac unter „Bedienungshilfen“, um direkt einzufügen. Du kannst auch eine Karte kopieren und ⌘V drücken.</string>
 	<key>Orange tag</key>
 	<string>Oranges Tag</string>
+	<key>Orchard</key>
+	<string>Apfel und Birne</string>
 	<key>Original Whisk on GitHub</key>
 	<string>Originalprojekt Whisk auf GitHub</string>
 	<key>Original text</key>
@@ -898,6 +922,8 @@
 	<string>Einstellungen…</string>
 	<key>Sharing toolbar detected. Content is hidden.</key>
 	<string>Freigabe-Symbolleiste erkannt. Der Inhalt ist ausgeblendet.</string>
+	<key>Sherry</key>
+	<string>Sherryfass</string>
 	<key>Shortcuts</key>
 	<string>Kurzbefehle</string>
 	<key>Shortcuts reset</key>

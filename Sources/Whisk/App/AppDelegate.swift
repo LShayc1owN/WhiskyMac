@@ -52,6 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var sharingMonitor: SharingMonitor?
     private var windowObserver: NSObjectProtocol?
     private var colorObserver: NSObjectProtocol?
+    private var systemAppearanceObserver: NSKeyValueObservation?
     private var sessionObservers: [NSObjectProtocol] = []
 
     init(
@@ -81,6 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppLocalization.language = appearance.language.code
+        appearance.updateSystemTone(AppearanceMode.systemColorScheme == .dark ? .dark : .light)
         AppAccent.color = appearance.nsAccent
         appearance.changed = { [weak self] in self?.applyAppearance() }
         applicationIcon.apply(appearance.resolvedApplicationIcon())
@@ -102,6 +104,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         colorObserver = MainRunLoop.observe(NSColor.systemColorsDidChangeNotification) { [weak self] _ in
             self?.applyAppearance(forceColor: true)
+        }
+        // The application inherits the system appearance. Individual windows keep their own preferences.
+        systemAppearanceObserver = NSApp.observe(\.effectiveAppearance, options: [.new]) { [weak self] _, _ in
+            Task { @MainActor [weak self] in
+                self?.appearance.updateSystemTone(AppearanceMode.systemColorScheme == .dark ? .dark : .light)
+            }
         }
         updateDockIcon()
         let opened = openStore()
@@ -946,6 +954,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         if let windowObserver { NotificationCenter.default.removeObserver(windowObserver) }
         if let colorObserver { NotificationCenter.default.removeObserver(colorObserver) }
+        systemAppearanceObserver?.invalidate()
+        systemAppearanceObserver = nil
         appearance.changed = nil
         sharingMonitor?.stop()
         stateStore?.sensitiveSession.clear()

@@ -1,36 +1,32 @@
-# App icon selection
+# App icons and flavor themes
 
-The General > Menu bar and Dock settings provide an app-icon preference and a
-restore-default action on both macOS 15 and macOS 26 UI implementations.
-Only the approved bundled default is available in this release. The menu is
-disabled while it contains only that option; no design candidates or test icons
-are shipped or advertised.
+Settings → Appearance → Flavor themes applies the matching Dock icon and
+accent. Applying a preset sets both to follow macOS Light and Dark appearance.
+The icon picker can then select any flavor or the default artwork, and its
+variant has an independent Light, Dark, or Follow System setting. The accent
+picker under Display and theme colors can use a flavor, a custom color, or the
+system accent. A flavor accent has its own variant setting. Neither control
+changes the Settings window or clipboard appearance preferences.
 
-`ApplicationIconCatalog.approved` is the explicit allowlist. An alternative may
-be registered only after its design has been approved, exported to a multi-size
-macOS ICNS, and added to the resource bundle. Keep its editable vector source
-separately. The catalog never scans the filesystem, loads user-supplied paths,
-or treats the menu-bar SF Symbol assets as application artwork.
+| Flavor | Light accent | Dark accent |
+| --- | --- | --- |
+| Citrus | `#9B5C12` | `#F5CC64` |
+| Orchard | `#4C671F` | `#C8D678` |
+| Honey | `#875A16` | `#EDB455` |
+| Sherry | `#923C34` | `#F19A7F` |
+| Coastal Peat | `#32645E` | `#8EC6BA` |
+| Cacao | `#764735` | `#D7A281` |
+| Blossom | `#964E61` | `#F1A8B9` |
 
-The `applicationIconID` preference is restored at startup. Missing or unknown
-resources fall back to the bundled default and repair the saved ID. Resetting
-the preference passes nil to `NSApplication.applicationIconImage`, restoring the
-bundle icon. The app package and its signature are never modified.
+The standard Light and Dark artwork from the WhiskyMac flavor family is
+included. Editable SVG masters are in `Assets/AppIconFlavors`. The normal and
+Retina ICNS representations are in `Sources/Whisk/Resources`. The catalog
+explicitly registers the bundled filenames. Missing resources fall back to the
+bundled default.
 
-## System visibility
+AppKit applies alternate icons to the running application's Dock tile. The
+bundled icon remains in the signed app and is used by Finder. To reset the Dock
+tile, the app passes nil to `NSApplication.applicationIconImage`. AppKit's
+effective application appearance drives the automatic variants.
 
-Apple's public AppKit API changes the running application's Dock tile. The app
-reapplies a saved choice each launch. Finder, LaunchServices registration,
-Spotlight, and a pinned Dock tile while the app is not running may continue to
-show the icon from `CFBundleIconFile`. This feature does not claim to replace
-those system icons. It uses the same supported AppKit behavior on macOS 15 and
-26; no newer alternate-icon API or private cache invalidation is required.
-
-Reference: [Apple NSApplication.applicationIconImage](https://developer.apple.com/documentation/appkit/nsapplication/applicationiconimage).
-
-## Verification
-
-`ApplicationIconTests` uses in-memory fixtures confined to the test target to
-verify selection, restart restoration, reset, unavailable resources, live removal,
-preference-domain isolation, idempotent application, and the default-only release
-allowlist. No test icon or unapproved design is added to production resources.
+[Apple AppKit documentation](https://developer.apple.com/documentation/appkit/nsapplication/applicationiconimage)

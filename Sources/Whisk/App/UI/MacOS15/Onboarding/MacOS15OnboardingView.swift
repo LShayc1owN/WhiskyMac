@@ -609,7 +609,9 @@ struct MacOS15OnboardingView: View {
                     localized("Clipboard appearance"), options: AppearanceMode.allCases,
                     selection: $appearance.clipboardAppearance, label: \.label)
                 optionMenu(
-                    localized("Accent color"), options: AccentMode.allCases, selection: $appearance.accentMode
+                    localized("Accent color"),
+                    options: appearance.accentMode == .flavor ? AccentMode.allCases : [.system, .custom],
+                    selection: $appearance.accentMode
                 ) {
                     $0.label
                 }

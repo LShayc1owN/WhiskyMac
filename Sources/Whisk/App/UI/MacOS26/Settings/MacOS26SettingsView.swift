@@ -75,6 +75,8 @@ struct MacOS26SettingsView: View {
         SettingsSearchContext(
             isProtected: privacy.isProtected, checksForUpdates: distribution.checksForUpdates,
             customAccent: appearance.accentMode == .custom,
+            flavorAccent: appearance.accentMode == .flavor,
+            flavorIcon: appearance.applicationIconID != ApplicationIconChoice.bundledDefault.id,
             normalHover: general.interactions.hover == .preview,
             privacyHover: general.privacyInteractions.hover == .preview,
             automaticProtection: privacy.automaticEnabled, vimEnabled: general.vimNavigation,

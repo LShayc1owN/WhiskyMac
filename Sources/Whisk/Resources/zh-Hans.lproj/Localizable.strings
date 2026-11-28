@@ -38,6 +38,8 @@
 	<string>关于此 App</string>
 	<key>Accent color</key>
 	<string>强调色</string>
+	<key>Accent light and dark variants</key>
+	<string>强调色深浅色</string>
 	<key>Accessibility</key>
 	<string>辅助功能</string>
 	<key>Accessibility access is needed to check sharing toolbars. Content is hidden as a precaution.</key>
@@ -96,6 +98,10 @@
 	<string>捕获时此 Mac 上的前台应用，实际来源未经验证。</string>
 	<key>Applies when you turn on privacy protection and set Hover to Preview. Blur softens the edge of the visible area. Screen recordings can capture that area. Protection triggered by detection keeps all content hidden.</key>
 	<string>开启隐私保护并将悬停操作设为「预览」时生效。模糊会柔化显示区域的边缘，露出的内容可能出现在录屏中。自动识别触发保护时，内容会全部隐藏。</string>
+	<key>Apply a flavor theme</key>
+	<string>应用风味主题</string>
+	<key>Apply a matching icon and accent, then adjust either one separately.</key>
+	<string>一键应用配套的图标和强调色，两项也可分别调整。</string>
 	<key>Apply interface font size to plain text</key>
 	<string>将界面字号应用到纯文本</string>
 	<key>Automatic detection covers only supported Zoom and Teams screen sharing sessions.</key>
@@ -122,6 +128,8 @@
 	<string>Beta 和 Release</string>
 	<key>Beta only</key>
 	<string>仅 Beta</string>
+	<key>Blossom</key>
+	<string>橙花麦芽</string>
 	<key>Blue tag</key>
 	<string>蓝色标签</string>
 	<key>By line</key>
@@ -130,6 +138,8 @@
 	<string>按段落</string>
 	<key>By separator</key>
 	<string>按分隔符</string>
+	<key>Cacao</key>
+	<string>黑巧橡木</string>
 	<key>Cancel</key>
 	<string>取消</string>
 	<key>Card group</key>
@@ -170,6 +180,8 @@
 	<string>选择原文或子项</string>
 	<key>Choose what clicking or hovering over a clipboard card does.</key>
 	<string>定义单击、双击、右键和悬停卡片时的行为。</string>
+	<key>Citrus</key>
+	<string>经典柑橘</string>
 	<key>Clear Unpinned Items</key>
 	<string>清除未置顶项目</string>
 	<key>Clear the search</key>
@@ -194,6 +206,8 @@
 	<string>剪贴板卡片</string>
 	<key>Close the panel</key>
 	<string>关闭面板</string>
+	<key>Coastal Peat</key>
+	<string>泥煤海风</string>
 	<key>Collapse apps</key>
 	<string>收起应用</string>
 	<key>Collapsed</key>
@@ -356,6 +370,10 @@
 	<string>进一步调整可见内容</string>
 	<key>First card</key>
 	<string>第一张卡片</string>
+	<key>Flavor color</key>
+	<string>风味配色</string>
+	<key>Flavor themes</key>
+	<string>风味主题</string>
 	<key>Focus a field in the destination app and check Accessibility. You can also copy the card and press ⌘V.</key>
 	<string>先选中目标应用的输入框，再检查辅助功能权限。也可以拷贝卡片后按 ⌘V。</string>
 	<key>Focus the row above</key>
@@ -416,6 +434,8 @@
 	<string>历史记录容量</string>
 	<key>History shortcut</key>
 	<string>历史面板快捷键</string>
+	<key>Honey</key>
+	<string>蜂蜜香草</string>
 	<key>Hover after a short delay</key>
 	<string>悬停片刻后</string>
 	<key>Hover delay (seconds)</key>
@@ -430,6 +450,8 @@
 	<string>敏感访问如何处理拷贝</string>
 	<key>Human contributors</key>
 	<string>人工翻译</string>
+	<key>Icon light and dark variants</key>
+	<string>图标深浅色</string>
 	<key>Illustration: pin useful cards and arrange a paste stack.</key>
 	<string>示意图：固定常用卡片，并按顺序加入粘贴队列。</string>
 	<key>Illustration: the menu bar opens a searchable row of clipboard cards.</key>
@@ -616,6 +638,8 @@
 	<string>可选。开启「辅助功能」里的 WhiskyMac 后就能直接粘贴。也可以先拷贝卡片，再按 ⌘V。</string>
 	<key>Orange tag</key>
 	<string>橙色标签</string>
+	<key>Orchard</key>
+	<string>苹果梨</string>
 	<key>Original Whisk on GitHub</key>
 	<string>原项目 Whisk GitHub 仓库</string>
 	<key>Original text</key>
@@ -900,6 +924,8 @@
 	<string>设置…</string>
 	<key>Sharing toolbar detected. Content is hidden.</key>
 	<string>检测到共享工具栏，内容已遮盖。</string>
+	<key>Sherry</key>
+	<string>雪莉桶</string>
 	<key>Shortcuts</key>
 	<string>快捷键</string>
 	<key>Shortcuts reset</key>

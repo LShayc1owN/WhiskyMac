@@ -26,6 +26,8 @@ extension MacOS26SettingsView {
             statusIconsSection
         case .navigation:
             navigationSection
+        case .flavorThemes:
+            flavorThemeSection
         case .colors:
             displayAndThemeSections
         case .cards:
@@ -142,22 +144,6 @@ extension MacOS26SettingsView {
                 ForEach(DockIconMode.allCases) { option in Text(option.label).tag(option) }
             }
             .macOS26SettingsSearchAnchor("dockIcon")
-            MacOS26MenuRow(
-                localized("App icon artwork"),
-                selection: Binding(get: { appearance.applicationIconID }, set: { appearance.selectApplicationIcon($0) }),
-                display: { id in appearance.availableApplicationIcons.first(where: { $0.id == id })?.label
-                    ?? ApplicationIconChoice.bundledDefault.label }
-            ) {
-                ForEach(appearance.availableApplicationIcons) { icon in Text(icon.label).tag(icon.id) }
-            }
-            .disabled(appearance.availableApplicationIcons.count < 2)
-            .macOS26SettingsSearchAnchor("applicationIcon")
-            Button(localized("Restore default app icon")) { appearance.resetApplicationIcon() }
-                .disabled(appearance.applicationIconID == ApplicationIconChoice.bundledDefault.id)
-            Text(localized("Changes the running app's Dock icon. Finder and other system views keep the bundled default icon."))
-                .font(typography.font(.caption))
-                .foregroundStyle(.secondary)
-
         } header: {
             Text(localized("Menu bar and Dock"))
         } footer: {
@@ -241,6 +227,72 @@ extension MacOS26SettingsView {
         }
     }
 
+    private var flavorThemeSection: some View {
+        let themes = appearance.availableFlavorThemes
+        return Section {
+            Menu {
+                ForEach(themes) { theme in
+                    Button {
+                        appearance.applyFlavorTheme(theme)
+                    } label: {
+                        if appearance.activeFlavorTheme == theme {
+                            Label(theme.label, systemImage: "checkmark")
+                        } else {
+                            Text(theme.label)
+                        }
+                    }
+                }
+            } label: {
+                Text(localized("Apply a flavor theme"))
+            }
+            .disabled(themes.isEmpty)
+            .macOS26SettingsSearchAnchor("flavorTheme")
+            MacOS26MenuRow(
+                localized("App icon artwork"),
+                selection: Binding(
+                    get: { appearance.applicationIconID }, set: { appearance.selectApplicationIcon($0) }),
+                display: { id in
+                    appearance.availableApplicationIcons.first(where: { $0.id == id })?.label
+                        ?? ApplicationIconChoice.bundledDefault.label
+                }
+            ) {
+                ForEach(appearance.availableApplicationIcons) { icon in Text(icon.label).tag(icon.id) }
+            }
+            .disabled(appearance.availableApplicationIcons.count < 2)
+            .macOS26SettingsSearchAnchor("applicationIcon")
+            Button(localized("Restore default app icon")) { appearance.resetApplicationIcon() }
+                .disabled(appearance.applicationIconID == ApplicationIconChoice.bundledDefault.id)
+            if appearance.applicationIconID != ApplicationIconChoice.bundledDefault.id {
+                MacOS26MenuRow(
+                    localized("Icon light and dark variants"),
+                    selection: $appearance.applicationIconAppearance, display: \.label
+                ) {
+                    ForEach(AppearanceMode.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS26SettingsSearchAnchor("applicationIconAppearance")
+                if let image = appearance.applicationIcons.resolve(
+                    appearance.applicationIconID, tone: appearance.iconTone
+                ).image {
+                    Image(nsImage: image)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 64, height: 64)
+                        .accessibilityHidden(true)
+                }
+            }
+        } header: {
+            Text(localized("Flavor themes"))
+        } footer: {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(localized("Apply a matching icon and accent, then adjust either one separately."))
+                Text(
+                    localized(
+                        "Changes the running app's Dock icon. Finder and other system views keep the bundled default icon."
+                    ))
+            }
+        }
+    }
+
     @ViewBuilder private var displayAndThemeSections: some View {
         Section {
             MacOS26MenuRow(
@@ -276,6 +328,26 @@ extension MacOS26SettingsView {
                     .labelsHidden()
                 }
                 .macOS26SettingsSearchAnchor("customAccent")
+            } else if appearance.accentMode == .flavor {
+                MacOS26MenuRow(
+                    localized("Flavor color"), selection: $appearance.accentFlavor, display: \.label
+                ) {
+                    ForEach(FlavorTheme.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS26SettingsSearchAnchor("accentFlavor")
+                MacOS26MenuRow(
+                    localized("Accent light and dark variants"),
+                    selection: $appearance.accentFlavorAppearance, display: \.label
+                ) {
+                    ForEach(AppearanceMode.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS26SettingsSearchAnchor("accentFlavorAppearance")
+                Label {
+                    Text(appearance.accentFlavor.hexLabel(appearance.accentTone))
+                        .monospacedDigit()
+                } icon: {
+                    Circle().fill(appearance.accent).frame(width: 14, height: 14)
+                }
             }
         } header: {
             Text(localized("Theme color"))

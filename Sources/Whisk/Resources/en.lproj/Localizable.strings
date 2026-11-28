@@ -38,6 +38,8 @@
 	<string>About this app</string>
 	<key>Accent color</key>
 	<string>Accent color</string>
+	<key>Accent light and dark variants</key>
+	<string>Accent light and dark variants</string>
 	<key>Accessibility</key>
 	<string>Accessibility</string>
 	<key>Accessibility access is needed to check sharing toolbars. Content is hidden as a precaution.</key>
@@ -96,6 +98,10 @@
 	<string>The app was in the foreground when this item was recorded. Its source is unverified.</string>
 	<key>Applies when you turn on privacy protection and set Hover to Preview. Blur softens the edge of the visible area. Screen recordings can capture that area. Protection triggered by detection keeps all content hidden.</key>
 	<string>Applies when you turn on privacy protection and set Hover to Preview. Blur softens the edge of the visible area. Screen recordings can capture that area. Protection triggered by detection keeps all content hidden.</string>
+	<key>Apply a flavor theme</key>
+	<string>Apply a flavor theme</string>
+	<key>Apply a matching icon and accent, then adjust either one separately.</key>
+	<string>Apply a matching icon and accent, then adjust either one separately.</string>
 	<key>Apply interface font size to plain text</key>
 	<string>Apply interface font size to plain text</string>
 	<key>Automatic detection covers only supported Zoom and Teams screen sharing sessions.</key>
@@ -122,6 +128,8 @@
 	<string>Beta and Release</string>
 	<key>Beta only</key>
 	<string>Beta only</string>
+	<key>Blossom</key>
+	<string>Blossom</string>
 	<key>Blue tag</key>
 	<string>Blue tag</string>
 	<key>By line</key>
@@ -130,6 +138,8 @@
 	<string>By paragraph</string>
 	<key>By separator</key>
 	<string>By separator</string>
+	<key>Cacao</key>
+	<string>Cacao</string>
 	<key>Cancel</key>
 	<string>Cancel</string>
 	<key>Card group</key>
@@ -170,6 +180,8 @@
 	<string>Choose the original or the split parts</string>
 	<key>Choose what clicking or hovering over a clipboard card does.</key>
 	<string>Choose what happens when you click or hover over a clipboard card.</string>
+	<key>Citrus</key>
+	<string>Citrus</string>
 	<key>Clear Unpinned Items</key>
 	<string>Clear Unpinned Items</string>
 	<key>Clear the search</key>
@@ -194,6 +206,8 @@
 	<string>Clipboard cards</string>
 	<key>Close the panel</key>
 	<string>Close the panel</string>
+	<key>Coastal Peat</key>
+	<string>Coastal Peat</string>
 	<key>Collapse apps</key>
 	<string>Show fewer apps</string>
 	<key>Collapsed</key>
@@ -356,6 +370,10 @@
 	<string>Fine-tune what stays visible</string>
 	<key>First card</key>
 	<string>First card</string>
+	<key>Flavor color</key>
+	<string>Flavor color</string>
+	<key>Flavor themes</key>
+	<string>Flavor themes</string>
 	<key>Focus a field in the destination app and check Accessibility. You can also copy the card and press ⌘V.</key>
 	<string>Focus a field in the destination app and check Accessibility. You can also copy the card and press ⌘V.</string>
 	<key>Focus the row above</key>
@@ -416,6 +434,8 @@
 	<string>Maximum history size</string>
 	<key>History shortcut</key>
 	<string>History shortcut</string>
+	<key>Honey</key>
+	<string>Honey</string>
 	<key>Hover after a short delay</key>
 	<string>Hover after a short delay</string>
 	<key>Hover delay (seconds)</key>
@@ -430,6 +450,8 @@
 	<string>How sensitive items are handled</string>
 	<key>Human contributors</key>
 	<string>Human contributors</string>
+	<key>Icon light and dark variants</key>
+	<string>Icon light and dark variants</string>
 	<key>Illustration: pin useful cards and arrange a paste stack.</key>
 	<string>Illustration of pinned cards and an ordered paste stack.</string>
 	<key>Illustration: the menu bar opens a searchable row of clipboard cards.</key>
@@ -616,6 +638,8 @@
 	<string>Optional. Turn on WhiskyMac in Accessibility to paste directly, or copy a card and press ⌘V.</string>
 	<key>Orange tag</key>
 	<string>Orange tag</string>
+	<key>Orchard</key>
+	<string>Orchard</string>
 	<key>Original Whisk on GitHub</key>
 	<string>Original Whisk on GitHub</string>
 	<key>Original text</key>
@@ -900,6 +924,8 @@
 	<string>Settings…</string>
 	<key>Sharing toolbar detected. Content is hidden.</key>
 	<string>Sharing toolbar detected. Content is hidden.</string>
+	<key>Sherry</key>
+	<string>Sherry</string>
 	<key>Shortcuts</key>
 	<string>Shortcuts</string>
 	<key>Shortcuts reset</key>

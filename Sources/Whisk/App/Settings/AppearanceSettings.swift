@@ -55,9 +55,15 @@ enum DockIconMode: String, CaseIterable, Identifiable {
 }
 
 enum AccentMode: String, CaseIterable, Identifiable {
-    case system, custom
+    case system, custom, flavor
     var id: String { rawValue }
-    var label: String { self == .system ? localized("Follow System") : localized("Custom color") }
+    var label: String {
+        switch self {
+        case .system: localized("Follow System")
+        case .custom: localized("Custom color")
+        case .flavor: localized("Flavor color")
+        }
+    }
 }
 
 enum AppearanceMode: String, CaseIterable, Identifiable {
@@ -104,6 +110,12 @@ struct AccentRGB: Codable, Equatable {
         self.green = green.isFinite ? min(1, max(0, green)) : 0
         self.blue = blue.isFinite ? min(1, max(0, blue)) : 0
     }
+    init(hex: UInt32) {
+        self.init(
+            red: Double((hex >> 16) & 0xff) / 255,
+            green: Double((hex >> 8) & 0xff) / 255,
+            blue: Double(hex & 0xff) / 255)
+    }
     init(_ color: NSColor) {
         let rgb = color.usingColorSpace(.sRGB) ?? .controlAccentColor
         self.init(red: rgb.redComponent, green: rgb.greenComponent, blue: rgb.blueComponent)
@@ -140,6 +152,16 @@ final class AppearanceSettingsStore: ObservableObject {
     }
     let applicationIcons: ApplicationIconCatalog
     var availableApplicationIcons: [ApplicationIconChoice] { applicationIcons.availableChoices }
+    @Published var applicationIconAppearance: AppearanceMode {
+        didSet { defaults.set(applicationIconAppearance.rawValue, forKey: "applicationIconAppearance"); changed?() }
+    }
+    @Published var accentFlavor: FlavorTheme {
+        didSet { defaults.set(accentFlavor.rawValue, forKey: "accentFlavor"); changed?() }
+    }
+    @Published var accentFlavorAppearance: AppearanceMode {
+        didSet { defaults.set(accentFlavorAppearance.rawValue, forKey: "accentFlavorAppearance"); changed?() }
+    }
+    @Published private(set) var systemTone: FlavorTone = .light
     @Published var accentMode: AccentMode {
         didSet { defaults.set(accentMode.rawValue, forKey: "accentMode"); changed?() }
     }
@@ -164,8 +186,28 @@ final class AppearanceSettingsStore: ObservableObject {
     }
     private let defaults: UserDefaults
     var changed: (() -> Void)?
-    var nsAccent: NSColor { accentMode == .system ? .controlAccentColor : customAccent.nsColor }
+    var nsAccent: NSColor {
+        switch accentMode {
+        case .system: .controlAccentColor
+        case .custom: customAccent.nsColor
+        case .flavor: accentFlavor.accent(accentTone).nsColor
+        }
+    }
     var accent: Color { Color(nsColor: nsAccent) }
+    var accentTone: FlavorTone { FlavorTone(mode: accentFlavorAppearance, system: systemTone) }
+    var iconTone: FlavorTone { FlavorTone(mode: applicationIconAppearance, system: systemTone) }
+
+    var availableFlavorThemes: [FlavorTheme] {
+        let ids = Set(availableApplicationIcons.map(\.id))
+        return FlavorTheme.allCases.filter { ids.contains($0.id) }
+    }
+
+    var activeFlavorTheme: FlavorTheme? {
+        guard accentMode == .flavor, applicationIconID == accentFlavor.id,
+            applicationIconAppearance == .system, accentFlavorAppearance == .system
+        else { return nil }
+        return accentFlavor
+    }
 
     init(
         defaults: UserDefaults = AppIdentity.defaults,
@@ -174,7 +216,8 @@ final class AppearanceSettingsStore: ObservableObject {
         self.defaults = defaults
         self.applicationIcons = applicationIcons
         let restoredIconID = applicationIcons.resolve(
-            defaults.string(forKey: "applicationIconID") ?? ApplicationIconChoice.bundledDefault.id).choice.id
+            defaults.string(forKey: "applicationIconID") ?? ApplicationIconChoice.bundledDefault.id
+        ).choice.id
         applicationIconID = restoredIconID
         defaults.set(restoredIconID, forKey: "applicationIconID")
         language = AppLanguage(rawValue: defaults.string(forKey: "appLanguage") ?? "") ?? .system
@@ -193,6 +236,11 @@ final class AppearanceSettingsStore: ObservableObject {
         privacyStatusSymbol = Self.restoredSymbol(
             defaults.string(forKey: "privacyStatusSymbol"), fallback: AppSymbol.defaultPrivacyName)
         dockIcon = DockIconMode(rawValue: defaults.string(forKey: "dockIcon") ?? "") ?? .followWindows
+        applicationIconAppearance =
+            AppearanceMode(rawValue: defaults.string(forKey: "applicationIconAppearance") ?? "") ?? .system
+        accentFlavor = FlavorTheme(rawValue: defaults.string(forKey: "accentFlavor") ?? "") ?? .citrus
+        accentFlavorAppearance =
+            AppearanceMode(rawValue: defaults.string(forKey: "accentFlavorAppearance") ?? "") ?? .system
         accentMode = AccentMode(rawValue: defaults.string(forKey: "accentMode") ?? "") ?? .system
         interfaceTypography = InterfaceTypography(
             percent: defaults.object(forKey: "interfaceFontPercent") as? Int ?? InterfaceTypography.standard.percent,
@@ -219,7 +267,7 @@ final class AppearanceSettingsStore: ObservableObject {
     }
 
     func selectApplicationIcon(_ id: String) {
-        let validID = applicationIcons.resolve(id).choice.id
+        let validID = applicationIcons.resolve(id, tone: iconTone).choice.id
         guard applicationIconID != validID else { return }
         applicationIconID = validID
     }
@@ -227,9 +275,24 @@ final class AppearanceSettingsStore: ObservableObject {
     func resetApplicationIcon() { selectApplicationIcon(ApplicationIconChoice.bundledDefault.id) }
 
     func resolvedApplicationIcon() -> ResolvedApplicationIcon {
-        let icon = applicationIcons.resolve(applicationIconID)
+        let icon = applicationIcons.resolve(applicationIconID, tone: iconTone)
         if applicationIconID != icon.choice.id { applicationIconID = icon.choice.id }
         return icon
+    }
+
+    func updateSystemTone(_ tone: FlavorTone) {
+        guard systemTone != tone else { return }
+        systemTone = tone
+        changed?()
+    }
+
+    func applyFlavorTheme(_ theme: FlavorTheme) {
+        guard availableFlavorThemes.contains(theme) else { return }
+        if applicationIconAppearance != .system { applicationIconAppearance = .system }
+        selectApplicationIcon(theme.id)
+        if accentFlavor != theme { accentFlavor = theme }
+        if accentFlavorAppearance != .system { accentFlavorAppearance = .system }
+        if accentMode != .flavor { accentMode = .flavor }
     }
 
     private static func restoredSymbol(_ name: String?, fallback: String) -> String {
