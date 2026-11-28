@@ -84,6 +84,8 @@
 	<string>Eccezione App Store</string>
 	<key>App filters show application names in the filter bar, independently of source labels on cards. Clipboard content stays hidden.</key>
 	<string>I filtri mostrano i nomi delle app nella barra dei filtri, indipendentemente dalle origini sulle schede. Il contenuto degli appunti rimane nascosto.</string>
+	<key>App icon artwork</key>
+	<string>Stile dell’icona dell’app</string>
 	<key>Appearance</key>
 	<string>Aspetto</string>
 	<key>Appearance and card size</key>
@@ -140,6 +142,8 @@
 	<string>Ordine delle categorie</string>
 	<key>Changes are saved only when you choose Save current setting.</key>
 	<string>Seleziona «Salva impostazione attuale» per applicare le modifiche.</string>
+	<key>Changes the running app's Dock icon. Finder and other system views keep the bundled default icon.</key>
+	<string>Modifica l’icona nel Dock dell’app in esecuzione. Il Finder e le altre viste di sistema mantengono l’icona predefinita inclusa.</string>
 	<key>Check for updates</key>
 	<string>Controlla aggiornamenti</string>
 	<key>Check for updates at launch</key>
@@ -248,6 +252,8 @@
 	<string>Data e ora</string>
 	<key>Debug tools</key>
 	<string>Strumenti di debug</string>
+	<key>Default app icon</key>
+	<string>Icona predefinita dell’app</string>
 	<key>Default mode icon</key>
 	<string>Icona della modalità normale</string>
 	<key>Delete</key>
@@ -754,6 +760,8 @@
 	<string>Ripristina…</string>
 	<key>Restore Defaults</key>
 	<string>Ripristina le impostazioni predefinite</string>
+	<key>Restore default app icon</key>
+	<string>Ripristina l’icona predefinita dell’app</string>
 	<key>Restore default order</key>
 	<string>Ripristina l’ordine predefinito</string>
 	<key>Restore default size</key>

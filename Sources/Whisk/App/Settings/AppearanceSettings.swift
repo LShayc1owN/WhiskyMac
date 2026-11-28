@@ -135,6 +135,11 @@ final class AppearanceSettingsStore: ObservableObject {
         didSet { defaults.set(privacyStatusSymbol, forKey: "privacyStatusSymbol"); changed?() }
     }
     @Published var dockIcon: DockIconMode { didSet { defaults.set(dockIcon.rawValue, forKey: "dockIcon"); changed?() } }
+    @Published private(set) var applicationIconID: String {
+        didSet { defaults.set(applicationIconID, forKey: "applicationIconID"); changed?() }
+    }
+    let applicationIcons: ApplicationIconCatalog
+    var availableApplicationIcons: [ApplicationIconChoice] { applicationIcons.availableChoices }
     @Published var accentMode: AccentMode {
         didSet { defaults.set(accentMode.rawValue, forKey: "accentMode"); changed?() }
     }
@@ -162,8 +167,16 @@ final class AppearanceSettingsStore: ObservableObject {
     var nsAccent: NSColor { accentMode == .system ? .controlAccentColor : customAccent.nsColor }
     var accent: Color { Color(nsColor: nsAccent) }
 
-    init(defaults: UserDefaults = AppIdentity.defaults) {
+    init(
+        defaults: UserDefaults = AppIdentity.defaults,
+        applicationIcons: ApplicationIconCatalog = .approved
+    ) {
         self.defaults = defaults
+        self.applicationIcons = applicationIcons
+        let restoredIconID = applicationIcons.resolve(
+            defaults.string(forKey: "applicationIconID") ?? ApplicationIconChoice.bundledDefault.id).choice.id
+        applicationIconID = restoredIconID
+        defaults.set(restoredIconID, forKey: "applicationIconID")
         language = AppLanguage(rawValue: defaults.string(forKey: "appLanguage") ?? "") ?? .system
         navigation = SettingsNavigation(rawValue: defaults.string(forKey: "settingsNavigation") ?? "") ?? .sidebar
         let savedSidebarWidth = defaults.object(forKey: "settingsSidebarWidth") as? Double
@@ -203,6 +216,20 @@ final class AppearanceSettingsStore: ObservableObject {
 
     func statusSymbolName(protected: Bool, paused: Bool) -> String {
         protected ? privacyStatusSymbol : (paused ? "pause.circle" : defaultStatusSymbol)
+    }
+
+    func selectApplicationIcon(_ id: String) {
+        let validID = applicationIcons.resolve(id).choice.id
+        guard applicationIconID != validID else { return }
+        applicationIconID = validID
+    }
+
+    func resetApplicationIcon() { selectApplicationIcon(ApplicationIconChoice.bundledDefault.id) }
+
+    func resolvedApplicationIcon() -> ResolvedApplicationIcon {
+        let icon = applicationIcons.resolve(applicationIconID)
+        if applicationIconID != icon.choice.id { applicationIconID = icon.choice.id }
+        return icon
     }
 
     private static func restoredSymbol(_ name: String?, fallback: String) -> String {

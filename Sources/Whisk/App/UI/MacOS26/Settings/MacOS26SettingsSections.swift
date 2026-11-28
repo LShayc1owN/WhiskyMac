@@ -142,6 +142,22 @@ extension MacOS26SettingsView {
                 ForEach(DockIconMode.allCases) { option in Text(option.label).tag(option) }
             }
             .macOS26SettingsSearchAnchor("dockIcon")
+            MacOS26MenuRow(
+                localized("App icon artwork"),
+                selection: Binding(get: { appearance.applicationIconID }, set: { appearance.selectApplicationIcon($0) }),
+                display: { id in appearance.availableApplicationIcons.first(where: { $0.id == id })?.label
+                    ?? ApplicationIconChoice.bundledDefault.label }
+            ) {
+                ForEach(appearance.availableApplicationIcons) { icon in Text(icon.label).tag(icon.id) }
+            }
+            .disabled(appearance.availableApplicationIcons.count < 2)
+            .macOS26SettingsSearchAnchor("applicationIcon")
+            Button(localized("Restore default app icon")) { appearance.resetApplicationIcon() }
+                .disabled(appearance.applicationIconID == ApplicationIconChoice.bundledDefault.id)
+            Text(localized("Changes the running app's Dock icon. Finder and other system views keep the bundled default icon."))
+                .font(typography.font(.caption))
+                .foregroundStyle(.secondary)
+
         } header: {
             Text(localized("Menu bar and Dock"))
         } footer: {

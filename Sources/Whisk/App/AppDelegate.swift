@@ -23,6 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let generalSettings: GeneralSettingsStore
     private let copySoundPlayer = CopySoundPlayer()
     private let appearance: AppearanceSettingsStore
+    private let applicationIcon = ApplicationIconController()
     private let vimKeymap: VimBindingsStore
     private let loginItem = LoginItemManager()
     private let updateChecker: UpdateChecker
@@ -82,6 +83,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppLocalization.language = appearance.language.code
         AppAccent.color = appearance.nsAccent
         appearance.changed = { [weak self] in self?.applyAppearance() }
+        applicationIcon.apply(appearance.resolvedApplicationIcon())
         windowObserver = MainRunLoop.observe(NSWindow.willCloseNotification) { [weak self] note in
             guard let self, let window = note.object as? NSWindow,
                 window === self.settingsWindow || window === self.onboardingWindow
@@ -891,6 +893,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func applyAppearance(forceColor: Bool = false) {
+        applicationIcon.apply(appearance.resolvedApplicationIcon())
         let languageChanged = AppLocalization.language != appearance.language.code
         let accentChanged = !AppAccent.color.isEqual(appearance.nsAccent)
         AppLocalization.language = appearance.language.code

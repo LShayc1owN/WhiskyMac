@@ -132,6 +132,8 @@ struct SettingsSearchIndex {
         }
         add("statusClick", .menuAndDock, settingsSearchText("Menu bar icon click"))
         add("dockIcon", .menuAndDock, settingsSearchText("Dock icon"))
+        add("applicationIcon", .menuAndDock, settingsSearchText("App icon artwork"),
+            keywords: settingsSearchText("Restore default app icon"))
         add("language", .language, settingsSearchText("Language"))
         add("captureSound", .sounds, settingsSearchText("Play a sound when a new copy is recorded"))
         add("historySound", .sounds, settingsSearchText("Play a sound when copying from history"))

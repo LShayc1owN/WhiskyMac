@@ -86,6 +86,8 @@
 	<string>App Store 例外授權</string>
 	<key>App filters show application names in the filter bar, independently of source labels on cards. Clipboard content stays hidden.</key>
 	<string>App 篩選會在篩選列顯示 App 名稱，可與卡片上的來源名稱分開設定。剪貼板內容仍會隱藏。</string>
+	<key>App icon artwork</key>
+	<string>App 圖示樣式</string>
 	<key>Appearance</key>
 	<string>外觀</string>
 	<key>Appearance and card size</key>
@@ -142,6 +144,8 @@
 	<string>分類標籤排序</string>
 	<key>Changes are saved only when you choose Save current setting.</key>
 	<string>按下「儲存目前設定」後才會套用變更。</string>
+	<key>Changes the running app's Dock icon. Finder and other system views keep the bundled default icon.</key>
+	<string>更改執行中 App 的 Dock 圖示。Finder 等系統顯示方式仍使用 App 內建的預設圖示。</string>
 	<key>Check for updates</key>
 	<string>檢查更新</string>
 	<key>Check for updates at launch</key>
@@ -250,6 +254,8 @@
 	<string>日期和時間</string>
 	<key>Debug tools</key>
 	<string>除錯工具</string>
+	<key>Default app icon</key>
+	<string>預設 App 圖示</string>
 	<key>Default mode icon</key>
 	<string>預設模式圖示</string>
 	<key>Delete</key>
@@ -756,6 +762,8 @@
 	<string>重設…</string>
 	<key>Restore Defaults</key>
 	<string>回復預設設定</string>
+	<key>Restore default app icon</key>
+	<string>回復預設 App 圖示</string>
 	<key>Restore default order</key>
 	<string>恢復預設排序</string>
 	<key>Restore default size</key>
