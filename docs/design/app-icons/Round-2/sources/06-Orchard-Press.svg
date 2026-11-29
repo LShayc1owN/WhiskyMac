@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Orchard Press</title><desc>WhiskyMac app icon study. Original editable vector geometry.</desc>
+<defs><linearGradient id="Orchard-tile" x1="0%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#DFE8C6"/><stop offset="100%" stop-color="#77996D"/></linearGradient><linearGradient id="Orchard-whisky" x1="0%" y1="0%" x2="68%" y2="100%"><stop offset="0%" stop-color="#D7AD4C"/><stop offset="100%" stop-color="#A0632E"/></linearGradient></defs>
+<g id="Background" inkscape:groupmode="layer" inkscape:label="Background">
+<path d="M117 333 Q117 249 199 230 L694 121 Q731 115 760 143 L898 268 Q920 288 918 321 L882 760 Q875 839 795 855 L345 943 Q305 949 279 921 L142 789 Q122 771 122 738 Z" fill="url(#Orchard-tile)" stroke="#284E40" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M133 467 L905 315 L882 760 Q875 839 795 855 L345 943 Q305 949 279 921 L142 789 Q122 771 122 738Z" fill="#2B5844"/><path d="M144 484 L890 334" fill="none" stroke="#F2EBC9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+</g>
+<g id="Apple-and-Leaf" inkscape:groupmode="layer" inkscape:label="Apple and Leaf">
+<path d="M732 279 Q719 226 752 207" fill="none" stroke="#4D5836" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M745 246 C745 191 798 170 850 183 C828 226 797 247 745 246Z" fill="#315B43"/><path d="M634 306 C667 265 727 248 773 282 C824 280 865 331 856 392 C844 485 760 534 706 497 C662 510 616 473 599 429 C579 383 592 335 634 306Z" fill="#F6EDCA" stroke="#3C673E" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M691 402 Q654 373 681 359 Q706 349 691 402Z" fill="#845434"/><path d="M718 412 Q758 364 772 394 Q778 417 718 412Z" fill="#845434"/>
+</g>
+<g id="Glass-and-Whisky" inkscape:groupmode="layer" inkscape:label="Glass and Whisky">
+<path d="M250 497 L675 443 L517 659 L528 771 L614 773 Q632 778 624 803 L381 837 Q367 836 367 818 Q369 801 386 799 L480 780 L466 663Z" fill="#FFF3C9" stroke="#213F32" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M302 522 L636 479 L497 634 Q485 645 471 635Z" fill="url(#Orchard-whisky)"/><path d="M302 522 L636 479 L620 497 L324 535Z" fill="#FFF4D2"/>
+</g>
+<g id="Highlights-and-Aroma" inkscape:groupmode="layer" inkscape:label="Highlights and Aroma">
+<path d="M402 407 C367 365 433 332 410 287" fill="none" stroke="#2F5D44" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M495 394 C474 365 518 340 500 312" fill="none" stroke="#2F5D44" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M344 540 L462 632" fill="none" stroke="#F2D77C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

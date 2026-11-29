@@ -38,6 +38,8 @@
 	<string>About this app</string>
 	<key>Accent color</key>
 	<string>Accent color</string>
+	<key>Accent light and dark variants</key>
+	<string>Accent light and dark variants</string>
 	<key>Accessibility</key>
 	<string>Accessibility</string>
 	<key>Accessibility access is needed to check sharing toolbars. Content is hidden as a precaution.</key>
@@ -52,6 +54,8 @@
 	<string>Add Sensitive App…</string>
 	<key>Add to Paste Stack</key>
 	<string>Add to Paste Stack</string>
+	<key>Afdian</key>
+	<string>Afdian</string>
 	<key>All</key>
 	<string>All</string>
 	<key>All items, clear filters</key>
@@ -84,6 +88,8 @@
 	<string>App Store exception</string>
 	<key>App filters show application names in the filter bar, independently of source labels on cards. Clipboard content stays hidden.</key>
 	<string>App filters can show app names in the filter bar. Source labels on cards have a separate setting. Clipboard content stays hidden.</string>
+	<key>App icon artwork</key>
+	<string>App icon artwork</string>
 	<key>Appearance</key>
 	<string>Appearance</string>
 	<key>Appearance and card size</key>
@@ -92,6 +98,10 @@
 	<string>The app was in the foreground when this item was recorded. Its source is unverified.</string>
 	<key>Applies when you turn on privacy protection and set Hover to Preview. Blur softens the edge of the visible area. Screen recordings can capture that area. Protection triggered by detection keeps all content hidden.</key>
 	<string>Applies when you turn on privacy protection and set Hover to Preview. Blur softens the edge of the visible area. Screen recordings can capture that area. Protection triggered by detection keeps all content hidden.</string>
+	<key>Apply a flavor theme</key>
+	<string>Apply a flavor theme</string>
+	<key>Apply a matching icon and accent, then adjust either one separately.</key>
+	<string>Apply a matching icon and accent, then adjust either one separately.</string>
 	<key>Apply interface font size to plain text</key>
 	<string>Apply interface font size to plain text</string>
 	<key>Automatic detection covers only supported Zoom and Teams screen sharing sessions.</key>
@@ -118,6 +128,8 @@
 	<string>Beta and Release</string>
 	<key>Beta only</key>
 	<string>Beta only</string>
+	<key>Blossom</key>
+	<string>Blossom</string>
 	<key>Blue tag</key>
 	<string>Blue tag</string>
 	<key>By line</key>
@@ -126,6 +138,8 @@
 	<string>By paragraph</string>
 	<key>By separator</key>
 	<string>By separator</string>
+	<key>Cacao</key>
+	<string>Cacao</string>
 	<key>Cancel</key>
 	<string>Cancel</string>
 	<key>Card group</key>
@@ -140,6 +154,8 @@
 	<string>Category tag order</string>
 	<key>Changes are saved only when you choose Save current setting.</key>
 	<string>Changes are saved only when you choose Save current setting.</string>
+	<key>Changes the running app's Dock icon. Finder and other system views keep the bundled default icon.</key>
+	<string>Changes the running app's Dock icon. Finder and other system views keep the bundled default icon.</string>
 	<key>Check for updates</key>
 	<string>Check for updates</string>
 	<key>Check for updates at launch</key>
@@ -164,6 +180,8 @@
 	<string>Choose the original or the split parts</string>
 	<key>Choose what clicking or hovering over a clipboard card does.</key>
 	<string>Choose what happens when you click or hover over a clipboard card.</string>
+	<key>Citrus</key>
+	<string>Citrus</string>
 	<key>Clear Unpinned Items</key>
 	<string>Clear Unpinned Items</string>
 	<key>Clear the search</key>
@@ -188,6 +206,8 @@
 	<string>Clipboard cards</string>
 	<key>Close the panel</key>
 	<string>Close the panel</string>
+	<key>Coastal Peat</key>
+	<string>Coastal Peat</string>
 	<key>Collapse apps</key>
 	<string>Show fewer apps</string>
 	<key>Collapsed</key>
@@ -248,6 +268,8 @@
 	<string>Date and time</string>
 	<key>Debug tools</key>
 	<string>Debug tools</string>
+	<key>Default app icon</key>
+	<string>Default app icon</string>
 	<key>Default mode icon</key>
 	<string>Normal mode icon</string>
 	<key>Delete</key>
@@ -348,6 +370,10 @@
 	<string>Fine-tune what stays visible</string>
 	<key>First card</key>
 	<string>First card</string>
+	<key>Flavor color</key>
+	<string>Flavor color</string>
+	<key>Flavor themes</key>
+	<string>Flavor themes</string>
 	<key>Focus a field in the destination app and check Accessibility. You can also copy the card and press ⌘V.</key>
 	<string>Focus a field in the destination app and check Accessibility. You can also copy the card and press ⌘V.</string>
 	<key>Focus the row above</key>
@@ -408,6 +434,8 @@
 	<string>Maximum history size</string>
 	<key>History shortcut</key>
 	<string>History shortcut</string>
+	<key>Honey</key>
+	<string>Honey</string>
 	<key>Hover after a short delay</key>
 	<string>Hover after a short delay</string>
 	<key>Hover delay (seconds)</key>
@@ -422,6 +450,8 @@
 	<string>How sensitive items are handled</string>
 	<key>Human contributors</key>
 	<string>Human contributors</string>
+	<key>Icon light and dark variants</key>
+	<string>Icon light and dark variants</string>
 	<key>Illustration: pin useful cards and arrange a paste stack.</key>
 	<string>Illustration of pinned cards and an ordered paste stack.</string>
 	<key>Illustration: the menu bar opens a searchable row of clipboard cards.</key>
@@ -608,6 +638,8 @@
 	<string>Optional. Turn on WhiskyMac in Accessibility to paste directly, or copy a card and press ⌘V.</string>
 	<key>Orange tag</key>
 	<string>Orange tag</string>
+	<key>Orchard</key>
+	<string>Orchard</string>
 	<key>Original Whisk on GitHub</key>
 	<string>Original Whisk on GitHub</string>
 	<key>Original text</key>
@@ -754,6 +786,8 @@
 	<string>Reset…</string>
 	<key>Restore Defaults</key>
 	<string>Restore Defaults</string>
+	<key>Restore default app icon</key>
+	<string>Restore default app icon</string>
 	<key>Restore default order</key>
 	<string>Restore default order</string>
 	<key>Restore default size</key>
@@ -890,6 +924,8 @@
 	<string>Settings…</string>
 	<key>Sharing toolbar detected. Content is hidden.</key>
 	<string>Sharing toolbar detected. Content is hidden.</string>
+	<key>Sherry</key>
+	<string>Sherry</string>
 	<key>Shortcuts</key>
 	<string>Shortcuts</string>
 	<key>Shortcuts reset</key>

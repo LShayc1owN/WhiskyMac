@@ -89,6 +89,11 @@ struct SettingsSearchTests {
         context.checksForUpdates = false
         context.isProtected = true
         let hidden = SettingsSearchIndex.entries(context: context)
+        #expect(
+            hidden.first { $0.id == "flavorTheme" }?.destination
+                == SettingsDestination(section: .flavorThemes, anchor: "flavorTheme"))
+        #expect(hidden.first { $0.id == "applicationIconAppearance" }?.destination.anchor == "applicationIcon")
+        #expect(hidden.first { $0.id == "accentFlavorAppearance" }?.destination.anchor == "accent")
         let loading = hidden.first { $0.id == "lightweightMode" }
         #expect(loading?.destination == SettingsDestination(section: .startup, anchor: "lightweightMode"))
         #expect(loading?.section.page == .general)
@@ -115,7 +120,12 @@ struct SettingsSearchTests {
         }
         context.normalHover = true
         context.vimEnabled = true
+        context.flavorAccent = true
+        context.flavorIcon = true
         let enabled = SettingsSearchIndex.entries(context: context)
+        #expect(
+            enabled.first { $0.id == "applicationIconAppearance" }?.destination.anchor == "applicationIconAppearance")
+        #expect(enabled.first { $0.id == "accentFlavorAppearance" }?.destination.anchor == "accentFlavorAppearance")
         #expect(enabled.first { $0.id == "normal.delay" }?.destination.anchor == "normal.delay")
         #expect(enabled.first { $0.id == "vim.undo" }?.destination.anchor == "vim.undo")
         let destination = SettingsDestination(section: .network, anchor: "linkPreviews")

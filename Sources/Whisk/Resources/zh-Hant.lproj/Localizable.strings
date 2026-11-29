@@ -38,6 +38,8 @@
 	<string>關於此 App</string>
 	<key>Accent color</key>
 	<string>強調顏色</string>
+	<key>Accent light and dark variants</key>
+	<string>強調色深淺色</string>
 	<key>Accessibility</key>
 	<string>輔助使用</string>
 	<key>Accessibility access is needed to check sharing toolbars. Content is hidden as a precaution.</key>
@@ -52,6 +54,8 @@
 	<string>加入敏感 App…</string>
 	<key>Add to Paste Stack</key>
 	<string>加入待貼上清單</string>
+	<key>Afdian</key>
+	<string>愛發電</string>
 	<key>All</key>
 	<string>全部</string>
 	<key>All items, clear filters</key>
@@ -84,6 +88,8 @@
 	<string>App Store 例外授權</string>
 	<key>App filters show application names in the filter bar, independently of source labels on cards. Clipboard content stays hidden.</key>
 	<string>App 篩選會在篩選列顯示 App 名稱，可與卡片上的來源名稱分開設定。剪貼板內容仍會隱藏。</string>
+	<key>App icon artwork</key>
+	<string>App 圖示樣式</string>
 	<key>Appearance</key>
 	<string>外觀</string>
 	<key>Appearance and card size</key>
@@ -92,6 +98,10 @@
 	<string>記錄當下在這部 Mac 前景執行的 App，實際來源未經確認。</string>
 	<key>Applies when you turn on privacy protection and set Hover to Preview. Blur softens the edge of the visible area. Screen recordings can capture that area. Protection triggered by detection keeps all content hidden.</key>
 	<string>開啟隱私保護並將游標停留動作設為「預覽」時生效。模糊會讓顯示區域的邊緣更柔和。顯示的內容可能出現在螢幕錄影中。自動偵測觸發保護時，所有內容會保持隱藏。</string>
+	<key>Apply a flavor theme</key>
+	<string>套用風味主題</string>
+	<key>Apply a matching icon and accent, then adjust either one separately.</key>
+	<string>一鍵套用搭配的圖示與強調色，兩項也可分別調整。</string>
 	<key>Apply interface font size to plain text</key>
 	<string>將介面字級套用至純文字</string>
 	<key>Automatic detection covers only supported Zoom and Teams screen sharing sessions.</key>
@@ -118,6 +128,8 @@
 	<string>Beta 和 Release</string>
 	<key>Beta only</key>
 	<string>僅 Beta</string>
+	<key>Blossom</key>
+	<string>橙花麥芽</string>
 	<key>Blue tag</key>
 	<string>藍色標籤</string>
 	<key>By line</key>
@@ -126,6 +138,8 @@
 	<string>按段落分割</string>
 	<key>By separator</key>
 	<string>按分隔符號分割</string>
+	<key>Cacao</key>
+	<string>黑巧橡木</string>
 	<key>Cancel</key>
 	<string>取消</string>
 	<key>Card group</key>
@@ -140,6 +154,8 @@
 	<string>分類標籤排序</string>
 	<key>Changes are saved only when you choose Save current setting.</key>
 	<string>按下「儲存目前設定」後才會套用變更。</string>
+	<key>Changes the running app's Dock icon. Finder and other system views keep the bundled default icon.</key>
+	<string>更改執行中 App 的 Dock 圖示。Finder 等系統顯示方式仍使用 App 內建的預設圖示。</string>
 	<key>Check for updates</key>
 	<string>檢查更新</string>
 	<key>Check for updates at launch</key>
@@ -164,6 +180,8 @@
 	<string>選擇原文或子項</string>
 	<key>Choose what clicking or hovering over a clipboard card does.</key>
 	<string>設定按一下、按兩下、按右鍵或將游標停在卡片上時的動作。</string>
+	<key>Citrus</key>
+	<string>經典柑橘</string>
 	<key>Clear Unpinned Items</key>
 	<string>清除未置頂項目</string>
 	<key>Clear the search</key>
@@ -188,6 +206,8 @@
 	<string>剪貼板卡片</string>
 	<key>Close the panel</key>
 	<string>關閉面板</string>
+	<key>Coastal Peat</key>
+	<string>泥煤海風</string>
 	<key>Collapse apps</key>
 	<string>收合 App</string>
 	<key>Collapsed</key>
@@ -248,6 +268,8 @@
 	<string>日期和時間</string>
 	<key>Debug tools</key>
 	<string>除錯工具</string>
+	<key>Default app icon</key>
+	<string>預設 App 圖示</string>
 	<key>Default mode icon</key>
 	<string>預設模式圖示</string>
 	<key>Delete</key>
@@ -348,6 +370,10 @@
 	<string>進一步調整可見內容</string>
 	<key>First card</key>
 	<string>第一張卡片</string>
+	<key>Flavor color</key>
+	<string>風味配色</string>
+	<key>Flavor themes</key>
+	<string>風味主題</string>
 	<key>Focus a field in the destination app and check Accessibility. You can also copy the card and press ⌘V.</key>
 	<string>先選取目標 App 的輸入框，再檢查輔助使用權限。也可以拷貝卡片後按 ⌘V。</string>
 	<key>Focus the row above</key>
@@ -408,6 +434,8 @@
 	<string>歷史記錄容量</string>
 	<key>History shortcut</key>
 	<string>歷史面板快速鍵</string>
+	<key>Honey</key>
+	<string>蜂蜜香草</string>
 	<key>Hover after a short delay</key>
 	<string>短暫停留後</string>
 	<key>Hover delay (seconds)</key>
@@ -422,6 +450,8 @@
 	<string>敏感內容的處理方式</string>
 	<key>Human contributors</key>
 	<string>人工翻譯</string>
+	<key>Icon light and dark variants</key>
+	<string>圖示深淺色</string>
 	<key>Illustration: pin useful cards and arrange a paste stack.</key>
 	<string>示意圖：將常用卡片置頂，並排列待貼上清單。</string>
 	<key>Illustration: the menu bar opens a searchable row of clipboard cards.</key>
@@ -608,6 +638,8 @@
 	<string>選用。在「輔助使用」中開啟 WhiskyMac 後即可直接貼上。也可以先拷貝卡片，再按 ⌘V。</string>
 	<key>Orange tag</key>
 	<string>橙色標籤</string>
+	<key>Orchard</key>
+	<string>蘋果梨</string>
 	<key>Original Whisk on GitHub</key>
 	<string>原版 Whisk 的 GitHub 儲存庫</string>
 	<key>Original text</key>
@@ -754,6 +786,8 @@
 	<string>重設…</string>
 	<key>Restore Defaults</key>
 	<string>回復預設設定</string>
+	<key>Restore default app icon</key>
+	<string>回復預設 App 圖示</string>
 	<key>Restore default order</key>
 	<string>恢復預設排序</string>
 	<key>Restore default size</key>
@@ -890,6 +924,8 @@
 	<string>設定…</string>
 	<key>Sharing toolbar detected. Content is hidden.</key>
 	<string>偵測到分享工具列，內容已遮蔽。</string>
+	<key>Sherry</key>
+	<string>雪莉桶</string>
 	<key>Shortcuts</key>
 	<string>快速鍵</string>
 	<key>Shortcuts reset</key>

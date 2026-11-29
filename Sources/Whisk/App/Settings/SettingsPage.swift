@@ -69,7 +69,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
 
 enum SettingsSectionID: String, CaseIterable, Identifiable {
     case startup, menuAndDock, language, sounds
-    case statusIcons, navigation, colors, cards, filterTags
+    case statusIcons, navigation, flavorThemes, colors, cards, filterTags
     case retention, clearHistory
     case filters, normalInteractions, privacyInteractions, pinnedItems
     case screenSharingProtection, sensitiveAccess, secretRecognition, network
@@ -83,7 +83,7 @@ enum SettingsSectionID: String, CaseIterable, Identifiable {
         switch self {
         case .debugging: .debug
         case .startup, .menuAndDock, .language, .sounds: .general
-        case .statusIcons, .navigation, .colors, .cards, .filterTags: .appearance
+        case .statusIcons, .navigation, .flavorThemes, .colors, .cards, .filterTags: .appearance
         case .retention, .clearHistory: .history
         case .filters, .normalInteractions, .privacyInteractions, .pinnedItems: .interactions
         case .screenSharingProtection, .sensitiveAccess, .secretRecognition, .network: .privacy
@@ -101,6 +101,7 @@ enum SettingsSectionID: String, CaseIterable, Identifiable {
         case .sounds: settingsSearchText("Sounds and effects")
         case .statusIcons: settingsSearchText("Menu bar icons")
         case .navigation: settingsSearchText("Settings navigation")
+        case .flavorThemes: settingsSearchText("Flavor themes")
         case .colors: settingsSearchText("Display and theme colors")
         case .cards: settingsSearchText("Clipboard cards")
         case .filterTags: settingsSearchText("Filter tags")

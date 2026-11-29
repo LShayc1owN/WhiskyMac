@@ -38,6 +38,8 @@
 	<string>WhiskyMacについて</string>
 	<key>Accent color</key>
 	<string>アクセントカラー</string>
+	<key>Accent light and dark variants</key>
+	<string>アクセントカラーのライト・ダーク切替</string>
 	<key>Accessibility</key>
 	<string>アクセシビリティ</string>
 	<key>Accessibility access is needed to check sharing toolbars. Content is hidden as a precaution.</key>
@@ -84,6 +86,8 @@
 	<string>App Store向けの追加許諾</string>
 	<key>App filters show application names in the filter bar, independently of source labels on cards. Clipboard content stays hidden.</key>
 	<string>アプリフィルタを使うと、フィルタバーにアプリ名を表示できます。カード上のコピー元は別の設定で管理できます。クリップボードの内容は非表示のままです。</string>
+	<key>App icon artwork</key>
+	<string>Appアイコンのデザイン</string>
 	<key>Appearance</key>
 	<string>外観</string>
 	<key>Appearance and card size</key>
@@ -92,6 +96,10 @@
 	<string>記録時にこのMacで最前面にあったアプリです。実際のコピー元は確認されていません。</string>
 	<key>Applies when you turn on privacy protection and set Hover to Preview. Blur softens the edge of the visible area. Screen recordings can capture that area. Protection triggered by detection keeps all content hidden.</key>
 	<string>プライバシー保護をオンにし、ポインタを重ねたときの操作を「プレビュー」に設定すると適用されます。ぼかしで表示範囲の境界をなじませます。表示した範囲は画面収録に映ることがあります。検出によって保護がオンになった場合は、すべての内容が非表示のままです。</string>
+	<key>Apply a flavor theme</key>
+	<string>フレーバーテーマを適用</string>
+	<key>Apply a matching icon and accent, then adjust either one separately.</key>
+	<string>アイコンとアクセントカラーの組み合わせを適用し、それぞれ個別に調整できます。</string>
 	<key>Apply interface font size to plain text</key>
 	<string>プレーンテキストにインターフェイスの文字サイズを適用</string>
 	<key>Automatic detection covers only supported Zoom and Teams screen sharing sessions.</key>
@@ -118,6 +126,8 @@
 	<string>BetaとRelease</string>
 	<key>Beta only</key>
 	<string>Betaのみ</string>
+	<key>Blossom</key>
+	<string>オレンジの花とモルト</string>
 	<key>Blue tag</key>
 	<string>青のタグ</string>
 	<key>By line</key>
@@ -126,6 +136,8 @@
 	<string>段落ごと</string>
 	<key>By separator</key>
 	<string>区切り文字ごと</string>
+	<key>Cacao</key>
+	<string>カカオとオーク</string>
 	<key>Cancel</key>
 	<string>キャンセル</string>
 	<key>Card group</key>
@@ -140,6 +152,8 @@
 	<string>カテゴリタグの順序</string>
 	<key>Changes are saved only when you choose Save current setting.</key>
 	<string>「現在の設定を保存」を選ぶと変更が保存されます。</string>
+	<key>Changes the running app's Dock icon. Finder and other system views keep the bundled default icon.</key>
+	<string>実行中のAppのDockアイコンを変更します。Finderなどのシステム表示では、付属のデフォルトアイコンが使われます。</string>
 	<key>Check for updates</key>
 	<string>アップデートを確認</string>
 	<key>Check for updates at launch</key>
@@ -164,6 +178,8 @@
 	<string>元の内容または分割した部分を選択</string>
 	<key>Choose what clicking or hovering over a clipboard card does.</key>
 	<string>カードをクリックしたときやポインタを重ねたときの動作を設定します。</string>
+	<key>Citrus</key>
+	<string>シトラス</string>
 	<key>Clear Unpinned Items</key>
 	<string>ピン留めしていない項目を消去</string>
 	<key>Clear the search</key>
@@ -188,6 +204,8 @@
 	<string>クリップボードのカード</string>
 	<key>Close the panel</key>
 	<string>パネルを閉じる</string>
+	<key>Coastal Peat</key>
+	<string>海辺のピート</string>
 	<key>Collapse apps</key>
 	<string>アプリの表示を減らす</string>
 	<key>Collapsed</key>
@@ -248,6 +266,8 @@
 	<string>日付と時刻</string>
 	<key>Debug tools</key>
 	<string>デバッグツール</string>
+	<key>Default app icon</key>
+	<string>デフォルトのAppアイコン</string>
 	<key>Default mode icon</key>
 	<string>通常モードのアイコン</string>
 	<key>Delete</key>
@@ -348,6 +368,10 @@
 	<string>表示する情報を調整</string>
 	<key>First card</key>
 	<string>最初のカード</string>
+	<key>Flavor color</key>
+	<string>フレーバーカラー</string>
+	<key>Flavor themes</key>
+	<string>フレーバーテーマ</string>
 	<key>Focus a field in the destination app and check Accessibility. You can also copy the card and press ⌘V.</key>
 	<string>ペースト先の入力欄を選び、「アクセシビリティ」の許可を確認してください。カードをコピーして⌘Vを押すこともできます。</string>
 	<key>Focus the row above</key>
@@ -408,6 +432,8 @@
 	<string>履歴の上限</string>
 	<key>History shortcut</key>
 	<string>履歴のショートカット</string>
+	<key>Honey</key>
+	<string>ハニーとバニラ</string>
 	<key>Hover after a short delay</key>
 	<string>少し待ってから実行</string>
 	<key>Hover delay (seconds)</key>
@@ -422,6 +448,8 @@
 	<string>機密項目の仕組み</string>
 	<key>Human contributors</key>
 	<string>人による翻訳協力</string>
+	<key>Icon light and dark variants</key>
+	<string>アイコンのライト・ダーク切替</string>
 	<key>Illustration: pin useful cards and arrange a paste stack.</key>
 	<string>ピン留めしたカードと連続ペーストの順序を示すイラスト。</string>
 	<key>Illustration: the menu bar opens a searchable row of clipboard cards.</key>
@@ -608,6 +636,8 @@
 	<string>任意。直接ペーストするには「アクセシビリティ」で WhiskyMac を有効にします。カードをコピーして ⌘V を押すこともできます。</string>
 	<key>Orange tag</key>
 	<string>オレンジのタグ</string>
+	<key>Orchard</key>
+	<string>リンゴと洋ナシ</string>
 	<key>Original Whisk on GitHub</key>
 	<string>GitHubで元のWhiskを見る</string>
 	<key>Original text</key>
@@ -754,6 +784,8 @@
 	<string>リセット…</string>
 	<key>Restore Defaults</key>
 	<string>デフォルトの設定に戻す</string>
+	<key>Restore default app icon</key>
+	<string>デフォルトのAppアイコンに戻す</string>
 	<key>Restore default order</key>
 	<string>デフォルトの順序に戻す</string>
 	<key>Restore default size</key>
@@ -890,6 +922,8 @@
 	<string>設定…</string>
 	<key>Sharing toolbar detected. Content is hidden.</key>
 	<string>共有ツールバーを検出しました。内容は非表示です。</string>
+	<key>Sherry</key>
+	<string>シェリー樽</string>
 	<key>Shortcuts</key>
 	<string>ショートカット</string>
 	<key>Shortcuts reset</key>

@@ -23,6 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let generalSettings: GeneralSettingsStore
     private let copySoundPlayer = CopySoundPlayer()
     private let appearance: AppearanceSettingsStore
+    private let applicationIcon = ApplicationIconController()
     private let vimKeymap: VimBindingsStore
     private let loginItem = LoginItemManager()
     private let updateChecker: UpdateChecker
@@ -51,6 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var sharingMonitor: SharingMonitor?
     private var windowObserver: NSObjectProtocol?
     private var colorObserver: NSObjectProtocol?
+    private var systemAppearanceObserver: NSKeyValueObservation?
     private var sessionObservers: [NSObjectProtocol] = []
 
     init(
@@ -80,15 +82,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppLocalization.language = appearance.language.code
+        appearance.updateSystemTone(AppearanceMode.systemColorScheme == .dark ? .dark : .light)
         AppAccent.color = appearance.nsAccent
         appearance.changed = { [weak self] in self?.applyAppearance() }
+        applicationIcon.apply(appearance.resolvedApplicationIcon())
         windowObserver = MainRunLoop.observe(NSWindow.willCloseNotification) { [weak self] note in
             guard let self, let window = note.object as? NSWindow,
                 window === self.settingsWindow || window === self.onboardingWindow
             else { return }
             if window === self.settingsWindow {
                 self.panelController?.cancelSizePreview()
+                self.keyBindings.endRecording()
                 NotificationCenter.default.post(name: .settingsWindowClosed, object: nil)
+                self.settingsUI?.detachContent()
+                self.settingsUI = nil
             } else {
                 self.keyBindings.endRecording()
                 self.onboardingUI = nil
@@ -97,6 +104,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         colorObserver = MainRunLoop.observe(NSColor.systemColorsDidChangeNotification) { [weak self] _ in
             self?.applyAppearance(forceColor: true)
+        }
+        // The application inherits the system appearance. Individual windows keep their own preferences.
+        systemAppearanceObserver = NSApp.observe(\.effectiveAppearance, options: [.new]) { [weak self] _, _ in
+            Task { @MainActor [weak self] in
+                self?.appearance.updateSystemTone(AppearanceMode.systemColorScheme == .dark ? .dark : .light)
+            }
         }
         updateDockIcon()
         let opened = openStore()
@@ -374,6 +387,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return clipboard.openingThumbnailItems(
                 slotLimit: PanelThumbnailPreparation.slotLimit(width: width, stride: stateStore.cardStride))
         }
+        sessionObservers.append(
+            MainRunLoop.observe(NSApplication.didChangeScreenParametersNotification) { [weak self] _ in
+                self?.thumbnailPreparation?.schedule()
+            })
         clipboard.setLayoutDirection(
             NSApp.userInterfaceLayoutDirection == .rightToLeft ? .rightToLeft : .leftToRight)
         // willSet semantics again: hop to the next cycle so the policy is
@@ -496,8 +513,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         openSettings()
         precondition(settingsWindow?.isVisible == true && NSApp.activationPolicy() == .regular)
         precondition(settingsWindow?.title == localized("WhiskyMac Settings"))
-        settingsWindow?.close()
+        let previousWindow = settingsWindow
+        previousWindow?.close()
+        precondition(settingsWindow == nil && previousWindow?.contentView == nil && previousWindow?.toolbar == nil)
         precondition(NSApp.activationPolicy() == .accessory)
+        openSettings()
+        precondition(settingsWindow !== previousWindow && settingsWindow?.isVisible == true)
+        settingsWindow?.close()
         appearance.statusClick = .menu
         precondition(appearance.statusClick.opensMenu(rightClick: false))
         appearance.statusClick = .history
@@ -802,6 +824,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         stateStore.configureCards(side: side)
         stateStore.configureFilterTags(scale: scale)
         panelController?.cardSizeDidChange()
+        thumbnailPreparation?.schedule()
     }
 
     @MainActor private func exportDiagnostics() async throws {
@@ -848,14 +871,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 ? $0 : nil
         }
         if settingsWindow == nil {
-            settingsUI = makeSettingsWindow(initialPage: destination?.page ?? .general)
+            let lastPage = settingsSearch.lastViewedSection?.page
+            settingsUI = makeSettingsWindow(initialPage: destination?.page ?? lastPage ?? .general)
         }
         settingsUI?.prepareForPresentation()
         settingsWindow?.center()
         if appearance.dockIcon != .never { NSApp.setActivationPolicy(.regular) }
         NSApp.activate(ignoringOtherApps: true)
         settingsWindow?.makeKeyAndOrderFront(nil)
-        DispatchQueue.main.async {
+        DispatchQueue.main.async { [weak window = settingsWindow] in
+            guard window?.isVisible == true else { return }
             if let destination {
                 NotificationCenter.default.post(
                     name: .settingsPageRequested,
@@ -876,6 +901,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func applyAppearance(forceColor: Bool = false) {
+        applicationIcon.apply(appearance.resolvedApplicationIcon())
         let languageChanged = AppLocalization.language != appearance.language.code
         let accentChanged = !AppAccent.color.isEqual(appearance.nsAccent)
         AppLocalization.language = appearance.language.code
@@ -928,6 +954,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         if let windowObserver { NotificationCenter.default.removeObserver(windowObserver) }
         if let colorObserver { NotificationCenter.default.removeObserver(colorObserver) }
+        systemAppearanceObserver?.invalidate()
+        systemAppearanceObserver = nil
         appearance.changed = nil
         sharingMonitor?.stop()
         stateStore?.sensitiveSession.clear()

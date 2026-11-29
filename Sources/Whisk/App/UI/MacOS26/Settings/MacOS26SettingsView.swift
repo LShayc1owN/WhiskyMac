@@ -39,7 +39,7 @@ struct MacOS26SettingsView: View {
     @State var detectionCoverageExpanded = false
     @State var temporarySessionsExpanded = false
     @State var selectedPage = SettingsPage.general
-    @State private var selectedSection: SettingsSectionID?
+    @State var selectedSection: SettingsSectionID?
     @FocusState private var focusedNavigation: NavigationDestination?
     @Namespace private var tabSelection
     @Environment(\.accessibilityReduceMotion) var reduceMotion
@@ -75,6 +75,8 @@ struct MacOS26SettingsView: View {
         SettingsSearchContext(
             isProtected: privacy.isProtected, checksForUpdates: distribution.checksForUpdates,
             customAccent: appearance.accentMode == .custom,
+            flavorAccent: appearance.accentMode == .flavor,
+            flavorIcon: appearance.applicationIconID != ApplicationIconChoice.bundledDefault.id,
             normalHover: general.interactions.hover == .preview,
             privacyHover: general.privacyInteractions.hover == .preview,
             automaticProtection: privacy.automaticEnabled, vimEnabled: general.vimNavigation,
@@ -130,6 +132,7 @@ struct MacOS26SettingsView: View {
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: .settingsWindowClosed)) { _ in
+                search.lastViewedSection = selectedSectionID
                 store.endRecording()
                 resetUndo.dismiss()
                 cardSizeDraft.revert()

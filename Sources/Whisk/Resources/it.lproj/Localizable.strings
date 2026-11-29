@@ -38,6 +38,8 @@
 	<string>Informazioni sull’app</string>
 	<key>Accent color</key>
 	<string>Colore di accento</string>
+	<key>Accent light and dark variants</key>
+	<string>Varianti chiara e scura del colore in evidenza</string>
 	<key>Accessibility</key>
 	<string>Accessibilità</string>
 	<key>Accessibility access is needed to check sharing toolbars. Content is hidden as a precaution.</key>
@@ -84,6 +86,8 @@
 	<string>Eccezione App Store</string>
 	<key>App filters show application names in the filter bar, independently of source labels on cards. Clipboard content stays hidden.</key>
 	<string>I filtri mostrano i nomi delle app nella barra dei filtri, indipendentemente dalle origini sulle schede. Il contenuto degli appunti rimane nascosto.</string>
+	<key>App icon artwork</key>
+	<string>Stile dell’icona dell’app</string>
 	<key>Appearance</key>
 	<string>Aspetto</string>
 	<key>Appearance and card size</key>
@@ -92,6 +96,10 @@
 	<string>L’app era in primo piano al momento della registrazione. L’origine dell’elemento non è verificata.</string>
 	<key>Applies when you turn on privacy protection and set Hover to Preview. Blur softens the edge of the visible area. Screen recordings can capture that area. Protection triggered by detection keeps all content hidden.</key>
 	<string>Si applica quando attivi la protezione della privacy e scegli «Anteprima» al passaggio del puntatore. La sfocatura ammorbidisce il bordo dell’area visibile, che può apparire in una registrazione dello schermo. Quando il rilevamento attiva la protezione, tutto il contenuto resta nascosto.</string>
+	<key>Apply a flavor theme</key>
+	<string>Applica un tema dei sapori</string>
+	<key>Apply a matching icon and accent, then adjust either one separately.</key>
+	<string>Applica un’icona e un colore abbinati. Puoi modificarli separatamente.</string>
 	<key>Apply interface font size to plain text</key>
 	<string>Applica la dimensione del testo dell’interfaccia al testo semplice</string>
 	<key>Automatic detection covers only supported Zoom and Teams screen sharing sessions.</key>
@@ -118,6 +126,8 @@
 	<string>Beta e versioni stabili</string>
 	<key>Beta only</key>
 	<string>Solo beta</string>
+	<key>Blossom</key>
+	<string>Fiori d’arancio e malto</string>
 	<key>Blue tag</key>
 	<string>Etichetta blu</string>
 	<key>By line</key>
@@ -126,6 +136,8 @@
 	<string>Per paragrafo</string>
 	<key>By separator</key>
 	<string>Per separatore</string>
+	<key>Cacao</key>
+	<string>Cacao e rovere</string>
 	<key>Cancel</key>
 	<string>Annulla</string>
 	<key>Card group</key>
@@ -140,6 +152,8 @@
 	<string>Ordine delle categorie</string>
 	<key>Changes are saved only when you choose Save current setting.</key>
 	<string>Seleziona «Salva impostazione attuale» per applicare le modifiche.</string>
+	<key>Changes the running app's Dock icon. Finder and other system views keep the bundled default icon.</key>
+	<string>Modifica l’icona nel Dock dell’app in esecuzione. Il Finder e le altre viste di sistema mantengono l’icona predefinita inclusa.</string>
 	<key>Check for updates</key>
 	<string>Controlla aggiornamenti</string>
 	<key>Check for updates at launch</key>
@@ -164,6 +178,8 @@
 	<string>Scegli l’originale o le parti divise</string>
 	<key>Choose what clicking or hovering over a clipboard card does.</key>
 	<string>Scegli cosa accade quando fai clic su una scheda degli appunti o ci passi sopra con il puntatore.</string>
+	<key>Citrus</key>
+	<string>Agrumi</string>
 	<key>Clear Unpinned Items</key>
 	<string>Cancella gli elementi non fissati</string>
 	<key>Clear the search</key>
@@ -188,6 +204,8 @@
 	<string>Schede degli appunti</string>
 	<key>Close the panel</key>
 	<string>Chiudi il pannello</string>
+	<key>Coastal Peat</key>
+	<string>Torba marina</string>
 	<key>Collapse apps</key>
 	<string>Mostra meno app</string>
 	<key>Collapsed</key>
@@ -248,6 +266,8 @@
 	<string>Data e ora</string>
 	<key>Debug tools</key>
 	<string>Strumenti di debug</string>
+	<key>Default app icon</key>
+	<string>Icona predefinita dell’app</string>
 	<key>Default mode icon</key>
 	<string>Icona della modalità normale</string>
 	<key>Delete</key>
@@ -348,6 +368,10 @@
 	<string>Regola ciò che resta visibile</string>
 	<key>First card</key>
 	<string>Prima scheda</string>
+	<key>Flavor color</key>
+	<string>Colore del sapore</string>
+	<key>Flavor themes</key>
+	<string>Temi dei sapori</string>
 	<key>Focus a field in the destination app and check Accessibility. You can also copy the card and press ⌘V.</key>
 	<string>Seleziona un campo nell’app di destinazione e verifica Accessibilità. Puoi anche copiare la scheda e premere ⌘V.</string>
 	<key>Focus the row above</key>
@@ -408,6 +432,8 @@
 	<string>Limite della cronologia</string>
 	<key>History shortcut</key>
 	<string>Scorciatoia cronologia</string>
+	<key>Honey</key>
+	<string>Miele e vaniglia</string>
 	<key>Hover after a short delay</key>
 	<string>Dopo una breve pausa</string>
 	<key>Hover delay (seconds)</key>
@@ -422,6 +448,8 @@
 	<string>Come vengono gestiti gli elementi sensibili</string>
 	<key>Human contributors</key>
 	<string>Collaboratori umani</string>
+	<key>Icon light and dark variants</key>
+	<string>Varianti chiara e scura dell’icona</string>
 	<key>Illustration: pin useful cards and arrange a paste stack.</key>
 	<string>Illustrazione di schede fissate e di una sequenza di incolla.</string>
 	<key>Illustration: the menu bar opens a searchable row of clipboard cards.</key>
@@ -608,6 +636,8 @@
 	<string>Facoltativo. Abilita WhiskyMac in Accessibilità per incollare direttamente. Puoi anche copiare una scheda e premere ⌘V.</string>
 	<key>Orange tag</key>
 	<string>Etichetta arancione</string>
+	<key>Orchard</key>
+	<string>Mela e pera</string>
 	<key>Original Whisk on GitHub</key>
 	<string>Progetto originale Whisk su GitHub</string>
 	<key>Original text</key>
@@ -754,6 +784,8 @@
 	<string>Ripristina…</string>
 	<key>Restore Defaults</key>
 	<string>Ripristina le impostazioni predefinite</string>
+	<key>Restore default app icon</key>
+	<string>Ripristina l’icona predefinita dell’app</string>
 	<key>Restore default order</key>
 	<string>Ripristina l’ordine predefinito</string>
 	<key>Restore default size</key>
@@ -890,6 +922,8 @@
 	<string>Impostazioni…</string>
 	<key>Sharing toolbar detected. Content is hidden.</key>
 	<string>Barra di condivisione rilevata. Il contenuto è nascosto.</string>
+	<key>Sherry</key>
+	<string>Botte di sherry</string>
 	<key>Shortcuts</key>
 	<string>Abbreviazioni da tastiera</string>
 	<key>Shortcuts reset</key>

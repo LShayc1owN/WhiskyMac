@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Orchard / Light Overhang</title>
+<desc>WhiskyMac app icon study. Green apple &amp; pear. Editable grouped vector artwork.</desc>
+<defs><linearGradient id="Glass" x1="0%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#FFF3D4"/><stop offset="50%" stop-color="#E6E6CB"/><stop offset="100%" stop-color="#BFBE9D"/></linearGradient><linearGradient id="Spirit" x1="0%" y1="0%" x2="18%" y2="100%"><stop offset="0%" stop-color="#F4DD93"/><stop offset="50%" stop-color="#BFC268"/><stop offset="100%" stop-color="#8D9757"/></linearGradient><linearGradient id="Surface" x1="0%" y1="0%" x2="18%" y2="100%"><stop offset="0%" stop-color="#F4DD93"/><stop offset="100%" stop-color="#F2CF91"/></linearGradient><linearGradient id="Plate" x1="0%" y1="0%" x2="77%" y2="100%"><stop offset="0%" stop-color="#FFF7DF"/><stop offset="50%" stop-color="#F0E5CA"/><stop offset="100%" stop-color="#CDC19F"/></linearGradient></defs>
+<g id="Background" inkscape:groupmode="layer" inkscape:label="Background">
+<rect x="116" y="116" width="792" height="792" rx="183" fill="url(#Plate)" stroke="#C3AD79" stroke-width="5"/><rect x="125" y="125" width="774" height="774" rx="174" fill="none" stroke="#FFFAE6" stroke-width="4" opacity=".59"/>
+</g>
+<g id="Foreground" transform="translate(512 525) scale(1.185) translate(-512 -512)">
+<g id="Flavor-Cues" inkscape:groupmode="layer" inkscape:label="Flavor Cues">
+<path d="M666 306 Q646 259 677 228" fill="none" stroke="#65452F" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M666 272 C672 219 740 183 791 203 C770 252 728 274 666 272Z" fill="#74975D" stroke="#3B603F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M670 301 C744 248 816 307 816 381 C816 476 731 511 674 471 C610 499 549 436 550 377 C549 313 604 271 670 301Z" fill="#F7EACA" stroke="#577B4D" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M651 393 Q618 348 645 339 Q670 335 651 393Z" fill="#795134"/><path d="M680 396 Q697 339 722 359 Q743 379 680 396Z" fill="#795134"/>
+</g><g id="Aroma" inkscape:groupmode="layer" inkscape:label="Aroma">
+<path d="M351 361 C316 312 402 277 380 212 M442 348 C421 319 471 290 455 258" fill="none" stroke="#386251" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g id="Glass-and-Liquid" inkscape:groupmode="layer" inkscape:label="Glass and Liquid">
+<path d="M229 434 Q513 366 795 434 L568 658 Q545 681 543 713 L543 805 Q545 823 570 827 L644 842 Q674 850 662 871 Q643 892 514 892 Q385 892 363 871 Q352 851 380 842 L456 827 Q482 823 482 805 L482 713 Q481 681 456 658 Z" fill="url(#Glass)" stroke="#315348" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M275 474 Q514 424 749 474 L551 647 Q514 681 474 647 Z" fill="url(#Spirit)"/><path d="M275 474 Q515 434 749 474 Q514 512 275 474Z" fill="url(#Surface)"/><path d="M229 434 Q512 482 795 434" fill="none" stroke="#315348" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g id="Glass-Highlights" inkscape:groupmode="layer" inkscape:label="Glass Highlights">
+<path d="M313 507 L434 616 M401 864 Q510 884 623 864" fill="none" opacity=".76" stroke="#FFF0CA" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

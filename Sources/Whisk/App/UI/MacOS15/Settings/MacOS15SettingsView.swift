@@ -39,7 +39,7 @@ struct MacOS15SettingsView: View {
     @State private var cardSizeDraft = SizeSettingDraft()
     @State private var tagSizeDraft = SizeSettingDraft()
     @State private var systemColorScheme = AppearanceMode.systemColorScheme
-    @State private var selectedSection: SettingsSectionID?
+    @State var selectedSection: SettingsSectionID?
     @State private var minimumSidebarWidth = AppearanceSettingsStore.sidebarWidthRange.lowerBound
     @State private var sidebarDragStart: CGFloat?
     @State private var detectionCoverageExpanded = false
@@ -72,6 +72,8 @@ struct MacOS15SettingsView: View {
         SettingsSearchContext(
             isProtected: privacy.isProtected, checksForUpdates: distribution.checksForUpdates,
             customAccent: appearance.accentMode == .custom,
+            flavorAccent: appearance.accentMode == .flavor,
+            flavorIcon: appearance.applicationIconID != ApplicationIconChoice.bundledDefault.id,
             normalHover: general.interactions.hover == .preview,
             privacyHover: general.privacyInteractions.hover == .preview,
             automaticProtection: privacy.automaticEnabled, vimEnabled: general.vimNavigation,
@@ -180,6 +182,7 @@ struct MacOS15SettingsView: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .settingsWindowClosed)) { _ in
+            search.lastViewedSection = selectedSectionID
             resetUndo.dismiss()
             cardSizeDraft.revert()
             tagSizeDraft.revert()
@@ -616,6 +619,7 @@ struct MacOS15SettingsView: View {
             switch selectedSectionID {
             case .statusIcons: statusIconsSection
             case .navigation: navigationSection
+            case .flavorThemes: flavorThemeSection
             case .colors: displayAndThemeSections
             case .cards: cardsSection
             case .filterTags:
@@ -689,6 +693,72 @@ struct MacOS15SettingsView: View {
         }
     }
 
+    private var flavorThemeSection: some View {
+        let themes = appearance.availableFlavorThemes
+        return Section {
+            Menu {
+                ForEach(themes) { theme in
+                    Button {
+                        appearance.applyFlavorTheme(theme)
+                    } label: {
+                        if appearance.activeFlavorTheme == theme {
+                            Label(theme.label, systemImage: "checkmark")
+                        } else {
+                            Text(theme.label)
+                        }
+                    }
+                }
+            } label: {
+                Text(localized("Apply a flavor theme"))
+            }
+            .disabled(themes.isEmpty)
+            .macOS15SettingsSearchAnchor("flavorTheme")
+            MacOS15SettingsPicker(
+                localized("App icon artwork"),
+                selection: Binding(
+                    get: { appearance.applicationIconID }, set: { appearance.selectApplicationIcon($0) }),
+                display: { id in
+                    appearance.availableApplicationIcons.first(where: { $0.id == id })?.label
+                        ?? ApplicationIconChoice.bundledDefault.label
+                }
+            ) {
+                ForEach(appearance.availableApplicationIcons) { icon in Text(icon.label).tag(icon.id) }
+            }
+            .disabled(appearance.availableApplicationIcons.count < 2)
+            .macOS15SettingsSearchAnchor("applicationIcon")
+            Button(localized("Restore default app icon")) { appearance.resetApplicationIcon() }
+                .disabled(appearance.applicationIconID == ApplicationIconChoice.bundledDefault.id)
+            if appearance.applicationIconID != ApplicationIconChoice.bundledDefault.id {
+                MacOS15SettingsPicker(
+                    localized("Icon light and dark variants"),
+                    selection: $appearance.applicationIconAppearance, display: \.label
+                ) {
+                    ForEach(AppearanceMode.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS15SettingsSearchAnchor("applicationIconAppearance")
+                if let image = appearance.applicationIcons.resolve(
+                    appearance.applicationIconID, tone: appearance.iconTone
+                ).image {
+                    Image(nsImage: image)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 64, height: 64)
+                        .accessibilityHidden(true)
+                }
+            }
+        } header: {
+            Text(localized("Flavor themes"))
+        } footer: {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(localized("Apply a matching icon and accent, then adjust either one separately."))
+                Text(
+                    localized(
+                        "Changes the running app's Dock icon. Finder and other system views keep the bundled default icon."
+                    ))
+            }
+        }
+    }
+
     @ViewBuilder private var displayAndThemeSections: some View {
         Section {
             MacOS15SettingsPicker(
@@ -724,6 +794,26 @@ struct MacOS15SettingsView: View {
                     .labelsHidden()
                 }
                 .macOS15SettingsSearchAnchor("customAccent")
+            } else if appearance.accentMode == .flavor {
+                MacOS15SettingsPicker(
+                    localized("Flavor color"), selection: $appearance.accentFlavor, display: \.label
+                ) {
+                    ForEach(FlavorTheme.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS15SettingsSearchAnchor("accentFlavor")
+                MacOS15SettingsPicker(
+                    localized("Accent light and dark variants"),
+                    selection: $appearance.accentFlavorAppearance, display: \.label
+                ) {
+                    ForEach(AppearanceMode.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS15SettingsSearchAnchor("accentFlavorAppearance")
+                Label {
+                    Text(appearance.accentFlavor.hexLabel(appearance.accentTone))
+                        .monospacedDigit()
+                } icon: {
+                    Circle().fill(appearance.accent).frame(width: 14, height: 14)
+                }
             }
         } header: {
             Text(localized("Theme color"))

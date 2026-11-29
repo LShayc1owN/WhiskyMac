@@ -18,6 +18,8 @@ struct SettingsSearchContext: Equatable {
     var isProtected = false
     var checksForUpdates = Distribution.current.checksForUpdates
     var customAccent = false
+    var flavorAccent = false
+    var flavorIcon = false
     var normalHover = false
     var privacyHover = false
     var automaticProtection = false
@@ -43,7 +45,7 @@ struct SettingsSearchEntry: Identifiable {
         case .statusIcons: "menubar.rectangle"
         case .navigation: "sidebar.left"
         case .colors where id == "interfaceFontSize" || id == "interfaceFontPlainText": "textformat.size"
-        case .colors: "paintpalette"
+        case .colors, .flavorThemes: "paintpalette"
         case .cards: "rectangle.3.group"
         case .filterTags: "tag"
         case .retention: "clock"
@@ -132,6 +134,9 @@ struct SettingsSearchIndex {
         }
         add("statusClick", .menuAndDock, settingsSearchText("Menu bar icon click"))
         add("dockIcon", .menuAndDock, settingsSearchText("Dock icon"))
+        add(
+            "applicationIcon", .flavorThemes, settingsSearchText("App icon artwork"),
+            keywords: settingsSearchText("Restore default app icon"))
         add("language", .language, settingsSearchText("Language"))
         add("captureSound", .sounds, settingsSearchText("Play a sound when a new copy is recorded"))
         add("historySound", .sounds, settingsSearchText("Play a sound when copying from history"))
@@ -142,7 +147,15 @@ struct SettingsSearchIndex {
         add(
             "navigation", .navigation, settingsSearchText("Settings layout"),
             keywords: settingsSearchText("sidebar tabs navigation"))
+        add("flavorTheme", .flavorThemes, settingsSearchText("Apply a flavor theme"))
+        add(
+            "applicationIconAppearance", .flavorThemes, settingsSearchText("Icon light and dark variants"),
+            anchor: context.flavorIcon ? nil : "applicationIcon")
         add("accent", .colors, settingsSearchText("Accent color"), keywords: settingsSearchText("Theme color"))
+        add("accentFlavor", .colors, settingsSearchText("Flavor color"), anchor: context.flavorAccent ? nil : "accent")
+        add(
+            "accentFlavorAppearance", .colors, settingsSearchText("Accent light and dark variants"),
+            anchor: context.flavorAccent ? nil : "accent")
         add(
             "settingsAppearance", .colors, settingsSearchText("Settings window appearance"),
             keywords: settingsSearchText("dark light theme system appearance"))
@@ -281,6 +294,8 @@ struct SettingsSearchIndex {
 }
 
 final class SettingsSearchModel: ObservableObject {
+    /// Last settings location in this session, independent of the search query.
+    var lastViewedSection: SettingsSectionID?
     @Published var query = "" { didSet { if query != oldValue { updateResults() } } }
     @Published private(set) var results: [SettingsSearchEntry] = []
     @Published private(set) var selectedIndex = 0
