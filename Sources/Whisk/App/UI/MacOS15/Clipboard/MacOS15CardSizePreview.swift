@@ -33,6 +33,7 @@ struct MacOS15CardSizePreview: View {
                 Text(AppIdentity.displayName)
                     .font(.system(size: MacOS15ItemCardView.sourceFontSize, weight: .semibold))
                     .lineLimit(1)
+                    .minimumScaleFactor(0.75)
                 Spacer(minLength: 0)
                 Image(systemName: "ellipsis.circle")
                     .foregroundStyle(.secondary)

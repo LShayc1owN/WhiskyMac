@@ -42,7 +42,6 @@ struct MacOS15SettingsSearchScrollView<Content: View>: View {
     @State private var viewportHeight: CGFloat = 0
     @State private var position = ScrollPosition(edge: .top)
     @State private var scrolledRevision: Int?
-    @SettingsAccessibility private var accessibility
 
     private var request: MacOS15SettingsSearchScrollRequest? {
         guard search.destination?.section == section, let id = search.highlightedAnchor,
@@ -65,10 +64,14 @@ struct MacOS15SettingsSearchScrollView<Content: View>: View {
             viewportHeight = height
         }
         .onPreferenceChange(MacOS15SettingsSearchLayoutKey.self) { anchors = $0 }
-        .onChange(of: request, initial: true) { _, request in
+        .task(id: request) {
             guard let request, scrolledRevision != request.revision else { return }
+            await Task.yield()
+            guard !Task.isCancelled else { return }
             scrolledRevision = request.revision
-            withAnimation(accessibility.reduceMotion ? nil : .easeInOut(duration: 0.2)) {
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) {
                 position.scrollTo(y: request.offset)
             }
         }

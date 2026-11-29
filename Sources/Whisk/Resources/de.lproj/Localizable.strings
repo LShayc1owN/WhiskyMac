@@ -254,6 +254,8 @@
 	<string>Updates konnten nicht geprüft werden. Erneut versuchen oder GitHub besuchen.</string>
 	<key>Could not export logs</key>
 	<string>Protokolle konnten nicht exportiert werden</string>
+	<key>Current appearance</key>
+	<string>Aktuell</string>
 	<key>Custom color</key>
 	<string>Eigene Farbe</string>
 	<key>Custom separator (literal text)</key>
@@ -292,8 +294,8 @@
 	<string>Direkt einfügen</string>
 	<key>Disable Developer Mode</key>
 	<string>Entwicklermodus deaktivieren</string>
-	<key>Display and theme colors</key>
-	<string>Darstellung und Designfarben</string>
+	<key>Display and theme</key>
+	<string>Darstellung und Design</string>
 	<key>Do nothing</key>
 	<string>Nichts tun</string>
 	<key>Dock icon</key>
@@ -1048,6 +1050,8 @@
 	<string>Die Quelle überschreitet die zulässige Größe.</string>
 	<key>Theme color</key>
 	<string>Designfarbe</string>
+	<key>Theme preview</key>
+	<string>Designvorschau</string>
 	<key>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</key>
 	<string>Diese Optionen gelten bei aktivem Schutz. Suchbegriffe und freigegebene App-Namen erscheinen auf dem Bildschirm und sind für Bedienungshilfen zugänglich. Der Inhalt der Zwischenablage bleibt verborgen. Wenn die Erkennung den Schutz auslöst, bleiben Inhalte auch beim Verweilen ausgeblendet.</string>
 	<key>Third-party notices</key>

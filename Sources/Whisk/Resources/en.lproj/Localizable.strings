@@ -256,6 +256,8 @@
 	<string>Could not check for updates. Try again or visit GitHub.</string>
 	<key>Could not export logs</key>
 	<string>Could not export logs</string>
+	<key>Current appearance</key>
+	<string>Current</string>
 	<key>Custom color</key>
 	<string>Custom color</string>
 	<key>Custom separator (literal text)</key>
@@ -294,8 +296,8 @@
 	<string>Direct paste</string>
 	<key>Disable Developer Mode</key>
 	<string>Disable Developer Mode</string>
-	<key>Display and theme colors</key>
-	<string>Display and theme colors</string>
+	<key>Display and theme</key>
+	<string>Display and theme</string>
 	<key>Do nothing</key>
 	<string>Do nothing</string>
 	<key>Dock icon</key>
@@ -1050,6 +1052,8 @@
 	<string>The source exceeds the split size limit.</string>
 	<key>Theme color</key>
 	<string>Theme color</string>
+	<key>Theme preview</key>
+	<string>Theme preview</string>
 	<key>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</key>
 	<string>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</string>
 	<key>Third-party notices</key>
