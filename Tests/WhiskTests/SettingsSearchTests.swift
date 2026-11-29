@@ -91,7 +91,12 @@ struct SettingsSearchTests {
         let hidden = SettingsSearchIndex.entries(context: context)
         #expect(
             hidden.first { $0.id == "flavorTheme" }?.destination
-                == SettingsDestination(section: .flavorThemes, anchor: "flavorTheme"))
+                == SettingsDestination(section: .colors, anchor: "flavorTheme"))
+        #expect(
+            SettingsPage.appearance.sections(isProtected: false)
+                == [.statusIcons, .navigation, .colors, .cards, .filterTags])
+        #expect(hidden.first { $0.id == "themePreview" }?.destination.anchor == "themePreview")
+        #expect(hidden.first { $0.id == "applicationIcon" }?.destination.section == .colors)
         #expect(hidden.first { $0.id == "applicationIconAppearance" }?.destination.anchor == "applicationIcon")
         #expect(hidden.first { $0.id == "accentFlavorAppearance" }?.destination.anchor == "accent")
         let loading = hidden.first { $0.id == "lightweightMode" }
@@ -439,6 +444,18 @@ struct SettingsSearchTests {
             await pump(hosting.view)
             #expect(search.destination == SettingsDestination(section: .colors, anchor: "interfaceFontPlainText"))
             #expect(try visibleText(hosting.view).contains("applyinterfacefontsizetoplaintext"))
+
+            search.activate("themePreview")
+            await pump(hosting.view)
+            #expect(search.destination == SettingsDestination(section: .colors, anchor: "themePreview"))
+            let themeText = try visibleText(hosting.view)
+            #expect(themeText.contains("themepreview"))
+            #expect(themeText.contains("settingswindowappearance") && themeText.contains("clipboardappearance"))
+
+            search.activate("flavorTheme")
+            await pump(hosting.view)
+            #expect(search.destination == SettingsDestination(section: .colors, anchor: "flavorTheme"))
+            #expect(try visibleText(hosting.view).contains("flavorthemes"))
 
             search.reset()
         }

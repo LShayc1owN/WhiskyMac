@@ -619,7 +619,6 @@ struct MacOS15SettingsView: View {
             switch selectedSectionID {
             case .statusIcons: statusIconsSection
             case .navigation: navigationSection
-            case .flavorThemes: flavorThemeSection
             case .colors: displayAndThemeSections
             case .cards: cardsSection
             case .filterTags:
@@ -693,26 +692,8 @@ struct MacOS15SettingsView: View {
         }
     }
 
-    private var flavorThemeSection: some View {
-        let themes = appearance.availableFlavorThemes
-        return Section {
-            Menu {
-                ForEach(themes) { theme in
-                    Button {
-                        appearance.applyFlavorTheme(theme)
-                    } label: {
-                        if appearance.activeFlavorTheme == theme {
-                            Label(theme.label, systemImage: "checkmark")
-                        } else {
-                            Text(theme.label)
-                        }
-                    }
-                }
-            } label: {
-                Text(localized("Apply a flavor theme"))
-            }
-            .disabled(themes.isEmpty)
-            .macOS15SettingsSearchAnchor("flavorTheme")
+    private var applicationIconSection: some View {
+        Section {
             MacOS15SettingsPicker(
                 localized("App icon artwork"),
                 selection: Binding(
@@ -736,30 +717,23 @@ struct MacOS15SettingsView: View {
                     ForEach(AppearanceMode.allCases) { option in Text(option.label).tag(option) }
                 }
                 .macOS15SettingsSearchAnchor("applicationIconAppearance")
-                if let image = appearance.applicationIcons.resolve(
-                    appearance.applicationIconID, tone: appearance.iconTone
-                ).image {
-                    Image(nsImage: image)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 64, height: 64)
-                        .accessibilityHidden(true)
-                }
             }
-        } header: {
-            Text(localized("Flavor themes"))
         } footer: {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(localized("Apply a matching icon and accent, then adjust either one separately."))
-                Text(
-                    localized(
-                        "Changes the running app's Dock icon. Finder and other system views keep the bundled default icon."
-                    ))
-            }
+            Text(
+                localized(
+                    "Changes the running app's Dock icon. Finder and other system views keep the bundled default icon."
+                ))
         }
     }
 
     @ViewBuilder private var displayAndThemeSections: some View {
+        Section {
+            MacOS15AppearanceThemePicker(appearance: appearance)
+        } header: {
+            Text(localized("Theme preview"))
+        } footer: {
+            Text(localized("Apply a matching icon and accent, then adjust either one separately."))
+        }
         Section {
             MacOS15SettingsPicker(
                 localized("Settings window appearance"), selection: $appearance.settingsAppearance, display: \.label
@@ -820,6 +794,7 @@ struct MacOS15SettingsView: View {
         } footer: {
             Text(localized("The accent color also highlights the selected clipboard card."))
         }
+        applicationIconSection
         interfaceTextSection
     }
 

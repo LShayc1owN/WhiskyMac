@@ -246,6 +246,7 @@ struct MacOS26CardSizeSample: View {
     @Environment(\.interfaceTypography) private var typography
 
     let side: CGFloat
+    var selectionAccent: Color? = nil
     @Environment(\.colorScheme) private var clipboardScheme
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
@@ -262,6 +263,7 @@ struct MacOS26CardSizeSample: View {
                     Label(AppIdentity.displayName, systemImage: "doc.on.clipboard")
                         .font(typography.font(.callout).weight(.semibold))
                         .lineLimit(1)
+                        .minimumScaleFactor(0.75)
                     Spacer(minLength: 0)
                     Image(systemName: "ellipsis")
                         .font(typography.font(.caption).weight(.semibold))
@@ -285,7 +287,11 @@ struct MacOS26CardSizeSample: View {
             .padding(12)
             .frame(width: side, height: side, alignment: .topLeading)
             .background(MacOS26CardSurface.fill(in: clipboardScheme), in: MacOS26CardSurface.outline)
-            .overlay { MacOS26CardSurface.outline.strokeBorder(MacOS26CardSurface.border(in: contrast)) }
+            .overlay {
+                MacOS26CardSurface.outline.strokeBorder(
+                    selectionAccent ?? MacOS26CardSurface.border(in: contrast),
+                    lineWidth: selectionAccent == nil ? 1 : 2)
+            }
             .padding(8)
         }
         .defaultScrollAnchor(.leading)

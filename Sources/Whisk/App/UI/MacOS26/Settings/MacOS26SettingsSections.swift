@@ -26,8 +26,6 @@ extension MacOS26SettingsView {
             statusIconsSection
         case .navigation:
             navigationSection
-        case .flavorThemes:
-            flavorThemeSection
         case .colors:
             displayAndThemeSections
         case .cards:
@@ -227,26 +225,8 @@ extension MacOS26SettingsView {
         }
     }
 
-    private var flavorThemeSection: some View {
-        let themes = appearance.availableFlavorThemes
-        return Section {
-            Menu {
-                ForEach(themes) { theme in
-                    Button {
-                        appearance.applyFlavorTheme(theme)
-                    } label: {
-                        if appearance.activeFlavorTheme == theme {
-                            Label(theme.label, systemImage: "checkmark")
-                        } else {
-                            Text(theme.label)
-                        }
-                    }
-                }
-            } label: {
-                Text(localized("Apply a flavor theme"))
-            }
-            .disabled(themes.isEmpty)
-            .macOS26SettingsSearchAnchor("flavorTheme")
+    private var applicationIconSection: some View {
+        Section {
             MacOS26MenuRow(
                 localized("App icon artwork"),
                 selection: Binding(
@@ -270,30 +250,23 @@ extension MacOS26SettingsView {
                     ForEach(AppearanceMode.allCases) { option in Text(option.label).tag(option) }
                 }
                 .macOS26SettingsSearchAnchor("applicationIconAppearance")
-                if let image = appearance.applicationIcons.resolve(
-                    appearance.applicationIconID, tone: appearance.iconTone
-                ).image {
-                    Image(nsImage: image)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 64, height: 64)
-                        .accessibilityHidden(true)
-                }
             }
-        } header: {
-            Text(localized("Flavor themes"))
         } footer: {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(localized("Apply a matching icon and accent, then adjust either one separately."))
-                Text(
-                    localized(
-                        "Changes the running app's Dock icon. Finder and other system views keep the bundled default icon."
-                    ))
-            }
+            Text(
+                localized(
+                    "Changes the running app's Dock icon. Finder and other system views keep the bundled default icon."
+                ))
         }
     }
 
     @ViewBuilder private var displayAndThemeSections: some View {
+        Section {
+            MacOS26AppearanceThemePicker(appearance: appearance)
+        } header: {
+            Text(localized("Theme preview"))
+        } footer: {
+            Text(localized("Apply a matching icon and accent, then adjust either one separately."))
+        }
         Section {
             MacOS26MenuRow(
                 localized("Settings window appearance"), selection: $appearance.settingsAppearance, display: \.label
@@ -354,6 +327,7 @@ extension MacOS26SettingsView {
         } footer: {
             Text(localized("The accent color also highlights the selected clipboard card."))
         }
+        applicationIconSection
         interfaceTextSection
     }
 

@@ -254,6 +254,8 @@
 	<string>アップデートを確認できませんでした。もう一度試すか、GitHubで確認してください。</string>
 	<key>Could not export logs</key>
 	<string>ログを書き出せませんでした</string>
+	<key>Current appearance</key>
+	<string>現在</string>
 	<key>Custom color</key>
 	<string>カスタムカラー</string>
 	<key>Custom separator (literal text)</key>
@@ -292,8 +294,8 @@
 	<string>直接ペースト</string>
 	<key>Disable Developer Mode</key>
 	<string>デベロッパモードをオフにする</string>
-	<key>Display and theme colors</key>
-	<string>表示とテーマカラー</string>
+	<key>Display and theme</key>
+	<string>表示とテーマ</string>
 	<key>Do nothing</key>
 	<string>何もしない</string>
 	<key>Dock icon</key>
@@ -1048,6 +1050,8 @@
 	<string>元の内容が分割できるサイズの上限を超えています。</string>
 	<key>Theme color</key>
 	<string>テーマカラー</string>
+	<key>Theme preview</key>
+	<string>テーマのプレビュー</string>
 	<key>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</key>
 	<string>これらのオプションは保護がオンの間に適用されます。検索語と表示を許可したアプリ名は画面に表示され、支援技術でも読み取れます。クリップボードの内容は非表示のままです。検出によって保護がオンになった場合は、ポインタを重ねても内容は表示されません。</string>
 	<key>Third-party notices</key>

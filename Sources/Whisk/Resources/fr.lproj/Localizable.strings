@@ -254,6 +254,8 @@
 	<string>Impossible de vérifier les mises à jour. Réessayez ou consultez GitHub.</string>
 	<key>Could not export logs</key>
 	<string>Impossible d’exporter les journaux</string>
+	<key>Current appearance</key>
+	<string>Actuelle</string>
 	<key>Custom color</key>
 	<string>Couleur personnalisée</string>
 	<key>Custom separator (literal text)</key>
@@ -292,8 +294,8 @@
 	<string>Collage direct</string>
 	<key>Disable Developer Mode</key>
 	<string>Désactiver le mode développeur</string>
-	<key>Display and theme colors</key>
-	<string>Affichage et couleurs du thème</string>
+	<key>Display and theme</key>
+	<string>Affichage et thème</string>
 	<key>Do nothing</key>
 	<string>Ne rien faire</string>
 	<key>Dock icon</key>
@@ -1048,6 +1050,8 @@
 	<string>La source dépasse la taille maximale.</string>
 	<key>Theme color</key>
 	<string>Couleur du thème</string>
+	<key>Theme preview</key>
+	<string>Aperçu du thème</string>
 	<key>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</key>
 	<string>Ces options s’appliquent dès que la protection est active. Les termes recherchés et les noms d’apps autorisés sont visibles à l’écran et accessibles aux technologies d’assistance. Le contenu du presse-papiers reste masqué. Lorsque la détection déclenche la protection, le survol ne révèle aucun contenu.</string>
 	<key>Third-party notices</key>

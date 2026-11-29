@@ -99,6 +99,35 @@ import Testing
         #expect(other.defaults.object(forKey: "applicationIconID") == nil)
     }
 
+    @Test func theme_preview_switches_tones_without_applying_the_preset() throws {
+        let defaults = try IsolatedDefaults()
+        let store = AppearanceSettingsStore(defaults: defaults.defaults)
+        store.settingsAppearance = .dark
+        store.clipboardAppearance = .light
+        store.applyFlavorTheme(.peat)
+        store.accentFlavorAppearance = .dark
+        store.applicationIconAppearance = .light
+        store.updateSystemTone(.dark)
+
+        let current = AppearanceThemePreview(appearance: store, theme: nil, mode: .system)
+        #expect(current.settingsScheme == .dark && current.clipboardScheme == .light)
+        #expect(current.icon.resourceName == FlavorTheme.peat.iconResource(.light))
+        #expect(current.accent == FlavorTheme.peat.accent(.dark).nsColor)
+        let candidate = AppearanceThemePreview(appearance: store, theme: .sherry, mode: .system)
+        #expect(candidate.settingsScheme == .dark && candidate.clipboardScheme == .light)
+        #expect(candidate.icon.resourceName == FlavorTheme.sherry.iconResource(.dark))
+        #expect(candidate.accent == FlavorTheme.sherry.accent(.dark).nsColor)
+        let light = AppearanceThemePreview(appearance: store, theme: .sherry, mode: .light)
+        #expect(light.settingsScheme == .light && light.clipboardScheme == .light)
+        #expect(light.icon.resourceName == FlavorTheme.sherry.iconResource(.light))
+        #expect(light.accent == FlavorTheme.sherry.accent(.light).nsColor)
+
+        let persisted = AppearanceSettingsStore(defaults: defaults.defaults)
+        #expect(store.accentFlavor == .peat && persisted.accentFlavor == .peat)
+        #expect(persisted.applicationIconID == FlavorTheme.peat.id)
+        #expect(persisted.settingsAppearance == .dark && persisted.clipboardAppearance == .light)
+    }
+
     @Test func restoring_default_resets_the_runtime_icon_and_persisted_preference() throws {
         let isolated = try IsolatedDefaults()
         let image = NSImage(size: NSSize(width: 32, height: 32))

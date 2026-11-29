@@ -254,6 +254,8 @@
 	<string>Impossibile verificare gli aggiornamenti. Riprova o visita GitHub.</string>
 	<key>Could not export logs</key>
 	<string>Impossibile esportare i log</string>
+	<key>Current appearance</key>
+	<string>Attuale</string>
 	<key>Custom color</key>
 	<string>Colore personalizzato</string>
 	<key>Custom separator (literal text)</key>
@@ -292,8 +294,8 @@
 	<string>Incolla direttamente</string>
 	<key>Disable Developer Mode</key>
 	<string>Disattiva modalità sviluppatore</string>
-	<key>Display and theme colors</key>
-	<string>Visualizzazione e colori del tema</string>
+	<key>Display and theme</key>
+	<string>Visualizzazione e tema</string>
 	<key>Do nothing</key>
 	<string>Non fare nulla</string>
 	<key>Dock icon</key>
@@ -1048,6 +1050,8 @@
 	<string>La fonte supera il limite di dimensione.</string>
 	<key>Theme color</key>
 	<string>Colore del tema</string>
+	<key>Theme preview</key>
+	<string>Anteprima tema</string>
 	<key>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</key>
 	<string>Queste opzioni si applicano quando la protezione è attiva. I termini di ricerca e i nomi delle app consentite sono visibili sullo schermo e accessibili tramite tecnologie assistive. Il contenuto degli appunti resta nascosto. Quando il rilevamento attiva la protezione, il passaggio del puntatore non mostra alcun contenuto.</string>
 	<key>Third-party notices</key>

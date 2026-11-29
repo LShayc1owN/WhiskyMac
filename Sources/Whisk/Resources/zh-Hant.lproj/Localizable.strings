@@ -256,6 +256,8 @@
 	<string>無法檢查更新。請再試一次，或前往 GitHub 查看。</string>
 	<key>Could not export logs</key>
 	<string>無法匯出日誌</string>
+	<key>Current appearance</key>
+	<string>目前外觀</string>
 	<key>Custom color</key>
 	<string>自選顏色</string>
 	<key>Custom separator (literal text)</key>
@@ -294,8 +296,8 @@
 	<string>直接貼上</string>
 	<key>Disable Developer Mode</key>
 	<string>關閉開發者模式</string>
-	<key>Display and theme colors</key>
-	<string>顯示與主題顏色</string>
+	<key>Display and theme</key>
+	<string>顯示與主題</string>
 	<key>Do nothing</key>
 	<string>不執行操作</string>
 	<key>Dock icon</key>
@@ -1050,6 +1052,8 @@
 	<string>內容超過分割大小上限。</string>
 	<key>Theme color</key>
 	<string>主題色</string>
+	<key>Theme preview</key>
+	<string>主題預覽</string>
 	<key>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</key>
 	<string>保護開啟時，這些選項都會生效。搜尋字詞與允許顯示的 App 名稱會出現在螢幕上，也能透過輔助使用功能讀取。剪貼簿內容會保持隱藏。自動偵測觸發保護時，游標停留也不會顯示內容。</string>
 	<key>Third-party notices</key>
