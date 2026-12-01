@@ -278,8 +278,22 @@ private struct MacOS15SpotlightCard: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(localized("Protected clipboard item"))
-        .accessibilityAction(.default) { perform(store.privacyInteractions.singleClick) }
-        .accessibilityAction(named: Text(localized("Actions"))) { perform(.menu) }
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint(accessibilityActivation.label)
+        .accessibilityAction(.default) { perform(accessibilityActivation) }
+        .accessibilityActions {
+            Button(CardAction.menu.label) { perform(.menu) }
+            Button(CardAction.copy.label) { perform(.copy) }
+            Button(CardAction.paste.label) { perform(.paste) }
+        }
+    }
+
+    private var accessibilityActivation: CardAction {
+        switch store.privacyInteractions.singleClick {
+        case .copy: .copy
+        case .paste: .paste
+        default: .menu
+        }
     }
 
     private func formatLabel(_ number: Int) -> String { localized("Format \(number)") }

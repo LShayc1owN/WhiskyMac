@@ -49,7 +49,12 @@ struct MacOS15SettingsView: View {
     @State var selectedPage = SettingsPage.general
     @SettingsAccessibility private var accessibility
     @Environment(\.colorScheme) private var scheme
-    @FocusState private var focusedNavigation: SettingsPage?
+    @FocusState private var focusedNavigation: NavigationFocus?
+
+    private enum NavigationFocus: Hashable {
+        case page(SettingsPage)
+        case section(SettingsSectionID)
+    }
     @Namespace private var navigationNamespace
     @Namespace private var sidebarIndicatorNamespace
     @Namespace private var topSectionIndicatorNamespace
@@ -211,8 +216,12 @@ struct MacOS15SettingsView: View {
                                     if selectedPage == page { navigationSelection() }
                                 }
                                 .beButton { select(page) }
-                                .buttonStyle(MacOS15SettingsHoverButtonStyle(isSelected: selectedPage == page))
-                                .focused($focusedNavigation, equals: page)
+                                .buttonStyle(
+                                    MacOS15SettingsHoverButtonStyle(
+                                        isSelected: selectedPage == page,
+                                        isKeyboardFocused: focusedNavigation == .page(page))
+                                )
+                                .focused($focusedNavigation, equals: .page(page))
                                 .onMoveCommand { moveNavigation($0, from: page) }
                                 .accessibilityValue(selectedPage == page ? localized("Selected") : "")
                                 .accessibilityAddTraits(selectedPage == page ? .isSelected : [])
@@ -254,7 +263,16 @@ struct MacOS15SettingsView: View {
                                 }
                             }
                             .beButton { selectedSection = section }
-                            .buttonStyle(MacOS15SettingsHoverButtonStyle(isSelected: selectedSectionID == section))
+                            .buttonStyle(
+                                MacOS15SettingsHoverButtonStyle(
+                                    isSelected: selectedSectionID == section,
+                                    isKeyboardFocused: focusedNavigation == .section(section))
+                            )
+                            .focused($focusedNavigation, equals: .section(section))
+                            .onMoveCommand { moveSection($0, from: section) }
+                            .accessibilityValue(selectedSectionID == section ? localized("Selected") : "")
+                            .accessibilityAddTraits(selectedSectionID == section ? .isSelected : [])
+                            .accessibilityIdentifier("settingsSection.\(section.rawValue)")
                             .id(section)
                     }
                 }
@@ -303,8 +321,11 @@ struct MacOS15SettingsView: View {
                             }
                         }
                         .beButton { select(page) }
-                        .buttonStyle(MacOS15SettingsHoverButtonStyle(isSelected: selectedPage == page))
-                        .focused($focusedNavigation, equals: page)
+                        .buttonStyle(
+                            MacOS15SettingsHoverButtonStyle(
+                                isSelected: selectedPage == page, isKeyboardFocused: focusedNavigation == .page(page))
+                        )
+                        .focused($focusedNavigation, equals: .page(page))
                         .onMoveCommand { moveNavigation($0, from: page) }
                         .accessibilityValue(selectedPage == page ? localized("Selected") : "")
                         .accessibilityAddTraits(selectedPage == page ? .isSelected : [])
@@ -410,7 +431,16 @@ struct MacOS15SettingsView: View {
                     }
                 }
                 .beButton { selectedSection = section }
-                .buttonStyle(MacOS15SettingsHoverButtonStyle(isSelected: selectedSectionID == section))
+                .buttonStyle(
+                    MacOS15SettingsHoverButtonStyle(
+                        isSelected: selectedSectionID == section,
+                        isKeyboardFocused: focusedNavigation == .section(section))
+                )
+                .focused($focusedNavigation, equals: .section(section))
+                .onMoveCommand { moveSection($0, from: section) }
+                .accessibilityValue(selectedSectionID == section ? localized("Selected") : "")
+                .accessibilityAddTraits(selectedSectionID == section ? .isSelected : [])
+                .accessibilityIdentifier("settingsSection.\(section.rawValue)")
                 .id(section)
             }
         }
@@ -512,17 +542,28 @@ struct MacOS15SettingsView: View {
     }
 
     private func moveNavigation(_ direction: MoveCommandDirection, from page: SettingsPage) {
-        let pages = visiblePages
-        guard let index = pages.firstIndex(of: page) else { return }
+        guard let next = adjacent(visiblePages, to: page, direction: direction) else { return }
+        focusedNavigation = .page(next)
+        select(next)
+    }
+
+    private func moveSection(_ direction: MoveCommandDirection, from section: SettingsSectionID) {
+        guard let next = adjacent(sectionIDs, to: section, direction: direction) else { return }
+        focusedNavigation = .section(next)
+        selectedSection = next
+    }
+
+    private func adjacent<Item: Equatable>(_ items: [Item], to current: Item, direction: MoveCommandDirection) -> Item?
+    {
+        guard let index = items.firstIndex(of: current) else { return nil }
         let delta: Int
         switch (appearance.navigation, direction) {
         case (.top, .left), (.sidebar, .up): delta = -1
         case (.top, .right), (.sidebar, .down): delta = 1
-        default: return
+        default: return nil
         }
-        let next = pages[min(pages.count - 1, max(0, index + delta))]
-        focusedNavigation = next
-        select(next)
+        let next = index + delta
+        return items.indices.contains(next) ? items[next] : nil
     }
 
     private func select(_ page: SettingsPage) {

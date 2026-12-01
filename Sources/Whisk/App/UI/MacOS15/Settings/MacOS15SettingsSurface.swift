@@ -84,6 +84,7 @@ struct MacOS15SettingsHoverButtonStyle: ButtonStyle {
     @SettingsAccessibility private var accessibility
     @State private var isHovering = false
     var isSelected = false
+    var isKeyboardFocused = false
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -91,6 +92,14 @@ struct MacOS15SettingsHoverButtonStyle: ButtonStyle {
                 Color.primary.opacity(isHovering && !isSelected ? 0.065 : 0),
                 in: RoundedRectangle(cornerRadius: MacOS15SettingsSurface.controlCornerRadius, style: .continuous)
             )
+            .overlay {
+                if isKeyboardFocused {
+                    RoundedRectangle(cornerRadius: MacOS15SettingsSurface.controlCornerRadius)
+                        .strokeBorder(Color(nsColor: .keyboardFocusIndicatorColor), lineWidth: 2)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
             .opacity(configuration.isPressed ? 0.72 : 1)
             .scaleEffect(configuration.isPressed && !accessibility.reduceMotion ? 0.98 : 1)
             .animation(accessibility.reduceMotion ? nil : .easeOut(duration: 0.12), value: isHovering)
