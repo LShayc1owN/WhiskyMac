@@ -172,15 +172,41 @@ struct MacOS15ItemCardView: View, Equatable {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(card.accessibilityLabel)
         .accessibilityValue(cardAccessibilityValue)
-        .accessibilityHint(localized("Uses the configured card action"))
+        .accessibilityHint(accessibilityActivation.label)
         .accessibilityAddTraits(card.isSelected && showsSelection ? [.isButton, .isSelected] : [.isButton])
-        .accessibilityAction(.default) { perform(interactions.singleClick) }
-        .accessibilityAction(named: Text(localized("Actions"))) { perform(.menu) }
-        .accessibilityAction(named: Text(localized("Copy"))) { perform(.copy) }
-        .accessibilityAction(named: Text(card.isPinned ? localized("Unpin") : localized("Pin"))) {
-            actions.togglePin(card.id)
+        .accessibilityAction(.default) { perform(accessibilityActivation) }
+        .accessibilityActions {
+            Button(CardAction.menu.label) { perform(.menu) }
+            Button(CardAction.paste.label) { perform(.paste) }
+            Button(CardAction.copy.label) { perform(.copy) }
+            if !card.contentHidden {
+                Button(CardAction.preview.label) { perform(.preview) }
+                if !card.isSplitGroup, card.transformable {
+                    Button(CardAction.edit.label) { perform(.edit) }
+                }
+                if !card.isSplitGroup, card.transformable || card.variantCount > 1 {
+                    Button(CardAction.split.label) {
+                        if canExport() { actions.split(card.id) }
+                    }
+                }
+            }
+            Button(card.isPinned ? localized("Unpin") : localized("Pin")) {
+                if canExport() { actions.togglePin(card.id) }
+            }
+            Button(localized("Delete")) {
+                if canExport() { actions.delete(card.id) }
+            }
         }
-        .accessibilityAction(named: Text(localized("Delete"))) { actions.delete(card.id) }
+    }
+
+    var accessibilityActivation: CardAction {
+        switch interactions.singleClick {
+        case .none: .menu
+        case .preview where card.contentHidden: .menu
+        case .edit, .split:
+            card.contentHidden || card.isSplitGroup || !card.transformable ? .menu : interactions.singleClick
+        default: interactions.singleClick
+        }
     }
 
     private func setEditingPin(_ editing: Bool) {
