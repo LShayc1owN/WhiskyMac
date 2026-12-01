@@ -10,6 +10,7 @@ import Testing
 
 @Suite struct LocalizationCatalogs {
     private static let languages = ["en", "fr", "de", "it", "zh-Hans", "zh-Hant", "ja"]
+    private static let afdianLanguages: Set<String> = ["en", "zh-Hans", "zh-Hant"]
 
     private struct StringCatalog: Decodable {
         struct Unit: Decodable {
@@ -94,14 +95,20 @@ import Testing
         #expect(source.sourceLanguage == "en")
         for language in Self.languages {
             let compiled = try catalog(language)
-            #expect(Set(compiled.keys) == Set(source.strings.keys), "compiled keys for \(language)")
+            let expectedKeys = source.strings.keys.filter { $0 != "Afdian" || Self.afdianLanguages.contains(language) }
+            #expect(Set(compiled.keys) == Set(expectedKeys), "compiled keys for \(language)")
             let resource = try #require(
                 Bundle.module.url(
                     forResource: "Localizable", withExtension: "strings", subdirectory: nil, localization: language))
             let bundle = try #require(Bundle(url: resource.deletingLastPathComponent()))
             for (key, entry) in source.strings {
                 #expect(entry.extractionState == "manual")
-                #expect(Set(entry.localizations.keys) == Set(Self.languages))
+                let expectedLanguages = key == "Afdian" ? Self.afdianLanguages : Set(Self.languages)
+                #expect(Set(entry.localizations.keys) == expectedLanguages, "\(key)")
+                if !expectedLanguages.contains(language) {
+                    #expect(localized("Afdian", bundle: bundle) == "Afdian")
+                    continue
+                }
                 let translation = try #require(entry.localizations[language])
                 #expect(!translation.units.isEmpty, "missing translation: \(language): \(key)")
                 for unit in translation.units {

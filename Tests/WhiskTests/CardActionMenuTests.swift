@@ -66,6 +66,18 @@ import Testing
         host.displayIfNeeded()
         #expect(host.fittingSize.width <= 312)
         #expect(host.fittingSize.height < 480, "Menu should hug its rows instead of keeping empty bottom space")
+
+        let largeHost = NSHostingView(
+            rootView: view.environment(\.interfaceTypography, InterfaceTypography(percent: 200)))
+        let largeWindow = NSWindow(
+            contentRect: NSRect(x: -10000, y: -10000, width: 624, height: 900),
+            styleMask: .borderless, backing: .buffered, defer: false)
+        largeWindow.isReleasedWhenClosed = false
+        defer { largeWindow.close() }
+        largeWindow.contentView = largeHost
+        largeHost.layoutSubtreeIfNeeded()
+        largeHost.displayIfNeeded()
+        #expect(largeHost.fittingSize.height > host.fittingSize.height)
         if let output = ProcessInfo.processInfo.environment["WHISK_UI_ARTIFACTS"] {
             let target = URL(fileURLWithPath: output)
             try FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)

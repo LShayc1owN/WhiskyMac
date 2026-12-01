@@ -235,6 +235,7 @@ struct MacOS15SettingsSearchField: View {
                 prompt: Text(localized("Search settings")).foregroundStyle(.secondary)
             )
             .textFieldStyle(.plain)
+            .fixedSize(horizontal: false, vertical: true)
             .focused($focused)
             .accessibilityIdentifier("settingsSearchField")
             .onSubmit {

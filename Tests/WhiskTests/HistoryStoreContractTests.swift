@@ -197,6 +197,26 @@ private func sampleItems() throws -> [ClipboardItem] {
 }
 
 @Suite struct SQLiteHistoryStoreSpecifics {
+    @Test func selecting_updates_one_row_and_preserves_other_connections_changes() throws {
+        let harness = StoreHarness(.sqlite)
+        defer { harness.tearDown() }
+        let sql = try SQLiteHistoryStore(databaseURL: harness.databaseURL)
+        let items = try sampleItems()
+        try sql.save(items)
+        let peer = try harness.makeStore()
+        let extra = anItem(.text("another window"), at: date(ms: 1_800_000_000_000))
+        try peer.save([extra] + items)
+        let selection = History(items: items).selecting(items[2].id, at: date(ms: 1_900_000_000_000))
+        let before = sqlite3_total_changes(sql.db)
+        try AnyHistoryStore(sql).saveSelection(selection.items)
+        #expect(sqlite3_total_changes(sql.db) - before == 1)
+        let expected = [selection.items[0], extra, items[0], items[1], items[3]]
+        #expect(try peer.load() == expected)
+        try peer.save(Array(expected.dropFirst()))
+        #expect(throws: HistoryStoreError.self) { try sql.saveSelection(selection.items) }
+        #expect(try sql.load() == Array(expected.dropFirst()))
+    }
+
     @Test func reorder_recency_and_pin_saves_never_update_unchanged_content() throws {
         let harness = StoreHarness(.sqlite)
         defer { harness.tearDown() }

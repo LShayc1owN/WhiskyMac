@@ -91,6 +91,7 @@ final class CopySoundPlayer {
     private let stopOutput: () -> Void
     private let now: () -> TimeInterval
     private var lastPlayed: TimeInterval?
+    private var pendingHistoryCopy: DispatchWorkItem?
     static let minimumInterval: TimeInterval = 0.12
 
     init(
@@ -113,11 +114,32 @@ final class CopySoundPlayer {
         return emit(preferences)
     }
 
+    /// A pasteboard write may finish inside a card's mouse event. Let the
+    /// panel dismiss before decoding audio or opening the output device.
+    /// The caller returns nil while protected. Check again at playback.
+    func scheduleHistoryCopy(preferences: @escaping () -> CopySoundPreferences?) {
+        guard pendingHistoryCopy == nil, let current = preferences(), current.onHistoryCopy, current.safeVolume > 0
+        else { return }
+        let work = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            self.pendingHistoryCopy = nil
+            if let current = preferences() {
+                self.play(.historyCopy, preferences: current, protected: false)
+            }
+        }
+        pendingHistoryCopy = work
+        DispatchQueue.main.async(execute: work)
+    }
+
     /// Explicit audition is available even when automatic feedback is off.
     @discardableResult
     func preview(_ preferences: CopySoundPreferences) -> Bool { emit(preferences) }
 
-    func stop() { stopOutput() }
+    func stop() {
+        pendingHistoryCopy?.cancel()
+        pendingHistoryCopy = nil
+        stopOutput()
+    }
 
     private func emit(_ preferences: CopySoundPreferences) -> Bool {
         guard preferences.safeVolume > 0 else { return false }

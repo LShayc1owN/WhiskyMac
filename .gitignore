@@ -1,4 +1,5 @@
 .build/
+*.profraw
 .swiftpm/
 DerivedData/
 xcuserdata/
@@ -12,6 +13,7 @@ private_keys/
 
 # Local agent context, acceptance evidence and editing workspaces.
 /CLAUDE.md
+/WHISKYMAC_DEV.md
 /AGENTS.md
 /.agents/
 /.claude/

@@ -98,19 +98,33 @@ struct MacOS26SettingsToolbarTests {
         let fixture = try Fixture()
         defer { fixture.window.close() }
         fixture.appearance.setInterfaceFontPercent(300)
-        for language in AppLanguage.allCases {
-            AppLocalization.language = language.code
-            fixture.search.refresh(context: fixture.search.context)
-            await settle(fixture.window)
-            let field = fixture.toolbar.searchField
-            let cell = try #require(field.cell as? NSSearchFieldCell)
-            let font = try #require(field.font)
-            let prompt = try #require(field.placeholderString) as NSString
-            let rect = cell.searchTextRect(forBounds: field.bounds).intersection(field.visibleRect)
-            #expect(prompt as String == localized("Search settings"))
-            #expect(rect.width + 1 >= prompt.size(withAttributes: [.font: font]).width)
-            #expect(rect.height + 2 >= font.ascender - font.descender)
+        for navigation in SettingsNavigation.allCases {
+            fixture.appearance.navigation = navigation
+            for language in AppLanguage.allCases {
+                AppLocalization.language = language.code
+                fixture.search.refresh(context: fixture.search.context)
+                await settle(fixture.window)
+                let field = fixture.toolbar.searchField
+                let cell = try #require(field.cell as? NSSearchFieldCell)
+                let font = try #require(field.font)
+                let prompt = try #require(field.placeholderString) as NSString
+                let rect = cell.searchTextRect(forBounds: field.bounds).intersection(field.visibleRect)
+                let requiredWidth = prompt.size(withAttributes: [.font: font]).width
+                let requiredHeight = font.ascender - font.descender
+                let context = "\(language.rawValue) \(navigation): \(font.fontName) \(font.pointSize) pt, \(rect.size)"
+                #expect(field.window === fixture.window, "\(context)")
+                #expect(font.pointSize == 3 * (NSSearchField().font?.pointSize ?? NSFont.systemFontSize))
+                #expect(prompt as String == localized("Search settings"))
+                #expect(rect.width >= requiredWidth, "\(context)")
+                #expect(rect.height >= requiredHeight, "\(context)")
+                print("Settings search geometry: \(context), needs \(requiredWidth) × \(requiredHeight)")
+            }
         }
+        fixture.edit("shortcuts")
+        fixture.appearance.setInterfaceFontPercent(100)
+        await settle(fixture.window)
+        #expect(fixture.toolbar.searchField.stringValue == "shortcuts")
+        #expect(fixture.window.toolbar?.items.contains { $0 is NSSearchToolbarItem } == true)
     }
 
     @Test(.enabled(if: ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26))

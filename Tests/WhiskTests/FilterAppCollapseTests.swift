@@ -39,7 +39,7 @@ import Testing
         }
     }
 
-    @Test func default_is_collapsed_expand_keeps_types_and_reopen_returns_to_the_start() throws {
+    @Test func default_is_collapsed_expand_keeps_types_and_reopen_returns_to_the_start() async throws {
         _ = NSApplication.shared
         let model = Model()
         let host = NSHostingView(rootView: Row(model: model))
@@ -50,14 +50,15 @@ import Testing
         window.isReleasedWhenClosed = false
         window.contentView = host
         defer { window.contentView = nil; window.close() }
-        func settle() {
+        func settle() async {
+            // Yield the main actor so the measured focus request can run.
             for _ in 0..<8 {
                 host.layoutSubtreeIfNeeded()
-                RunLoop.main.run(until: Date().addingTimeInterval(0.025))
+                try? await Task.sleep(for: .milliseconds(25))
             }
         }
         func descendants(_ view: NSView) -> [NSView] { [view] + view.subviews.flatMap(descendants) }
-        settle()
+        await settle()
         let scroll = try #require(descendants(host).compactMap { $0 as? NSScrollView }.first)
         let document = try #require(scroll.documentView)
         let collapsedWidth = document.frame.width
@@ -68,22 +69,22 @@ import Testing
         #expect(descendants(scroll).filter { $0 is MacOS15BackdropView }.count == 5)
 
         model.scope.isExpanded = true
-        settle()
+        await settle()
         #expect(document.frame.width > collapsedWidth * 5)
         model.focus = "image"
-        settle()
+        await settle()
         #expect(scroll.contentView.bounds.minX > 3000, "The uncollapsed type chip must remain keyboard-reachable")
         model.visible = false
-        settle()
+        await settle()
         model.visible = true
-        settle()
+        await settle()
         #expect(!model.scope.isExpanded)
         #expect(abs(scroll.contentView.bounds.minX - initialOffset) < 1)
         #expect(document.frame.width == collapsedWidth)
         #expect(descendants(scroll).filter { $0 is MacOS15BackdropView }.count == 5)
 
         model.scope.update(["app-5"])
-        settle()
+        await settle()
         #expect(document.frame.width <= collapsedWidth)
         #expect(descendants(scroll).filter { $0 is MacOS15BackdropView }.count == 4)
         if let output = ProcessInfo.processInfo.environment["WHISK_UI_ARTIFACTS"] {

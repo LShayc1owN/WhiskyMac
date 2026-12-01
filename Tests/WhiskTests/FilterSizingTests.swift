@@ -84,15 +84,24 @@ import Vision
                     model.active = allFiltersChipID
                     model.focus = allFiltersChipID
                     await settle(host)
-                    let firstBitmap = try snapshot(host)
-                    let firstText = try text(in: firstBitmap, language: language)
-                    // SF's small lowercase l can be recognized as i; both retain all three glyphs.
-                    let complete =
-                        firstText.contains(normalized(localized("All")))
-                        || (language == "en" && firstText.contains("ail"))
-                    #expect(complete, "\(language), \(scale), expanded=\(expanded): \(firstText)")
+                    let title = localized("All")
+                    let context = Comment(rawValue: "\(language), \(scale), expanded=\(expanded)")
+                    // Measure the leading chip's actual layout; OCR confuses small glyphs such as “All” and “aii”.
+                    let frames = descendants(host).compactMap { view -> CGRect? in
+                        guard view is MacOS15BackdropView else { return nil }
+                        return host.convert(view.bounds, from: view)
+                    }
+                    let leading = frames.filter { $0.intersects(host.bounds) }.min { $0.minX < $1.minX }
+                    let frame = try #require(leading, context)
+                    #expect(host.bounds.contains(frame), context)
+                    let metrics = MacOS15FilterTagMetrics(scale: scale)
+                    #expect(frame.minX <= 2 * metrics.horizontalPadding, context)
+                    let font = NSFont.systemFont(ofSize: metrics.fontSize, weight: .semibold)
+                    let titleWidth = (title as NSString).size(withAttributes: [.font: font]).width
+                    let symbolAndSpacing = 17 * metrics.scale
+                    #expect(frame.width >= titleWidth + 2 * metrics.horizontalPadding + symbolAndSpacing, context)
                     if let output = ProcessInfo.processInfo.environment["WHISK_UI_ARTIFACTS"], expanded {
-                        try firstBitmap.representation(using: .png, properties: [:])?.write(
+                        try snapshot(host).representation(using: .png, properties: [:])?.write(
                             to: URL(fileURLWithPath: output).appendingPathComponent(
                                 "filter-first-\(language)-\(Int(scale * 100)).png"))
                     }

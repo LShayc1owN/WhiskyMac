@@ -53,14 +53,7 @@ struct MacOS26HistoryCard: View, Equatable {
             .contentShape(.rect)
             .macOS26GrabPointer()
             .onDrag(offerDrag)
-            .gesture(
-                TapGesture(count: 2).exclusively(before: TapGesture()).onEnded { value in
-                    switch value {
-                    case .first: perform(interactions.doubleClick)
-                    case .second: perform(interactions.singleClick)
-                    }
-                }
-            )
+            .gesture(interactions.cardClicks(on: card).onEnded { perform($0) })
             .overlay(alignment: .topTrailing) {
                 actionButton
                     .padding(card.isSelected ? 10 : slotInset + 10)

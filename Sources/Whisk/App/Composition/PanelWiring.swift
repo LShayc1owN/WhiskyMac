@@ -51,13 +51,11 @@ enum PanelWiring {
             },
             copy: { id in
                 searchDebounce.flush()
-                if clipboard.select(id) { hidePanel() }
+                clipboard.select(id, onCommitted: hidePanel)
             },
             copySelected: {
                 searchDebounce.flush()
-                if clipboard.activateSelected() {
-                    hidePanel()
-                }
+                _ = clipboard.activateSelected(onCommitted: hidePanel)
             },
             transform: { id, transform in
                 searchDebounce.flush()

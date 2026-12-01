@@ -130,10 +130,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         stateStore.secretRecognition = generalSettings.secretRecognition
         let clipboard = ClipboardController(
             pasteboard: AppKitPasteboard(didWrite: { [weak self] in
-                guard let self else { return }
-                self.copySoundPlayer.play(
-                    .historyCopy, preferences: self.generalSettings.copySound,
-                    protected: self.privacy.isProtected)
+                self?.copySoundPlayer.scheduleHistoryCopy { [weak self] in
+                    guard let self, !self.privacy.isProtected else { return nil }
+                    return self.generalSettings.copySound
+                }
             }),
             store: opened.store,
             clock: SystemClock(),
@@ -240,9 +240,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         stateStore.protectedExport = { [weak self, weak clipboard] id, action in
             guard self?.privacy.isProtected == true else { return }
-            guard clipboard?.select(id, forPaste: action == .paste) == true else { return }
-            self?.panelController?.hide()
-            if action == .paste { self?.panelController?.pasteToPreviousApplication(explicitProtectedExport: true) }
+            clipboard?.select(id, forPaste: action == .paste) {
+                self?.panelController?.hide()
+                if action == .paste { self?.panelController?.pasteToPreviousApplication(explicitProtectedExport: true) }
+            }
         }
         stateStore.beginSplit = { [weak stateStore, weak clipboard] id in
             guard let stateStore, let clipboard, !stateStore.isProtected, stateStore.panelVisible,

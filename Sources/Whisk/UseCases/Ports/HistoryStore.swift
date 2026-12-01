@@ -19,9 +19,14 @@ protocol HistoryStore {
     /// save. A nil set means every item's content is in doubt and must be
     /// written — the full-save behaviour callers get by default.
     func save(_ items: [ClipboardItem], changedContentIDs: Set<UUID>?) throws
+    /// The first item was copied again. Membership and content did not change.
+    func saveSelection(_ reordered: [ClipboardItem]) throws
 }
 
 extension HistoryStore {
+    func saveSelection(_ reordered: [ClipboardItem]) throws {
+        try save(reordered, changedContentIDs: [])
+    }
     func loadList() throws -> [ClipboardItem] { try load() }
     func compact(_ items: [ClipboardItem]) throws -> [ClipboardItem] { items }
     func releaseContentCache() {}

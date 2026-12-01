@@ -15,6 +15,7 @@ struct AnyHistoryStore: HistoryStore {
     private let enableContent: (Bool) -> Void
     private let loadItems: () throws -> [ClipboardItem]
     private let saveItems: ([ClipboardItem], Set<UUID>?) throws -> Void
+    private let saveSelected: ([ClipboardItem]) throws -> Void
 
     init<Store: HistoryStore>(_ store: Store) {
         matchItem = store.duplicateMatcher
@@ -24,9 +25,11 @@ struct AnyHistoryStore: HistoryStore {
         enableContent = store.setContentCacheEnabled
         loadItems = store.load
         saveItems = store.save
+        saveSelected = store.saveSelection
     }
 
     func load() throws -> [ClipboardItem] { try loadItems() }
+    func saveSelection(_ reordered: [ClipboardItem]) throws { try saveSelected(reordered) }
     func duplicateMatcher(payload: Payload, rtf: Data?) -> (ClipboardItem) -> Bool { matchItem(payload, rtf) }
     func loadList() throws -> [ClipboardItem] { try listItems() }
     func compact(_ items: [ClipboardItem]) throws -> [ClipboardItem] { try compactItems(items) }

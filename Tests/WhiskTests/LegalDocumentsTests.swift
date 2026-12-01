@@ -10,6 +10,18 @@ import Testing
 @testable import Whisk
 
 @Suite struct LegalDocumentsTests {
+    private final class DocumentSelection: ObservableObject {
+        @Published var document = LegalDocument.license
+    }
+
+    private struct ReaderFixture: View {
+        @ObservedObject var selection: DocumentSelection
+
+        var body: some View {
+            MacOS15LegalDocumentReader(selectedDocument: $selection.document)
+        }
+    }
+
     @Test func every_preview_document_has_a_source_file() throws {
         let directory = try #require(LegalDocuments.directory(resourcesURL: nil))
         for document in LegalDocument.allCases {
@@ -26,8 +38,9 @@ import Testing
             styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
         defer { window.close() }
+        let selection = DocumentSelection()
         let pageContent = MacOS15SettingsSearchScrollView(search: search, section: .licenses) {
-            MacOS15LegalSettingsView()
+            ReaderFixture(selection: selection)
         }
         let host = NSHostingView(rootView: pageContent.interfaceType(.standard))
         host.sizingOptions = []
@@ -63,10 +76,7 @@ import Testing
         original.reflectScrolledClipView(clip)
         #expect(clip.bounds.minY > clip.bounds.height)
         #expect(abs(page.contentView.bounds.minY) < 1)
-        let documents = try #require(descendants(host).compactMap { $0 as? NSPopUpButton }.first)
-        let menu = try #require(documents.menu)
-        let notice = try #require(menu.items.firstIndex { $0.title == LegalDocument.notice.title })
-        menu.performActionForItem(at: notice)
+        selection.document = .notice
         try await settle()
         let shorter = try reader()
         #expect(abs(shorter.contentView.bounds.minY) < 1)

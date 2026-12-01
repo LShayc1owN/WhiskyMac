@@ -13,6 +13,7 @@ import zipfile
 
 
 MINIMUM = 95
+ACCEPTANCE_SYSTEMS = {"15", "27"}
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -48,11 +49,16 @@ def line_counts(binary, profile, exclusions):
 def check_pair(peer_path, manifest, profile, binary, exclusions, work):
     with zipfile.ZipFile(peer_path) as archive:
         peer = json.loads(archive.read("manifest.json"))
-        if "lines" not in peer or not peer.get("tests_passed") or {peer["os"].split(".")[0], manifest["os"].split(".")[0]} != {"15", "26"}:
-            raise ValueError("The gate requires passing full runs on both macOS 15 and 26")
-        for field in ("inputs", "xcode", "swift"):
+        systems = {peer["os"].split(".")[0], manifest["os"].split(".")[0]}
+        if systems != ACCEPTANCE_SYSTEMS:
+            raise ValueError(f"The gate requires one run on macOS 15 and one on macOS 27; got {manifest['os']} and {peer['os']}")
+        if not peer.get("tests_passed"):
+            raise ValueError(f"The peer test run failed on macOS {peer['os']}; both full suites must pass")
+        if "lines" not in peer or "default.profdata" not in archive.namelist():
+            raise ValueError("The peer ZIP has no per-file counts or execution profile")
+        for field, description in (("inputs", "package and test inputs"), ("xcode", "Xcode build"), ("swift", "Swift version")):
             if peer[field] != manifest[field]:
-                raise ValueError("Coverage inputs differ: " + field)
+                raise ValueError(f"Coverage {description} differ; use matching inputs and toolchains")
         other_profile = work / "peer.profdata"
         other_profile.write_bytes(archive.read("default.profdata"))
     # Swift prefixes some private counter names with the absolute checkout path,
@@ -92,20 +98,31 @@ def check_pair(peer_path, manifest, profile, binary, exclusions, work):
                 revisions={peer["os"]: peer["revision"], manifest["os"]: manifest["revision"]}, per_file=combined)
 
 
+def collection_mode(parser, major, args):
+    if args.compatibility:
+        if major != "26" or args.peer:
+            parser.error("--compatibility is a standalone macOS 26 run and accepts no peer ZIP")
+        return "compatibility"
+    if major not in ACCEPTANCE_SYSTEMS:
+        parser.error("Collect acceptance results on macOS 15 or 27; use --compatibility on macOS 26")
+    return "acceptance"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("peer", nargs="?", type=Path, help="coverage ZIP from the other macOS version")
-    peer = parser.parse_args().peer
-    peer = peer.resolve() if peer else None
+    parser.add_argument("--compatibility", action="store_true", help="collect a standalone macOS 26 CI compatibility run")
+    args = parser.parse_args()
+    peer = args.peer.resolve() if args.peer else None
     os.chdir(ROOT)
     version = output("sw_vers", "-productVersion")
     major = version.split(".")[0]
-    if major not in ("15", "26"):
-        parser.error("Collect acceptance results on macOS 15 or 26")
+    mode = collection_mode(parser, major, args)
     stamp = Path("COVERAGE_REVISION")
     revision = stamp.read_text().strip() if stamp.is_file() else output("git", "rev-parse", "HEAD")
-    manifest = dict(revision=revision, root=str(ROOT), os=version, arch=platform.machine(), xcode=output("xcodebuild", "-version"),
-                    swift=output("xcrun", "swiftc", "-version").splitlines()[0], inputs=inputs_digest())
+    manifest = dict(revision=revision, root=str(ROOT), os=version, mode=mode, arch=platform.machine(),
+                    xcode=output("xcodebuild", "-version"), swift=output("xcrun", "swiftc", "-version").splitlines()[0],
+                    inputs=inputs_digest())
     destination = ROOT / f"coverage-macos-{major}.zip"
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)

@@ -122,14 +122,7 @@ struct MacOS15ItemCardView: View, Equatable {
             actions.dragBegan()
             return Self.dragProvider(for: card.dragPayload)
         }
-        .gesture(
-            TapGesture(count: 2).exclusively(before: TapGesture(count: 1)).onEnded { value in
-                switch value {
-                case .first: perform(interactions.doubleClick)
-                case .second: perform(interactions.singleClick)
-                }
-            }
-        )
+        .gesture(interactions.cardClicks(on: card).onEnded { perform($0) })
         .background(MacOS15CardRightClick { perform(interactions.rightClick) })
         .onHover { inside in
             isHovering = inside

@@ -21,6 +21,8 @@ jobs:
         run: swift build
       - name: Check localizations
         run: ./scripts/localizations.sh check
+      - name: Check coverage acceptance rules
+        run: python3 scripts/test-paired-coverage.py
 
   coverage-15:
     runs-on: macos-15
@@ -41,17 +43,12 @@ jobs:
           path: ~/Library/Logs/DiagnosticReports/
           if-no-files-found: ignore
 
-  build-and-test:
-    needs: coverage-15
+  compatibility-26:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
-        with:
-          name: coverage-15
-      - name: Full suite and combined coverage gate
-        shell: bash
-        run: python3 scripts/paired-coverage.py coverage-macos-15.zip | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Full macOS 26 compatibility suite
+        run: python3 scripts/paired-coverage.py --compatibility
       - name: Keep crash reports
         if: failure()
         uses: actions/upload-artifact@v7
@@ -62,7 +59,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: coverage
+          name: compatibility-26
           include-hidden-files: true
           path: |
             coverage-macos-26.zip

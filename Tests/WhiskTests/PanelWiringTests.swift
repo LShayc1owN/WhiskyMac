@@ -140,6 +140,30 @@ import Testing
         #expect(fixture.pastes == 1)
     }
 
+    @Test func a_committed_copy_can_hide_before_redisplay_but_a_failed_save_keeps_the_panel_open() {
+        let items = [anItem(.text("first")), anItem(.text("second"))]
+        let board = ScriptedPasteboard()
+        let disk = InMemoryHistoryStore()
+        disk.stored = items
+        var events: [String] = []
+        let clipboard = ClipboardController(pasteboard: board, store: disk, clock: FakeClock()) { _ in
+            events.append("refresh")
+        }
+        events = []
+        let copied = clipboard.select(items[1].id) {
+            #expect(board.written == [items[1].payload])
+            #expect(disk.stored.first?.id == items[1].id)
+            events.append("close")
+        }
+        #expect(copied)
+        #expect(events == ["close", "refresh"])
+
+        let failing = SaveFailingHistoryStore()
+        failing.stored = items
+        let other = ClipboardController(pasteboard: board, store: failing, clock: FakeClock(), present: { _ in })
+        #expect(!other.select(items[1].id) { Issue.record("Failed history mutation closed the panel") })
+    }
+
     @Test func system_actions_close_the_panel_first_and_stack_and_source_deletion_reach_the_controller() throws {
         let url = try #require(URL(string: "https://example.com"))
         let fixture = Fixture([

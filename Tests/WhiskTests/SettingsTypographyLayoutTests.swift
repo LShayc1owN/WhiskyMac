@@ -201,9 +201,12 @@ import Testing
                 }
                 let row = actionHeight(at: 1800)
                 let compact = actionHeight(at: 468)
-                #expect(row >= type.lineHeight(13) + type.points(4) - 1)
-                if language == "zh-Hans", percent <= 100 { #expect(abs(compact - row) <= 1) }
-                if percent == 300 || (language == "de" && percent == 100) { #expect(compact >= 2 * row + 7) }
+                let geometry = "\(language) \(percent)%: wide \(row) pt, compact \(compact) pt"
+                let context = Comment(rawValue: geometry)
+                #expect(row >= type.lineHeight(13) + type.points(4) - 1, context)
+                if language == "zh-Hans", percent <= 100 { #expect(abs(compact - row) <= 1, context) }
+                if percent == 300 || (language == "de" && percent == 100) { #expect(compact >= 2 * row + 7, context) }
+                if percent == 300 { print("Settings size actions: \(geometry)") }
 
                 if let path = ProcessInfo.processInfo.environment["WHISK_SIZE_ACTION_ARTIFACTS"] {
                     let host = editor(changed: true, width: 468, type: type)
@@ -256,4 +259,5 @@ import Testing
         }
         return view.subviews.lazy.compactMap(detailScroll(in:)).first
     }
+
 }

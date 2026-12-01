@@ -280,7 +280,13 @@ import Testing
         host.layoutSubtreeIfNeeded()
         try await Task.sleep(for: .milliseconds(directory == nil ? 10 : 60))
         host.layoutSubtreeIfNeeded()
-        #expect(host.bounds.size == size, "\(name)")
+        // The host's minimum content height participates in AppKit's titlebar layout.
+        // Check the guide's usable space and the actual content size the window allocated.
+        let minimumGuideHeight: CGFloat = 480
+        let titlebarHeight = host.bounds.height - window.contentLayoutRect.height
+        let expectedHeight = max(size.height, minimumGuideHeight + titlebarHeight)
+        #expect(host.bounds.size == NSSize(width: size.width, height: expectedHeight), "\(name)")
+        #expect(window.contentLayoutRect.height >= minimumGuideHeight, "\(name)")
         #expect(window.standardWindowButton(.closeButton)?.isHidden == false)
         let frameView = try #require(host.superview)
         let bitmap = try #require(frameView.bitmapImageRepForCachingDisplay(in: frameView.bounds))

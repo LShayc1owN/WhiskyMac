@@ -318,13 +318,7 @@ struct MacOS26PinnedListView: View {
             hoveredID = card.id
             scheduleHoverPreview()
         }
-        .gesture(
-            TapGesture(count: 2).exclusively(before: TapGesture(count: 1)).onEnded { value in
-                switch value {
-                case .first: perform(card, store.interactions.doubleClick)
-                case .second: perform(card, store.interactions.singleClick)
-                }
-            })
+        .gesture(store.interactions.cardClicks(on: card).onEnded { perform(card, $0) })
     }
 
     private func inlineHeading(for card: CardViewState) -> some View {

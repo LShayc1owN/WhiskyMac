@@ -16,12 +16,17 @@ struct MacOS15FilterBarView: View {
 
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
     /// The viewport's width, so a row that fits can be stretched to it.
     @State private var rowWidth: CGFloat = 0
     /// Mouse focus remains in the controller for arrow navigation, but its
     /// outline must disappear on exit when filtering by click.
     @State private var pointerFocusedID: String?
     @Namespace private var viewportSpace
+    @Namespace private var documentSpace
+    @State private var position = ScrollPosition(edge: .leading)
+    @State private var focusedChip: FocusedChip?
+    @State private var scrollOffset = ScrollOffset()
     var horizontalMargin: CGFloat = 16
     @State private var leadingOverflow: CGFloat = 0
     let filters: FilterBarViewState
@@ -52,171 +57,233 @@ struct MacOS15FilterBarView: View {
         let firstAfterApps = displayedApps.first ?? filters.kinds.first ?? filters.tags.first
         let leadingChipID = firstFixedChip?.id ?? (hasExpansionControl ? nil : firstAfterApps?.id)
         let overflowChanged: (CGFloat) -> Void = { leadingOverflow = $0 }
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8 * metrics.scale) {
-                    ForEach(filters.all) { chip in
-                        MacOS15ChipButton(
-                            chip: chip, viewportWidth: rowWidth, viewportSpace: viewportSpace,
-                            leadingOverflowChanged: chip.id == leadingChipID ? overflowChanged : nil,
-                            isPanelVisible: isPanelVisible, focusVisible: !cursorSuppressed,
-                            clickToFilter: appTrigger == .click, focusFromPointer: pointerFocusedID == chip.id,
-                            onToggle: { onToggleKind(chip.id) },
-                            onFocus: { focus(chip.id, perform: onFocusKind) },
-                            onHoverSelect: appTrigger == .hover && hoverEnabled ? { onSelectKind(chip.id) } : nil
-                        ) {
-                            HStack(spacing: 5 * metrics.scale) {
-                                chipIcon(chip.icon)
-                                Text(chip.label)
-                            }
-                        }
-
-                        .id(chip.id)
-                    }
-                    ForEach(filters.pinned) { chip in
-                        MacOS15ChipButton(
-                            chip: chip,
-                            viewportWidth: rowWidth, viewportSpace: viewportSpace,
-                            leadingOverflowChanged: chip.id == leadingChipID ? overflowChanged : nil,
-                            isPanelVisible: isPanelVisible,
-                            focusVisible: !cursorSuppressed,
-                            clickToFilter: appTrigger == .click, focusFromPointer: pointerFocusedID == chip.id,
-                            onToggle: { onToggleKind(chip.id) },
-                            onFocus: { focus(chip.id, perform: onFocusKind) },
-                            onHoverSelect: appTrigger == .hover && hoverEnabled ? { onSelectKind(chip.id) } : nil
-                        ) {
-                            HStack(spacing: 5 * metrics.scale) {
-                                chipIcon(chip.icon)
-                                Text(chip.label)
-                            }
-                        }
-                        .id(chip.id)
-                    }
-                    if !filters.pinned.isEmpty
-                        && !(filters.origins.isEmpty && filters.apps.isEmpty && filters.kinds.isEmpty)
-                    {
-                        separator
-                    }
-                    ForEach(filters.origins) { chip in
-                        MacOS15ChipButton(
-                            chip: chip, viewportWidth: rowWidth, viewportSpace: viewportSpace,
-                            leadingOverflowChanged: chip.id == leadingChipID ? overflowChanged : nil,
-                            isPanelVisible: isPanelVisible, focusVisible: !cursorSuppressed,
-                            clickToFilter: appTrigger == .click, focusFromPointer: pointerFocusedID == chip.id,
-                            onToggle: { onToggleKind(chip.id) },
-                            onFocus: { focus(chip.id, perform: onFocusKind) },
-                            onHoverSelect: appTrigger == .hover && hoverEnabled ? { onSelectKind(chip.id) } : nil
-                        ) {
-                            HStack(spacing: 5 * metrics.scale) {
-                                chipIcon(chip.icon)
-                                Text(chip.label)
-                            }
-                        }
-                        .id(chip.id)
-                    }
-                    if hasExpansionControl {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8 * metrics.scale) {
+                ForEach(filters.all) { chip in
+                    MacOS15ChipButton(
+                        chip: chip, viewportWidth: rowWidth, viewportSpace: viewportSpace,
+                        leadingOverflowChanged: chip.id == leadingChipID ? overflowChanged : nil,
+                        isPanelVisible: isPanelVisible, focusVisible: !cursorSuppressed,
+                        clickToFilter: appTrigger == .click, focusFromPointer: pointerFocusedID == chip.id,
+                        onToggle: { onToggleKind(chip.id) },
+                        onFocus: { focus(chip.id, perform: onFocusKind) },
+                        onHoverSelect: appTrigger == .hover && hoverEnabled ? { onSelectKind(chip.id) } : nil
+                    ) {
                         HStack(spacing: 5 * metrics.scale) {
-                            Text(appScope.isExpanded ? localized("Collapse apps") : localized("More apps"))
-                                .contentTransition(.opacity)
-                            Image(systemName: "chevron.right")
-                                .font(typography.font(size: metrics.smallFontSize, weight: .semibold))
-                                .rotationEffect(.degrees(appScope.isExpanded ? 180 : 0))
-                                .accessibilityHidden(true)
+                            chipIcon(chip.icon)
+                            Text(chip.label)
                         }
-                        .beButton {
-                            withAnimation(appExpansionAnimation) {
-                                appScope.isExpanded.toggle()
-                            }
-                        }
-                        .buttonStyle(MacOS15FilterChipStyle(isActive: false, isFocused: false))
-                        .accessibilityValue(appScope.isExpanded ? localized("Expanded") : localized("Collapsed"))
                     }
-                    ForEach(displayedApps) { chip in
-                        let style = SourceAppStyle.resolve(bundleID: chip.sourceBundleID)
-                        MacOS15ChipButton(
-                            chip: chip,
-                            viewportWidth: rowWidth, viewportSpace: viewportSpace,
-                            leadingOverflowChanged: chip.id == leadingChipID ? overflowChanged : nil,
-                            isPanelVisible: isPanelVisible,
-                            baseTint: MacOS15SourceAppPalette.filterTint(style, dark: scheme == .dark),
-                            activeTint: Color.macOS15Matcha.opacity(0.22),
-                            focusVisible: !cursorSuppressed,
-                            clickToFilter: appTrigger == .click, focusFromPointer: pointerFocusedID == chip.id,
-                            onToggle: { onToggleApp(chip.id) },
-                            onFocus: { focus(chip.id, perform: onFocusApp) },
-                            onHoverSelect: appTrigger == .hover && hoverEnabled ? { onSelectApp(chip.id) } : nil
-                        ) {
-                            HStack(spacing: 5 * metrics.scale) {
-                                if let icon = style.icon {
-                                    Image(nsImage: icon)
-                                        .resizable()
-                                        .frame(width: 17 * metrics.scale, height: 17 * metrics.scale)
-                                }
-                                Text(chip.label)
-                            }
-                        }
-                        .id(chip.id)
-                        .transition(.opacity)
-                    }
-                    if !filters.apps.isEmpty && !filters.kinds.isEmpty {
-                        separator
-                    }
-                    ForEach(filters.kinds + filters.tags) { chip in
-                        MacOS15ChipButton(
-                            chip: chip,
-                            viewportWidth: rowWidth, viewportSpace: viewportSpace,
-                            leadingOverflowChanged: chip.id == leadingChipID ? overflowChanged : nil,
-                            isPanelVisible: isPanelVisible,
-                            focusVisible: !cursorSuppressed,
-                            clickToFilter: appTrigger == .click, focusFromPointer: pointerFocusedID == chip.id,
-                            onToggle: { onToggleKind(chip.id) },
-                            onFocus: { focus(chip.id, perform: onFocusKind) },
-                            onHoverSelect: appTrigger == .hover && hoverEnabled ? { onSelectKind(chip.id) } : nil
-                        ) {
-                            HStack(spacing: 5 * metrics.scale) {
-                                if let tag = PinTagColor.allCases.first(where: { $0.filterKey == chip.id }) {
-                                    Circle().fill(tag.macOS15Color).frame(
-                                        width: 9 * metrics.scale, height: 9 * metrics.scale)
-                                } else {
-                                    chipIcon(chip.icon)
-                                }
-                                Text(chip.label)
-                            }
-                        }
-                        .id(chip.id)
-                    }
+
+                    .background { focusGeometry(for: chip) }
                 }
-                .fixedSize(horizontal: true, vertical: false)
-                .padding(.vertical, metrics.rowVerticalPadding)
-                .frame(minWidth: max(0, rowWidth - 2 * horizontalMargin - leadingOverflow), alignment: .leading)
-                // Keep insets inside the measured document: macOS 15's
-                // scroll contentMargins can expand the viewport unevenly.
-                .padding(.horizontal, horizontalMargin)
-                .padding(.leading, leadingOverflow)
-            }
-            .scrollClipDisabled()
-            .frame(height: metrics.totalRowHeight)
-            .defaultScrollAnchor(.leading)
-            .coordinateSpace(name: viewportSpace)
-            .readSize { rowWidth = $0.width }
-            .onChange(of: leadingChipID) { _, _ in leadingOverflow = 0 }
-            .onChange(of: isPanelVisible) { _, _ in
-                pointerFocusedID = nil
-                appScope.isExpanded = false
-                rewind(proxy)
-            }
-            .onChange(of: appScope.isExpanded) { _, expanded in
-                if !expanded { rewind(proxy, animated: true) }
-            }
-            .onChange(of: filters.focusedChipID) { _, id in
-                if id != pointerFocusedID { pointerFocusedID = nil }
-                guard let id else { return }
-                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.12)) {
-                    proxy.scrollTo(id)
+                ForEach(filters.pinned) { chip in
+                    MacOS15ChipButton(
+                        chip: chip,
+                        viewportWidth: rowWidth, viewportSpace: viewportSpace,
+                        leadingOverflowChanged: chip.id == leadingChipID ? overflowChanged : nil,
+                        isPanelVisible: isPanelVisible,
+                        focusVisible: !cursorSuppressed,
+                        clickToFilter: appTrigger == .click, focusFromPointer: pointerFocusedID == chip.id,
+                        onToggle: { onToggleKind(chip.id) },
+                        onFocus: { focus(chip.id, perform: onFocusKind) },
+                        onHoverSelect: appTrigger == .hover && hoverEnabled ? { onSelectKind(chip.id) } : nil
+                    ) {
+                        HStack(spacing: 5 * metrics.scale) {
+                            chipIcon(chip.icon)
+                            Text(chip.label)
+                        }
+                    }
+                    .background { focusGeometry(for: chip) }
+                }
+                if !filters.pinned.isEmpty
+                    && !(filters.origins.isEmpty && filters.apps.isEmpty && filters.kinds.isEmpty)
+                {
+                    separator
+                }
+                ForEach(filters.origins) { chip in
+                    MacOS15ChipButton(
+                        chip: chip, viewportWidth: rowWidth, viewportSpace: viewportSpace,
+                        leadingOverflowChanged: chip.id == leadingChipID ? overflowChanged : nil,
+                        isPanelVisible: isPanelVisible, focusVisible: !cursorSuppressed,
+                        clickToFilter: appTrigger == .click, focusFromPointer: pointerFocusedID == chip.id,
+                        onToggle: { onToggleKind(chip.id) },
+                        onFocus: { focus(chip.id, perform: onFocusKind) },
+                        onHoverSelect: appTrigger == .hover && hoverEnabled ? { onSelectKind(chip.id) } : nil
+                    ) {
+                        HStack(spacing: 5 * metrics.scale) {
+                            chipIcon(chip.icon)
+                            Text(chip.label)
+                        }
+                    }
+                    .background { focusGeometry(for: chip) }
+                }
+                if hasExpansionControl {
+                    HStack(spacing: 5 * metrics.scale) {
+                        Text(appScope.isExpanded ? localized("Collapse apps") : localized("More apps"))
+                            .contentTransition(.opacity)
+                        Image(systemName: "chevron.right")
+                            .font(typography.font(size: metrics.smallFontSize, weight: .semibold))
+                            .rotationEffect(.degrees(appScope.isExpanded ? 180 : 0))
+                            .accessibilityHidden(true)
+                    }
+                    .beButton {
+                        withAnimation(appExpansionAnimation) {
+                            appScope.isExpanded.toggle()
+                        }
+                    }
+                    .buttonStyle(MacOS15FilterChipStyle(isActive: false, isFocused: false))
+                    .accessibilityValue(appScope.isExpanded ? localized("Expanded") : localized("Collapsed"))
+                }
+                ForEach(displayedApps) { chip in
+                    let style = SourceAppStyle.resolve(bundleID: chip.sourceBundleID)
+                    MacOS15ChipButton(
+                        chip: chip,
+                        viewportWidth: rowWidth, viewportSpace: viewportSpace,
+                        leadingOverflowChanged: chip.id == leadingChipID ? overflowChanged : nil,
+                        isPanelVisible: isPanelVisible,
+                        baseTint: MacOS15SourceAppPalette.filterTint(style, dark: scheme == .dark),
+                        activeTint: Color.macOS15Matcha.opacity(0.22),
+                        focusVisible: !cursorSuppressed,
+                        clickToFilter: appTrigger == .click, focusFromPointer: pointerFocusedID == chip.id,
+                        onToggle: { onToggleApp(chip.id) },
+                        onFocus: { focus(chip.id, perform: onFocusApp) },
+                        onHoverSelect: appTrigger == .hover && hoverEnabled ? { onSelectApp(chip.id) } : nil
+                    ) {
+                        HStack(spacing: 5 * metrics.scale) {
+                            if let icon = style.icon {
+                                Image(nsImage: icon)
+                                    .resizable()
+                                    .frame(width: 17 * metrics.scale, height: 17 * metrics.scale)
+                            }
+                            Text(chip.label)
+                        }
+                    }
+                    .background { focusGeometry(for: chip) }
+                    .transition(.opacity)
+                }
+                if !filters.apps.isEmpty && !filters.kinds.isEmpty {
+                    separator
+                }
+                ForEach(filters.kinds + filters.tags) { chip in
+                    MacOS15ChipButton(
+                        chip: chip,
+                        viewportWidth: rowWidth, viewportSpace: viewportSpace,
+                        leadingOverflowChanged: chip.id == leadingChipID ? overflowChanged : nil,
+                        isPanelVisible: isPanelVisible,
+                        focusVisible: !cursorSuppressed,
+                        clickToFilter: appTrigger == .click, focusFromPointer: pointerFocusedID == chip.id,
+                        onToggle: { onToggleKind(chip.id) },
+                        onFocus: { focus(chip.id, perform: onFocusKind) },
+                        onHoverSelect: appTrigger == .hover && hoverEnabled ? { onSelectKind(chip.id) } : nil
+                    ) {
+                        HStack(spacing: 5 * metrics.scale) {
+                            if let tag = PinTagColor.allCases.first(where: { $0.filterKey == chip.id }) {
+                                Circle().fill(tag.macOS15Color).frame(
+                                    width: 9 * metrics.scale, height: 9 * metrics.scale)
+                            } else {
+                                chipIcon(chip.icon)
+                            }
+                            Text(chip.label)
+                        }
+                    }
+                    .background { focusGeometry(for: chip) }
                 }
             }
+            .fixedSize(horizontal: true, vertical: false)
+            .padding(.vertical, metrics.rowVerticalPadding)
+            .frame(minWidth: max(0, rowWidth - 2 * horizontalMargin - leadingOverflow), alignment: .leading)
+            // Keep insets inside the measured document: macOS 15's
+            // scroll contentMargins can expand the viewport unevenly.
+            .padding(.horizontal, horizontalMargin)
+            .padding(.leading, leadingOverflow)
+            .coordinateSpace(name: documentSpace)
+        }
+        .scrollClipDisabled()
+        .frame(height: metrics.totalRowHeight)
+        .defaultScrollAnchor(.leading)
+        .coordinateSpace(name: viewportSpace)
+        .readSize { rowWidth = $0.width }
+        .scrollPosition($position)
+        .onScrollGeometryChange(for: CGFloat.self) {
+            $0.contentOffset.x
+        } action: { _, offset in
+            scrollOffset.x = offset
+        }
+        .onPreferenceChange(FocusedChipKey.self) { focusedChip = $0 }
+        .task(id: focusedChip) { await revealFocusedChip() }
+        .onChange(of: leadingChipID) { _, _ in leadingOverflow = 0 }
+        .onChange(of: isPanelVisible) { _, _ in
+            pointerFocusedID = nil
+            appScope.isExpanded = false
+            rewind()
+        }
+        .onChange(of: appScope.isExpanded) { _, expanded in
+            if !expanded { rewind(animated: true) }
+        }
+        .onChange(of: filters.focusedChipID) { _, id in
+            if id != pointerFocusedID { pointerFocusedID = nil }
         }
         .environment(\.macOS15FilterTagScale, tagScale)
+    }
+
+    // Focus navigation reads the latest offset once. Scrolling doesn't change the row's layout.
+    private final class ScrollOffset {
+        var x: CGFloat = 0
+    }
+
+    private struct FocusedChip: Equatable {
+        let id: String
+        let bounds: CGRect
+        let documentWidth: CGFloat
+    }
+
+    private struct FocusedChipKey: PreferenceKey {
+        static let defaultValue: FocusedChip? = nil
+
+        static func reduce(value: inout FocusedChip?, nextValue: () -> FocusedChip?) {
+            value = value ?? nextValue()
+        }
+    }
+
+    @ViewBuilder private func focusGeometry(for chip: FilterChip) -> some View {
+        if chip.isFocused {
+            GeometryReader { geometry in
+                let document = geometry.bounds(of: .named(documentSpace)) ?? .zero
+                Color.clear.preference(
+                    key: FocusedChipKey.self,
+                    value: FocusedChip(
+                        id: chip.id, bounds: geometry.frame(in: .named(documentSpace)), documentWidth: document.width))
+            }
+        }
+    }
+
+    private func revealFocusedChip() async {
+        guard isPanelVisible, let focusedChip, focusedChip.id == filters.focusedChipID,
+            focusedChip.id != pointerFocusedID, rowWidth > 0
+        else { return }
+        await Task.yield()
+        guard !Task.isCancelled else { return }
+        let bounds = focusedChip.bounds.insetBy(dx: -focusedChip.bounds.width * 0.03, dy: 0)
+        let rtl = layoutDirection == .rightToLeft
+        let leading = rtl ? focusedChip.documentWidth - bounds.maxX : bounds.minX
+        let trailing = rtl ? focusedChip.documentWidth - bounds.minX : bounds.maxX
+        // ScrollGeometry already reports an offset from the leading edge, even in RTL.
+        let current = scrollOffset.x
+        let requested: CGFloat
+        if trailing - leading > rowWidth || leading < current {
+            requested = leading - horizontalMargin
+        } else if trailing > current + rowWidth {
+            requested = trailing - rowWidth + horizontalMargin
+        } else {
+            return
+        }
+        let target = min(max(0, requested), max(0, focusedChip.documentWidth - rowWidth))
+        // A long jump should not mount the backdrops for all intervening chips.
+        let animate = !reduceMotion && abs(target - current) < rowWidth
+        withAnimation(animate ? .easeOut(duration: 0.12) : nil) {
+            position.scrollTo(x: target)
+        }
     }
 
     private func focus(_ id: String, perform: (String) -> Void) {
@@ -224,19 +291,12 @@ struct MacOS15FilterBarView: View {
         perform(id)
     }
 
-    private func rewind(_ proxy: ScrollViewProxy, animated: Bool = false) {
+    private func rewind(animated: Bool = false) {
         let animation = animated ? appExpansionAnimation : nil
         var transaction = Transaction(animation: animation)
         transaction.disablesAnimations = animation == nil
         withTransaction(transaction) {
-            if let firstID = filters.all.first?.id ?? filters.pinned.first?.id ?? filters.origins.first?.id
-                ?? FilterAppScope.apps(
-                    filters.apps, visibleKeys: appScope.visibleSourceKeys, expanded: appScope.isExpanded
-                ).first?.id
-                ?? filters.kinds.first?.id ?? filters.tags.first?.id
-            {
-                proxy.scrollTo(firstID, anchor: .leading)
-            }
+            position.scrollTo(edge: .leading)
         }
     }
 

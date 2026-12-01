@@ -79,11 +79,11 @@ TDD is the house style: write the failing test first. Conventions:
   one case per state the view can show. A test must never put a window
   on screen, register a hot key or touch the general pasteboard.
 - The acceptance gate is **95% combined line coverage** over passing full
-  suites on macOS 15 and 26. Both use identical package inputs and the same Xcode build
-  (CI uses Xcode 26.3). The existing exclusions for AppDelegate, HotKey,
+  suites on physical Macs running macOS 15 and 27. Both use identical package
+  inputs and matching Xcode builds and Swift versions. The existing exclusions for AppDelegate, HotKey,
   PasteSimulator and WhiskyMacMain apply on both systems.
 - From a logged-in desktop, run `python3 scripts/paired-coverage.py` on the
-  first Mac. Copy its `coverage-macos-15.zip` (or 26) to the other Mac.
+  first Mac. Copy its `coverage-macos-15.zip` or `coverage-macos-27.zip` to the other Mac.
   With the same sources, run `python3 scripts/paired-coverage.py /path/to/first.zip`.
   Return the new ZIP even when tests fail or coverage is below the minimum.
   It includes the full test log, system/toolchain and revision metadata,
@@ -91,6 +91,8 @@ TDD is the house style: write the failing test first. Conventions:
   per-file covered/total lines in `combined.json`. The gate uses exact
   counts from merged LLVM execution counters. A one-system run collects
   evidence for later pairing.
+- The macOS 26 CI runner uses `python3 scripts/paired-coverage.py --compatibility`
+  for a standalone full suite. The two physical Macs run the formal coverage gate.
 - For an offline checkout, unpack a Git source archive and place the full
   source commit ID in `COVERAGE_REVISION` at its root. The collector also
   compares a digest of the package, sources, resources and tests. Commits

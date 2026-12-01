@@ -223,14 +223,7 @@ private struct MacOS15SpotlightCard: View {
             case .ended: clear()
             }
         }
-        .gesture(
-            TapGesture(count: 2).exclusively(before: TapGesture(count: 1)).onEnded { value in
-                switch value {
-                case .first: perform(store.privacyInteractions.doubleClick)
-                case .second: perform(store.privacyInteractions.singleClick)
-                }
-            }
-        )
+        .gesture(store.privacyInteractions.cardClicks().onEnded { perform($0) })
         .background(
             MacOS15CardRightClick {
                 let action = store.privacyInteractions.rightClick

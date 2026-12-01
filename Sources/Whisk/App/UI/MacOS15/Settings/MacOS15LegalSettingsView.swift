@@ -7,9 +7,17 @@ import AppKit
 import SwiftUI
 
 struct MacOS15LegalSettingsView: View {
+    @State private var selectedDocument = LegalDocument.license
+
+    var body: some View {
+        MacOS15LegalDocumentReader(selectedDocument: $selectedDocument)
+    }
+}
+
+struct MacOS15LegalDocumentReader: View {
     @Environment(\.interfaceTypography) private var typography
 
-    @State private var selectedDocument = LegalDocument.license
+    @Binding var selectedDocument: LegalDocument
     @State private var showsOriginal = false
 
     private static let finderIcon: NSImage? = {

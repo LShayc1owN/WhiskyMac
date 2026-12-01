@@ -60,6 +60,7 @@ final class SQLiteHistoryStore: HistoryStore {
                 is_pinned INTEGER NOT NULL
             )
             """)
+        try execute("CREATE INDEX IF NOT EXISTS ordering_position ON ordering(position)")
         try execute("CREATE TABLE IF NOT EXISTS pin_details (id TEXT PRIMARY KEY, metadata TEXT NOT NULL)")
         try execute("CREATE TABLE IF NOT EXISTS split_groups (id TEXT PRIMARY KEY, data BLOB NOT NULL)")
         try execute("CREATE TABLE IF NOT EXISTS split_origins (id TEXT PRIMARY KEY, source_id TEXT NOT NULL)")
@@ -133,6 +134,27 @@ final class SQLiteHistoryStore: HistoryStore {
             try? execute("ROLLBACK")
             throw error
         }
+    }
+
+    func saveSelection(_ reordered: [ClipboardItem]) throws {
+        guard let selected = reordered.first else { return }
+        // Existing databases start at zero. A new leading position preserves every
+        // other row, including unrelated changes made by another connection.
+        let sql = """
+            UPDATE ordering SET position = (SELECT MIN(position) FROM ordering) - 1,
+                                copied_at_ms = ?
+            WHERE id = ?
+            """
+        var statement: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &statement, nil) == SQLITE_OK else {
+            throw HistoryStoreError.unwritable(lastMessage())
+        }
+        defer { sqlite3_finalize(statement) }
+        sqlite3_bind_int64(statement, 1, Int64((selected.copiedAt.timeIntervalSince1970 * 1000).rounded()))
+        bindText(statement, 2, selected.id.uuidString)
+        guard sqlite3_step(statement) == SQLITE_DONE else { throw HistoryStoreError.unwritable(lastMessage()) }
+        guard sqlite3_changes(db) == 1 else { throw HistoryStoreError.unwritable("Missing selected item") }
+        lastContentWriteIDs = []
     }
 
     // MARK: - Rows

@@ -11,6 +11,37 @@ import Testing
 
 @MainActor
 @Suite struct CopySoundFeedback {
+    @Test func deferred_history_audio_coalesces_and_checks_current_privacy_and_preferences() async {
+        var plays = 0
+        let player = CopySoundPlayer(output: { _, _ in
+            plays += 1; return true
+        })
+        var preferences: CopySoundPreferences? = CopySoundPreferences(onHistoryCopy: true)
+        func schedule() { player.scheduleHistoryCopy { preferences } }
+        func drain() async {
+            await withCheckedContinuation { done in DispatchQueue.main.async { done.resume() } }
+        }
+        schedule()
+        player.stop()
+        await drain()
+        #expect(plays == 0)
+        schedule()
+        preferences = nil
+        await drain()
+        #expect(plays == 0)
+        preferences = CopySoundPreferences(onHistoryCopy: true)
+        schedule()
+        preferences?.onHistoryCopy = false
+        await drain()
+        #expect(plays == 0)
+        preferences?.onHistoryCopy = true
+        schedule()
+        schedule()
+        #expect(plays == 0)
+        await drain()
+        #expect(plays == 1)
+    }
+
     private final class Playback: CopySoundPlayback {
         var starts = 0
         var stops = 0

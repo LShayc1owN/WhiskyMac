@@ -7,6 +7,7 @@ import SwiftUI
 @available(macOS 26, *)
 final class MacOS26SettingsToolbar: NSObject, NSToolbarDelegate, NSSearchFieldDelegate {
     static let itemID = NSToolbarItem.Identifier("WhiskyMac.macOS26.settingsSearch")
+    static let enlargedItemID = NSToolbarItem.Identifier("WhiskyMac.macOS26.enlargedSettingsSearch")
     static let navigationID = NSToolbarItem.Identifier("WhiskyMac.macOS26.settingsNavigation")
     static let brandID = NSToolbarItem.Identifier("WhiskyMac.macOS26.settingsBrand")
 
@@ -16,14 +17,21 @@ final class MacOS26SettingsToolbar: NSObject, NSToolbarDelegate, NSSearchFieldDe
     private let buildInfo: AppBuildInfo
     private let canFocus: () -> Bool
     private let searchItem = NSSearchToolbarItem(itemIdentifier: itemID)
+    private let enlargedItem = NSToolbarItem(itemIdentifier: enlargedItemID)
     private let navigationItem = NSToolbarItem(itemIdentifier: navigationID)
-    private var searchWidth: NSLayoutConstraint?
+    private let enlargedField = NSSearchField()
+    private lazy var nativeWidth = searchItem.searchField.widthAnchor.constraint(equalToConstant: 260)
+    private lazy var enlargedWidth = enlargedField.widthAnchor.constraint(equalToConstant: 260)
+    private lazy var enlargedHeight = enlargedField.heightAnchor.constraint(equalToConstant: 36)
+    private var usesEnlargedSearch = false
     private var observations: Set<AnyCancellable> = []
     private var events: Any?
     private var endingSearchInteraction = false
     private(set) var resultsPanel: NSPanel?
 
-    var searchField: NSSearchField { searchItem.searchField }
+    var searchField: NSSearchField { usesEnlargedSearch ? enlargedField : searchItem.searchField }
+
+    private var searchIdentifier: NSToolbarItem.Identifier { usesEnlargedSearch ? Self.enlargedItemID : Self.itemID }
 
     init(
         window: NSWindow, search: SettingsSearchModel, appearance: AppearanceSettingsStore,
@@ -38,24 +46,27 @@ final class MacOS26SettingsToolbar: NSObject, NSToolbarDelegate, NSSearchFieldDe
         super.init()
 
         let field = NSSearchField()
-        field.delegate = self
-        field.target = self
-        field.action = #selector(searchFieldAction)
-        field.sendsWholeSearchString = true
-        field.setAccessibilityIdentifier("settingsSearchField")
+        for control in [field, enlargedField] {
+            control.delegate = self
+            control.target = self
+            control.action = #selector(searchFieldAction)
+            control.sendsWholeSearchString = true
+            control.setAccessibilityIdentifier("settingsSearchField")
+        }
         let standardFont = field.font ?? NSFont.systemFont(ofSize: NSFont.systemFontSize)
         appearance.$interfaceTypography.removeDuplicates().receive(on: DispatchQueue.main)
-            .sink { [weak self, weak field] typography in
-                field?.font = NSFont(
+            .sink { [weak self] typography in
+                let font = NSFont(
                     descriptor: standardFont.fontDescriptor, size: typography.points(standardFont.pointSize))
-                self?.updateSearchWidth()
-                self?.updateResultsPanel()
+                self?.updateSearchTypography(typography, font: font)
             }.store(in: &observations)
         searchItem.searchField = field
-        searchWidth = field.widthAnchor.constraint(equalToConstant: 260)
-        searchWidth?.isActive = true
+        nativeWidth.isActive = true
         searchItem.resignsFirstResponderWithCancel = false
         searchItem.visibilityPriority = .high
+        enlargedItem.view = enlargedField
+        enlargedItem.visibilityPriority = .high
+        NSLayoutConstraint.activate([enlargedWidth, enlargedHeight])
         navigationItem.target = self
         navigationItem.action = #selector(toggleNavigation)
         navigationItem.isBordered = true
@@ -84,11 +95,11 @@ final class MacOS26SettingsToolbar: NSObject, NSToolbarDelegate, NSSearchFieldDe
     }
 
     func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
-        [Self.navigationID, Self.itemID, .flexibleSpace] + (appearance.navigation == .top ? [Self.brandID] : [])
+        [Self.navigationID, searchIdentifier, .flexibleSpace] + (appearance.navigation == .top ? [Self.brandID] : [])
     }
 
     func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
-        [Self.navigationID, Self.itemID, .flexibleSpace, Self.brandID]
+        [Self.navigationID, Self.itemID, Self.enlargedItemID, .flexibleSpace, Self.brandID]
     }
 
     func toolbar(
@@ -97,6 +108,7 @@ final class MacOS26SettingsToolbar: NSObject, NSToolbarDelegate, NSSearchFieldDe
     ) -> NSToolbarItem? {
         switch identifier {
         case Self.itemID: searchItem
+        case Self.enlargedItemID: enlargedItem
         case Self.navigationID: navigationItem
         case Self.brandID: brandItem()
         default: nil
@@ -122,7 +134,7 @@ final class MacOS26SettingsToolbar: NSObject, NSToolbarDelegate, NSSearchFieldDe
             guard let self, self.window?.isKeyWindow == true, self.window?.attachedSheet == nil,
                 self.canFocus(), self.searchField.currentEditor() == nil
             else { return }
-            self.searchItem.beginSearchInteraction()
+            self.beginSearchInteraction()
         }.store(in: &observations)
         search.$navigationRevision.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] _ in
             self?.endSearchInteraction()
@@ -162,11 +174,15 @@ final class MacOS26SettingsToolbar: NSObject, NSToolbarDelegate, NSSearchFieldDe
 
     private func updateLabels() {
         let searchLabel = localized("Search settings")
-        searchField.placeholderString = searchLabel
-        updateSearchWidth()
-        searchField.setAccessibilityLabel(searchLabel)
-        searchItem.label = searchLabel
-        searchItem.paletteLabel = searchLabel
+        for field in [searchItem.searchField, enlargedField] {
+            field.placeholderString = searchLabel
+            field.setAccessibilityLabel(searchLabel)
+        }
+        for item in [searchItem, enlargedItem] {
+            item.label = searchLabel
+            item.paletteLabel = searchLabel
+        }
+        updateSearchSize()
 
         let label =
             appearance.navigation == .top ? localized("Use sidebar navigation") : localized("Use top navigation")
@@ -176,14 +192,47 @@ final class MacOS26SettingsToolbar: NSObject, NSToolbarDelegate, NSSearchFieldDe
         navigationItem.toolTip = label
     }
 
-    private func updateSearchWidth() {
-        guard let cell = searchField.cell as? NSSearchFieldCell, let font = searchField.font else { return }
-        let bounds = NSRect(x: 0, y: 0, width: 260, height: max(cell.cellSize.height, 28))
+    private func updateSearchTypography(_ typography: InterfaceTypography, font: NSFont?) {
+        searchItem.searchField.font = font
+        enlargedField.font = font
+        updateSearchSize()
+        if usesEnlargedSearch != typography.usesLargeLayout, let toolbar = window?.toolbar,
+            let index = toolbar.items.firstIndex(where: { $0.itemIdentifier == searchIdentifier })
+        {
+            let wasEditing = searchField.currentEditor() != nil
+            usesEnlargedSearch = typography.usesLargeLayout
+            toolbar.removeItem(at: index)
+            toolbar.insertItem(withItemIdentifier: searchIdentifier, at: index)
+            updateSearchSize()
+            updateSearchField()
+            if wasEditing { beginSearchInteraction() }
+        }
+        updateResultsPanel()
+    }
+
+    private func updateSearchSize() {
+        if let width = promptWidth(in: searchItem.searchField, height: 36, textInsets: 4) {
+            searchItem.preferredWidthForSearchField = width
+            nativeWidth.constant = width
+        }
+        guard let font = enlargedField.font else { return }
+        // NSSearchToolbarItem caps its view width independently of its preferred width.
+        // A custom toolbar item can size the same native control to its readable text area.
+        let height = max(36, ceil(font.ascender - font.descender + font.leading) + 6)
+        // Leave breathing room when AppKit swaps the search glyph to its toolbar bezel.
+        let textInsets = ceil(font.pointSize / 3)
+        if let width = promptWidth(in: enlargedField, height: height, textInsets: textInsets) {
+            enlargedWidth.constant = width
+        }
+        enlargedHeight.constant = height
+    }
+
+    private func promptWidth(in field: NSSearchField, height: CGFloat, textInsets: CGFloat) -> CGFloat? {
+        guard let cell = field.cell as? NSSearchFieldCell, let font = field.font else { return nil }
+        let bounds = NSRect(x: 0, y: 0, width: 260, height: height)
         let chrome = bounds.width - cell.searchTextRect(forBounds: bounds).width
-        let prompt = (searchField.placeholderString ?? "") as NSString
-        let width = max(bounds.width, ceil(prompt.size(withAttributes: [.font: font]).width + chrome + 4))
-        searchItem.preferredWidthForSearchField = width
-        searchWidth?.constant = width
+        let prompt = (field.placeholderString ?? "") as NSString
+        return max(bounds.width, ceil(prompt.size(withAttributes: [.font: font]).width + chrome + textInsets))
     }
 
     private func updateSearchField() {
@@ -234,9 +283,21 @@ final class MacOS26SettingsToolbar: NSObject, NSToolbarDelegate, NSSearchFieldDe
         search.query = editor?.string ?? searchField.stringValue
     }
 
+    private func beginSearchInteraction() {
+        if usesEnlargedSearch {
+            window?.makeFirstResponder(enlargedField)
+        } else {
+            searchItem.beginSearchInteraction()
+        }
+    }
+
     private func endSearchInteraction() {
         endingSearchInteraction = true
-        searchItem.endSearchInteraction()
+        if usesEnlargedSearch {
+            if enlargedField.currentEditor() != nil { window?.makeFirstResponder(nil) }
+        } else {
+            searchItem.endSearchInteraction()
+        }
         endingSearchInteraction = false
         updateSearchField()
     }

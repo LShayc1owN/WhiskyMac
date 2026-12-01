@@ -105,24 +105,26 @@ import Testing
         }
     }
 
-    private func host(_ model: Model, width: CGFloat = 600) -> NSWindow {
+    private func host(_ model: Model, width: CGFloat = 600) async -> NSWindow {
         _ = NSApplication.shared
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: width, height: 60), styleMask: .borderless,
+            contentRect: NSRect(x: -10_000, y: -10_000, width: width, height: 60), styleMask: .borderless,
             backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
         let hosting = NSHostingView(rootView: Row(model: model))
         hosting.sizingOptions = []
         window.contentView = hosting
         window.setContentSize(NSSize(width: width, height: 60))
-        settle(window)
+        window.orderFront(nil)
+        await settle(window)
         return window
     }
 
-    private func settle(_ window: NSWindow) {
+    private func settle(_ window: NSWindow) async {
+        // Yield the main actor so the measured focus request can run.
         for _ in 0..<8 {
             window.contentView?.layoutSubtreeIfNeeded()
-            RunLoop.main.run(until: Date().addingTimeInterval(0.025))
+            try? await Task.sleep(for: .milliseconds(25))
         }
     }
 
@@ -149,25 +151,25 @@ import Testing
         return result == KERN_SUCCESS ? info.phys_footprint : 0
     }
 
-    @Test func glass_count_stays_bounded_as_the_row_grows_and_hidden_panels_release_it() {
+    @Test func glass_count_stays_bounded_as_the_row_grows_and_hidden_panels_release_it() async {
         let model = Model()
-        let window = host(model)
+        let window = await host(model)
         defer { window.contentView = nil; window.close() }
         let first = backgrounds(window.contentView).count
         let smallBytes = footprint()
         #expect(first > 0 && first < 20)
         model.count = 1000
-        settle(window)
+        await settle(window)
         let large = backgrounds(window.contentView).count
         let largeBytes = footprint()
         #expect(large > 0 && large < 20)
         #expect(abs(large - first) <= 2)
         model.visible = false
-        settle(window)
+        await settle(window)
         #expect(backgrounds(window.contentView).isEmpty)
         let hiddenBytes = footprint()
         model.visible = true
-        settle(window)
+        await settle(window)
         #expect(!backgrounds(window.contentView).isEmpty)
         print("Filter glass: 200 tags=\(first), 1000 tags=\(large), hidden=0")
         print("Filter process footprint bytes: 200=\(smallBytes), 1000=\(largeBytes), hidden=\(hiddenBytes)")
@@ -176,39 +178,39 @@ import Testing
     @Test(arguments: [false, true], [false, true])
     func distant_keyboard_focus_scrolls_and_discards_the_old_backgrounds(
         rightToLeft: Bool, animationsEnabled: Bool
-    ) throws {
+    ) async throws {
         let model = Model()
         model.rightToLeft = rightToLeft
         model.animationsEnabled = animationsEnabled
-        let window = host(model)
+        let window = await host(model)
         defer { window.contentView = nil; window.close() }
         let old = backgrounds(window.contentView)
         let scroll = try #require(scrollView(window.contentView))
         let initialOffset = scroll.contentView.bounds.minX
         model.focus = "app-199"
-        settle(window)
+        await settle(window)
         let moved = backgrounds(window.contentView)
         #expect(abs(scroll.contentView.bounds.minX - initialOffset) > 5000)
         #expect(!moved.isEmpty && moved.count < 20)
         #expect(moved.allSatisfy { view in !old.contains(where: { $0 === view }) })
         model.focus = "app-0"
-        settle(window)
+        await settle(window)
         #expect(!backgrounds(window.contentView).isEmpty)
         model.count = 2
-        settle(window)
+        await settle(window)
         #expect(backgrounds(window.contentView).count == 2)
     }
 
-    @Test func resizing_the_viewport_keeps_visible_glass_and_updates_the_mounting_range() {
+    @Test func resizing_the_viewport_keeps_visible_glass_and_updates_the_mounting_range() async {
         let model = Model()
-        let window = host(model)
+        let window = await host(model)
         defer { window.contentView = nil; window.close() }
         window.setContentSize(NSSize(width: 300, height: 60))
-        settle(window)
+        await settle(window)
         let narrow = backgrounds(window.contentView).count
         #expect(narrow > 0 && narrow < 15)
         window.setContentSize(NSSize(width: 900, height: 60))
-        settle(window)
+        await settle(window)
         let wide = backgrounds(window.contentView).count
         #expect(wide >= narrow && wide < 25)
     }

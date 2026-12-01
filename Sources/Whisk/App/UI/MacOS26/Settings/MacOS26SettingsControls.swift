@@ -211,11 +211,9 @@ struct MacOS26SizeSettingEditor<Preview: View>: View {
         editButton(localized("Restore last saved size"), symbol: "arrow.uturn.backward") {
             draft.revert()
         }
-        .buttonStyle(.bordered)
-        editButton(localized("Save current setting"), symbol: "checkmark") {
+        editButton(localized("Save current setting"), symbol: "checkmark", prominent: true) {
             draft.save(using: save)
         }
-        .buttonStyle(.borderedProminent)
         if value != defaultValue { restoreDefault }
     }
 
@@ -223,10 +221,11 @@ struct MacOS26SizeSettingEditor<Preview: View>: View {
         editButton(localized("Restore default size"), symbol: "arrow.counterclockwise") {
             draft.proposedValue = defaultValue
         }
-        .buttonStyle(.bordered)
     }
 
-    private func editButton(_ title: String, symbol: String, action: @escaping () -> Void) -> some View {
+    private func editButton(
+        _ title: String, symbol: String, prominent: Bool = false, action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
             Label {
                 Text(verbatim: title)
@@ -238,6 +237,7 @@ struct MacOS26SizeSettingEditor<Preview: View>: View {
             .labelStyle(.titleAndIcon)
             .padding(.vertical, typography.points(2))
         }
+        .macOS26SettingsAction(prominent: prominent)
     }
 }
 
@@ -434,13 +434,28 @@ struct MacOS26ShortcutRecorder: View {
 extension View {
     /// AppKit's bordered button is single-line. Use the wrapping action style when the title needs more room.
     func macOS26SettingsAction(prominent: Bool = false) -> some View {
-        ViewThatFits(in: .horizontal) {
-            if prominent {
-                self.buttonStyle(.borderedProminent).fixedSize()
-            } else {
-                self.buttonStyle(.bordered).fixedSize()
+        modifier(MacOS26SettingsAction(prominent: prominent))
+    }
+}
+
+@available(macOS 26, *)
+private struct MacOS26SettingsAction: ViewModifier {
+    @Environment(\.interfaceTypography) private var typography
+    let prominent: Bool
+
+    func body(content: Content) -> some View {
+        let wrapping = content.buttonStyle(MacOS26DialogActionStyle(prominent: prominent))
+        if typography.usesLargeLayout {
+            wrapping
+        } else {
+            ViewThatFits(in: .horizontal) {
+                if prominent {
+                    content.buttonStyle(.borderedProminent).fixedSize()
+                } else {
+                    content.buttonStyle(.bordered).fixedSize()
+                }
+                wrapping
             }
-            self.buttonStyle(MacOS26DialogActionStyle(prominent: prominent))
         }
     }
 }

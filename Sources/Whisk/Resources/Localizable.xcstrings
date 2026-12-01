@@ -3164,6 +3164,12 @@
     "Afdian" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afdian"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",

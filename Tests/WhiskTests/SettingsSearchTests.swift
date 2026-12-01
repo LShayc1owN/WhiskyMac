@@ -259,13 +259,28 @@ struct SettingsSearchTests {
                 appearance.language = language
                 for percent in sizes {
                     appearance.setInterfaceFontPercent(percent)
-                    try await Task.sleep(for: .milliseconds(20))
-                    window.displayIfNeeded()
-                    toolbar.fieldHost.layoutSubtreeIfNeeded()
+                    let typography = appearance.interfaceTypography
+                    let expectedFontSize = typography.points(12)
+                    let minimumHeight = typography.lineHeight(12) - 2
+                    // The toolbar's AppKit ancestors clip the field until their own layout has settled.
+                    let clock = ContinuousClock()
+                    let deadline = clock.now + .seconds(1)
+                    repeat {
+                        window.contentView?.superview?.layoutSubtreeIfNeeded()
+                        window.displayIfNeeded()
+                        toolbar.fieldHost.layoutSubtreeIfNeeded()
+                        if let native = field(in: toolbar.fieldHost), native.font?.pointSize == expectedFontSize,
+                            native.visibleRect.intersection(native.bounds).height >= minimumHeight
+                        {
+                            break
+                        }
+                        try await Task.sleep(for: .milliseconds(20))
+                    } while clock.now < deadline
                     let native = try #require(field(in: toolbar.fieldHost))
                     let font = try #require(native.font)
                     let title = localized("Search settings")
-                    let comment = Comment(rawValue: "\(language)-\(percent)")
+                    let comment = Comment(rawValue: "\(navigation)-\(language)-\(percent)")
+                    #expect(font.pointSize == expectedFontSize, comment)
                     let fieldFrame = native.convert(native.bounds, to: nil)
                     #expect(native.window === window, comment)
                     #expect(fieldFrame.minY >= window.contentLayoutRect.maxY - 1, comment)
@@ -278,7 +293,7 @@ struct SettingsSearchTests {
                         #expect(brand.convert(brand.bounds, to: nil).minX >= fieldFrame.maxX, comment)
                     }
                     let visible = native.visibleRect.intersection(native.bounds)
-                    #expect(visible.height >= appearance.interfaceTypography.lineHeight(12) - 2, comment)
+                    #expect(visible.height >= minimumHeight, comment)
                     #expect(visible.width + 1 >= (title as NSString).size(withAttributes: [.font: font]).width, comment)
                 }
             }
@@ -331,7 +346,7 @@ struct SettingsSearchTests {
                 window.toolbar?.items.first { $0.itemIdentifier == MacOS15SettingsSearchToolbar.navigationID }?.view)
             let navigationFrame = navigationView.convert(navigationView.bounds, to: nil)
             #expect(abs(navigationFrame.midY - field.midY) < 1)
-            #expect(navigationFrame.maxX < field.minX)
+            #expect(navigationFrame.maxX <= field.minX)
             func images(in view: NSView) -> [NSImageView] {
                 ((view as? NSImageView).map { [$0] } ?? []) + view.subviews.flatMap { images(in: $0) }
             }
@@ -433,7 +448,12 @@ struct SettingsSearchTests {
             #expect(search.destination?.section == .colors)
             let appearanceText = try visibleText(hosting.view)
             #expect(appearanceText.contains("lightanddarkappearance"))
-            #expect(appearanceText.contains("themecoloraccentcolor"))
+            #expect(appearanceText.contains("settingswindowappearance"))
+
+            search.activate("accent")
+            await pump(hosting.view)
+            #expect(search.destination == SettingsDestination(section: .colors, anchor: "accent"))
+            #expect(try visibleText(hosting.view).contains("accentcolor"))
 
             search.activate("interfaceFontSize")
             await pump(hosting.view)

@@ -102,13 +102,27 @@ struct MacOS15SettingsHoverButtonStyle: ButtonStyle {
 extension View {
     /// AppKit's bordered button is single-line. Use the wrapping action style when the title needs more room.
     func macOS15SettingsAction(prominent: Bool = false) -> some View {
-        ViewThatFits(in: .horizontal) {
-            if prominent {
-                self.buttonStyle(.borderedProminent).fixedSize()
-            } else {
-                self.buttonStyle(.bordered).fixedSize()
+        modifier(MacOS15SettingsAction(prominent: prominent))
+    }
+}
+
+private struct MacOS15SettingsAction: ViewModifier {
+    @Environment(\.interfaceTypography) private var typography
+    let prominent: Bool
+
+    func body(content: Content) -> some View {
+        let wrapping = content.buttonStyle(MacOS15DialogActionStyle(prominent: prominent))
+        if typography.usesLargeLayout {
+            wrapping
+        } else {
+            ViewThatFits(in: .horizontal) {
+                if prominent {
+                    content.buttonStyle(.borderedProminent).fixedSize()
+                } else {
+                    content.buttonStyle(.bordered).fixedSize()
+                }
+                wrapping
             }
-            self.buttonStyle(MacOS15DialogActionStyle(prominent: prominent))
         }
     }
 }

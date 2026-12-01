@@ -33,7 +33,7 @@ struct SelectItem<Board: Pasteboard, Time: Clock, Store: HistoryStore> {
             pasteboard.write(payload, rtf: rtf)
         }
         let next = history.selecting(id, at: clock.now())
-        try store.save(next.items, changedContentIDs: [])
-        return History(items: try store.compact(next.items), capacity: next.capacity)
+        try store.saveSelection(next.items)
+        return next
     }
 }
