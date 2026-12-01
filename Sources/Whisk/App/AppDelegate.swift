@@ -15,6 +15,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private let uiFactory: any AppUIFactory
     private let privacy: PrivacyController
+    private let statistics: ClipboardStatisticsStore
+    private var statisticsUI: AppWindowHandle?
+    private var statisticsWindow: NSWindow? { statisticsUI?.window }
     private let diagnostics: DiagnosticLogStore
     private let logger: ConsoleLogger
     private let defaults: UserDefaults
@@ -69,6 +72,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         logger.log(.appStarted)
         self.defaults = defaults
         privacy = PrivacyController(defaults: defaults, startInDefaultMode: true)
+        statistics = ClipboardStatisticsStore(defaults: defaults)
         appearance = AppearanceSettingsStore(defaults: defaults)
         vimKeymap = VimBindingsStore(defaults: defaults)
         self.diagnostics = diagnostics
@@ -84,11 +88,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppLocalization.language = appearance.language.code
         appearance.updateSystemTone(AppearanceMode.systemColorScheme == .dark ? .dark : .light)
         AppAccent.color = appearance.nsAccent
+        statistics.setProtected(privacy.isProtected)
         appearance.changed = { [weak self] in self?.applyAppearance() }
         applicationIcon.apply(appearance.resolvedApplicationIcon())
         windowObserver = MainRunLoop.observe(NSWindow.willCloseNotification) { [weak self] note in
             guard let self, let window = note.object as? NSWindow,
-                window === self.settingsWindow || window === self.onboardingWindow
+                window === self.settingsWindow || window === self.onboardingWindow || window === self.statisticsWindow
             else { return }
             if window === self.settingsWindow {
                 self.panelController?.cancelSizePreview()
@@ -96,6 +101,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 NotificationCenter.default.post(name: .settingsWindowClosed, object: nil)
                 self.settingsUI?.detachContent()
                 self.settingsUI = nil
+            } else if window === self.statisticsWindow {
+                self.statisticsUI?.detachContent()
+                self.statisticsUI = nil
             } else {
                 self.keyBindings.endRecording()
                 self.onboardingUI = nil
@@ -169,6 +177,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         pressure.resume()
         memoryPressure = pressure
         clipboard.hiddenLinksChanged = { LinkPreviewStore.shared.setHiddenAddresses($0) }
+        clipboard.statisticsTicket = { [weak self] in self?.statistics.ticket }
+        clipboard.didMeasureCapture = { [weak self] ticket, measurement in
+            self?.statistics.record(measurement, ticket: ticket)
+        }
         clipboard.didRecord = { [weak self] in
             guard let self else { return }
             self.copySoundPlayer.play(
@@ -335,7 +347,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         privacy.willChangeProtection = { [weak self, weak stateStore] protected in
             searchDebounce.cancel()
-            if protected { self?.copySoundPlayer.stop() }
+            self?.statistics.setProtected(protected)
+            if protected {
+                self?.statisticsUI?.release()
+                self?.statisticsUI = nil
+                self?.copySoundPlayer.stop()
+            }
             self?.thumbnailPreparation?.setPrivacy(protected)
             stateStore?.setPrivacy(protected)
             self?.panelController?.privacyDidChange(animated: true)
@@ -625,11 +642,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func statusItemClicked() {
+        let rightClick: Bool?
+        switch NSApp.currentEvent?.type {
+        case .leftMouseUp: rightClick = false
+        case .rightMouseUp: rightClick = true
+        default: rightClick = nil
+        }
+        let command = appearance.statisticsStatusClick.command(rightClick: rightClick, normal: appearance.statusClick)
+        guard command != .none else { return }
         statusSymbol.wiggle()
-        if appearance.statusClick.opensMenu(rightClick: NSApp.currentEvent?.type == .rightMouseUp) {
-            presentMenu()
-        } else {
-            panelController?.toggle()
+        switch command {
+        case .menu: presentMenu()
+        case .history: panelController?.toggle()
+        case .statistics: showStatistics()
+        case .none: break
         }
     }
 
@@ -842,6 +868,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         try await diagnostics.export(to: destination)
     }
 
+    private func showStatistics() {
+        guard !privacy.isProtected, !statistics.isProtected else { return }
+        panelController?.hide()
+        if statisticsUI == nil {
+            statisticsUI = uiFactory.makeStatisticsWindow(
+                context: StatisticsUIContext(store: statistics, appearance: appearance) { [weak self] in
+                    self?.showSettings(destination: SettingsDestination(section: .clipboardStatistics))
+                })
+            statisticsUI?.prepareForPresentation()
+            statisticsWindow?.center()
+        }
+        if appearance.dockIcon != .never { NSApp.setActivationPolicy(.regular) }
+        NSApp.activate(ignoringOtherApps: true)
+        statisticsWindow?.makeKeyAndOrderFront(nil)
+        updateDockIcon()
+    }
+
     func makeSettingsWindow(initialPage: SettingsPage) -> AppWindowHandle {
         let clearHistory: () -> Void = { [weak self] in self?.clipboard?.clear() }
         let showWelcomeGuide = { [weak self] in
@@ -861,7 +904,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 privacy: privacy, appearance: appearance, updateChecker: updateChecker, search: settingsSearch,
                 developerMode: developerMode, clearHistory: clearHistory, showWelcomeGuide: showWelcomeGuide,
                 exportDiagnostics: exportDiagnostics, previewClipboard: previewClipboard,
-                cancelClipboardPreview: cancelClipboardPreview, canFocusSearch: canFocusSearch),
+                cancelClipboardPreview: cancelClipboardPreview, canFocusSearch: canFocusSearch,
+                statistics: statistics, showStatistics: { [weak self] in self?.showStatistics() }),
             initialPage: initialPage)
     }
 
@@ -892,7 +936,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func updateDockIcon(excluding closedWindow: NSWindow? = nil) {
-        let visible = [settingsWindow, onboardingWindow].compactMap { $0 }
+        let visible = [settingsWindow, onboardingWindow, statisticsWindow].compactMap { $0 }
             .filter { $0 !== closedWindow && $0.isVisible }.count
         let policy: NSApplication.ActivationPolicy =
             appearance.dockIcon.isVisible(ordinaryWindowCount: visible)
@@ -919,6 +963,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             panelController?.appearanceDidChange()
         }
         settingsWindow?.title = localized("WhiskyMac Settings")
+        statisticsWindow?.title = localized("Clipboard statistics")
+        statisticsWindow?.appearance = appearance.settingsAppearance.nsAppearance
         if languageChanged, let window = onboardingWindow, window.isVisible {
             onboardingUI?.release()
             onboardingUI = nil
@@ -947,6 +993,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         settingsUI?.release()
+        statisticsUI?.release()
         onboardingUI?.release()
         copySoundPlayer.stop()
         if CommandLine.arguments.contains("--smoke-test") {

@@ -137,6 +137,13 @@ final class AppearanceSettingsStore: ObservableObject {
     @Published var sidebarWidth: CGFloat {
         didSet { defaults.set(Double(sidebarWidth), forKey: "settingsSidebarWidth") }
     }
+    @Published var statisticsStatusClick: StatisticsStatusClick {
+        didSet {
+            if let encoded = try? JSONEncoder().encode(statisticsStatusClick) {
+                defaults.set(encoded, forKey: "statisticsStatusClick")
+            }
+        }
+    }
     @Published var statusClick: StatusClickAction {
         didSet { defaults.set(statusClick.rawValue, forKey: "statusClick"); changed?() }
     }
@@ -230,6 +237,10 @@ final class AppearanceSettingsStore: ObservableObject {
         } else {
             sidebarWidth = Self.defaultSidebarWidth
         }
+        statisticsStatusClick =
+            defaults.data(forKey: "statisticsStatusClick").flatMap {
+                try? JSONDecoder().decode(StatisticsStatusClick.self, from: $0)
+            } ?? StatisticsStatusClick()
         statusClick = StatusClickAction(rawValue: defaults.string(forKey: "statusClick") ?? "") ?? .history
         defaultStatusSymbol = Self.restoredSymbol(
             defaults.string(forKey: "defaultStatusSymbol"), fallback: AppSymbol.defaultStatusName)

@@ -21,7 +21,9 @@ struct CaptureClipboardChange<Board: Pasteboard, Time: Clock, Store: HistoryStor
         into history: History, excluding excludedBundleIDs: Set<String> = [],
         sensitiveBundleIDs: Set<String> = [],
         retainSensitive: (PasteboardSnapshot) -> Void = { _ in },
-        didRecord: () -> Void = {}, snapshot suppliedSnapshot: PasteboardSnapshot? = nil
+        didRecord: () -> Void = {},
+        didMeasure: ((ClipboardCaptureMeasurement) -> Void)? = nil,
+        snapshot suppliedSnapshot: PasteboardSnapshot? = nil
     ) throws -> History {
         guard let snapshot = suppliedSnapshot ?? pasteboard.readIfChanged() else { return history }
         if let bundleID = snapshot.source?.bundleID, excludedBundleIDs.contains(bundleID) {
@@ -38,6 +40,11 @@ struct CaptureClipboardChange<Board: Pasteboard, Time: Clock, Store: HistoryStor
             matches: store.duplicateMatcher(payload: snapshot.payload, rtf: snapshot.rtf))
         try store.save(outcome.history.items, changedContentIDs: outcome.contentChanged ? [outcome.recordedID] : [])
         didRecord()
+        if let didMeasure, let item = outcome.history.items.first, item.id == outcome.recordedID,
+            let measurement = ClipboardCaptureMeasurement(snapshot: snapshot, item: item)
+        {
+            didMeasure(measurement)
+        }
         return History(items: try store.compact(outcome.history.items), capacity: outcome.history.capacity)
     }
 }

@@ -88,6 +88,8 @@
 	<string>アプリフィルタを使うと、フィルタバーにアプリ名を表示できます。カード上のコピー元は別の設定で管理できます。クリップボードの内容は非表示のままです。</string>
 	<key>App icon artwork</key>
 	<string>Appアイコンのデザイン</string>
+	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</key>
+	<string>アプリ名、回数、データ量はこのMacに保存されます。有効にすると記録が始まり、無効にすると集計が消去されます。</string>
 	<key>Appearance</key>
 	<string>外観</string>
 	<key>Appearance and card size</key>
@@ -182,6 +184,10 @@
 	<string>シトラス</string>
 	<key>Clear Unpinned Items</key>
 	<string>ピン留めしていない項目を消去</string>
+	<key>Clear all clipboard statistics?</key>
+	<string>クリップボード統計をすべて消去しますか？</string>
+	<key>Clear statistics</key>
+	<string>統計を消去</string>
 	<key>Clear the search</key>
 	<string>検索をクリア</string>
 	<key>Click a shortcut to record a new one — press Escape to cancel recording.</key>
@@ -194,6 +200,8 @@
 	<string>コピーやペーストはクリックして行います。プライバシー保護をオンにしたときは、カードのメニューから全体を表示したり、ポインタを重ねて一部を表示したりできます。検出によって保護がオンになった場合は、カードは非表示のままです。</string>
 	<key>Click to filter</key>
 	<string>クリックして絞り込む</string>
+	<key>Click to open the menu</key>
+	<string>メニューを開くクリック</string>
 	<key>Click to record a shortcut. Escape cancels.</key>
 	<string>クリックしてショートカットを登録します。取り消すにはEscキーを押します。</string>
 	<key>Clipboard access</key>
@@ -202,6 +210,10 @@
 	<string>クリップボードの外観</string>
 	<key>Clipboard cards</key>
 	<string>クリップボードのカード</string>
+	<key>Clipboard statistics</key>
+	<string>クリップボード統計</string>
+	<key>Clipboard statistics are off.</key>
+	<string>クリップボード統計はオフです。</string>
 	<key>Close the panel</key>
 	<string>パネルを閉じる</string>
 	<key>Coastal Peat</key>
@@ -228,6 +240,8 @@
 	<string>内容は常に非表示</string>
 	<key>Content hidden by Privacy Mode</key>
 	<string>プライバシーモードで内容を非表示</string>
+	<key>Content size</key>
+	<string>データ量</string>
 	<key>Continue</key>
 	<string>続ける</string>
 	<key>Control what is recorded, displayed and fetched online.</key>
@@ -384,6 +398,8 @@
 	<string>システム設定に従う</string>
 	<key>Follow windows</key>
 	<string>ウインドウを開いているとき</string>
+	<key>Follow windows shows the Dock icon while an app window is open.</key>
+	<string>「ウインドウに合わせる」では、アプリのウインドウが開いている間、Dockアイコンを表示します。</string>
 	<key>Forever</key>
 	<string>無期限</string>
 	<key>Format %lld</key>
@@ -500,6 +516,8 @@
 	<string>ログイン時に起動</string>
 	<key>Launch at login needs the installed WhiskyMac.app: %@</key>
 	<string>ログイン時に起動するにはWhiskyMac.appをインストールしてください：%@</string>
+	<key>Left click</key>
+	<string>左クリック</string>
 	<key>Legal file is unavailable.</key>
 	<string>原文ファイルを読み込めませんでした。</string>
 	<key>Licenses and notices</key>
@@ -576,8 +594,14 @@
 	<string>新しいカードは引き続き表示されます。非表示にしたカードも履歴に残ります。</string>
 	<key>Next card or chip</key>
 	<string>次のカードまたはフィルタ</string>
+	<key>No action</key>
+	<string>操作なし</string>
+	<key>No copies recorded yet.</key>
+	<string>まだコピーは記録されていません。</string>
 	<key>No excluded apps added.</key>
 	<string>除外するアプリはありません</string>
+	<key>No known content size yet.</key>
+	<string>確認できたデータ量はまだありません。</string>
 	<key>No matches</key>
 	<string>一致する項目がありません</string>
 	<key>No matching settings</key>
@@ -626,6 +650,8 @@
 	<string>リンクを開く</string>
 	<key>Open Pasteboard Settings</key>
 	<string>クリップボード設定を開く</string>
+	<key>Open Settings</key>
+	<string>設定を開く</string>
 	<key>Open my clipboard</key>
 	<string>クリップボード履歴を開く</string>
 	<key>Open source file</key>
@@ -644,6 +670,10 @@
 	<string>GitHubで元のWhiskを見る</string>
 	<key>Original text</key>
 	<string>原文</string>
+	<key>Other apps</key>
+	<string>その他のアプリ</string>
+	<key>Other mouse button</key>
+	<string>もう一方のマウスボタン</string>
 	<key>Overview</key>
 	<string>概要</string>
 	<key>Paste</key>
@@ -754,6 +784,10 @@
 	<string>準備完了</string>
 	<key>Recognition runs on this Mac and looks for common key, cookie, hash, and token formats.</key>
 	<string>この Mac 上で一般的なキー、Cookie、ハッシュ、トークンの形式を検出します。</string>
+	<key>Record clipboard statistics</key>
+	<string>クリップボード統計を記録</string>
+	<key>Recorded copies</key>
+	<string>記録回数</string>
 	<key>Recording settings</key>
 	<string>履歴の記録</string>
 	<key>Red tag</key>
@@ -826,8 +860,6 @@
 	<string>リッチテキストには元の文字サイズが使われます。</string>
 	<key>Right click</key>
 	<string>右クリック</string>
-	<key>Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.</key>
-	<string>右クリックでメニューが開きます。「ウインドウを開いているとき」を選ぶと、設定画面かウェルカムガイドを開いている間だけDockアイコンが表示されます。</string>
 	<key>Right-click the menu bar icon for settings and pinned items.</key>
 	<string>メニューバーアイコンを右クリックすると、設定やピン留めした項目を開けます。</string>
 	<key>Rollover tick</key>
@@ -958,6 +990,8 @@
 	<string>メニューを表示</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>プライバシーモード中にコピー元のアプリを表示</string>
+	<key>Show statistics</key>
+	<string>統計を表示</string>
 	<key>Sidebar tabs</key>
 	<string>サイドバーのタブ</string>
 	<key>Sidebar width</key>
@@ -1002,6 +1036,8 @@
 	<string>先頭に一致</string>
 	<key>Startup and loading</key>
 	<string>起動と読み込み</string>
+	<key>Statistics click mode</key>
+	<string>統計クリックモード</string>
 	<key>Step %lld of %lld: %@</key>
 	<string>%lld／%lldステップ：%@</string>
 	<key>Storage management</key>
@@ -1114,6 +1150,8 @@
 	<string>直前の削除または編集を取り消す</string>
 	<key>Unknown</key>
 	<string>不明</string>
+	<key>Unknown size</key>
+	<string>サイズ不明</string>
 	<key>Unlimited</key>
 	<string>無制限</string>
 	<key>Unpin</key>

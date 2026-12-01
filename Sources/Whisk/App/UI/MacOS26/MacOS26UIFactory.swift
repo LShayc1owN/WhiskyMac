@@ -14,7 +14,8 @@ final class MacOS26UIFactory: AppUIFactory {
                 exportDiagnostics: context.exportDiagnostics, previewClipboard: context.previewClipboard,
                 cancelClipboardPreview: context.cancelClipboardPreview, appearance: context.appearance,
                 updateChecker: context.updateChecker, search: context.search,
-                developerMode: context.developerMode, selectedPage: initialPage,
+                developerMode: context.developerMode, statistics: context.statistics,
+                showStatistics: context.showStatistics, selectedPage: initialPage,
                 selectedSection: context.search.lastViewedSection))
         window.appearance = context.appearance.settingsAppearance.nsAppearance
         window.title = localized("WhiskyMac Settings")
@@ -32,6 +33,27 @@ final class MacOS26UIFactory: AppUIFactory {
                 window.setContentSize(MacOS26SettingsWindowSize.content(visibleHeight: visible, chromeHeight: chrome))
             })
         return handle
+    }
+
+    func makeStatisticsWindow(context: StatisticsUIContext) -> AppWindowHandle {
+        let host = NSHostingController(
+            rootView: MacOS26ClipboardStatisticsView(
+                store: context.store, appearance: context.appearance, openSettings: context.openSettings))
+        let window = NSWindow(contentViewController: host)
+        window.title = localized("Clipboard statistics")
+        window.appearance = context.appearance.settingsAppearance.nsAppearance
+        window.isReleasedWhenClosed = false
+        window.setContentSize(NSSize(width: 720, height: 620))
+        window.contentMinSize = NSSize(width: 380, height: 320)
+        return AppWindowHandle(
+            window: window,
+            prepare: { [weak window] in
+                guard let window, let screen = window.screen ?? NSScreen.main else { return }
+                window.setContentSize(
+                    NSSize(
+                        width: min(720, screen.visibleFrame.width - 32),
+                        height: min(620, screen.visibleFrame.height - 48)))
+            })
     }
 
     func makeOnboardingWindow(context: OnboardingUIContext) -> AppWindowHandle {

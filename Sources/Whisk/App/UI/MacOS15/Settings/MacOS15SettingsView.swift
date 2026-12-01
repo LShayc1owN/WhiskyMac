@@ -29,6 +29,8 @@ struct MacOS15SettingsView: View {
     @ObservedObject var updateChecker = UpdateChecker()
     @ObservedObject var search = SettingsSearchModel()
     @ObservedObject var developerMode = DeveloperModeStore()
+    var statistics: ClipboardStatisticsStore?
+    var showStatistics: () -> Void = {}
     @State private var exportingDiagnostics = false
     @State private var showingDiagnosticsFailure = false
     @State private var copySoundPlayer = CopySoundPlayer()
@@ -78,7 +80,8 @@ struct MacOS15SettingsView: View {
             privacyHover: general.privacyInteractions.hover == .preview,
             automaticProtection: privacy.automaticEnabled, vimEnabled: general.vimNavigation,
             showsDeveloperTools: developerMode.showsTools,
-            recognizesSecrets: general.secretRecognition.enabled)
+            recognizesSecrets: general.secretRecognition.enabled,
+            statisticsClickMode: appearance.statisticsStatusClick.enabled)
     }
 
     var body: some View {
@@ -636,6 +639,10 @@ struct MacOS15SettingsView: View {
             switch selectedSectionID {
             case .screenSharingProtection: screenSharingProtectionSection
             case .sensitiveAccess: sensitiveAccessSection
+            case .clipboardStatistics:
+                if let statistics {
+                    MacOS15ClipboardStatisticsSettings(store: statistics, openStatistics: showStatistics)
+                }
             case .secretRecognition: secretRecognitionSection
             case .network: networkSection
             default: EmptyView()
@@ -955,12 +962,31 @@ struct MacOS15SettingsView: View {
                 ))
         }
         Section {
-            MacOS15SettingsPicker(
-                localized("Menu bar icon click"), selection: $appearance.statusClick, display: \.label
-            ) {
-                ForEach(StatusClickAction.allCases) { option in Text(option.label).tag(option) }
+            Toggle(localized("Statistics click mode"), isOn: $appearance.statisticsStatusClick.enabled)
+                .macOS15SettingsSearchAnchor("statisticsStatusMode")
+            if appearance.statisticsStatusClick.enabled {
+                MacOS15SettingsPicker(
+                    localized("Click to open the menu"), selection: $appearance.statisticsStatusClick.menuButton,
+                    display: \.label
+                ) {
+                    ForEach(StatisticsStatusClick.MenuButton.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS15SettingsSearchAnchor("statisticsMenuButton")
+                MacOS15SettingsPicker(
+                    localized("Other mouse button"), selection: $appearance.statisticsStatusClick.otherButton,
+                    display: \.label
+                ) {
+                    ForEach(StatisticsStatusClick.OtherButton.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS15SettingsSearchAnchor("statisticsOtherButton")
+            } else {
+                MacOS15SettingsPicker(
+                    localized("Menu bar icon click"), selection: $appearance.statusClick, display: \.label
+                ) {
+                    ForEach(StatusClickAction.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS15SettingsSearchAnchor("statusClick")
             }
-            .macOS15SettingsSearchAnchor("statusClick")
             MacOS15SettingsPicker(localized("Dock icon"), selection: $appearance.dockIcon, display: \.label) {
                 ForEach(DockIconMode.allCases) { option in Text(option.label).tag(option) }
             }
@@ -968,10 +994,7 @@ struct MacOS15SettingsView: View {
         } header: {
             Text(localized("Menu bar and Dock"))
         } footer: {
-            Text(
-                localized(
-                    "Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only."
-                ))
+            Text(localized("Follow windows shows the Dock icon while an app window is open."))
         }
         Section {
             MacOS15SettingsPicker(localized("Language"), selection: $appearance.language, display: \.label) {

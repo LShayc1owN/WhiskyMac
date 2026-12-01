@@ -26,6 +26,8 @@ struct MacOS26SettingsView: View {
     @ObservedObject var updateChecker = UpdateChecker()
     @ObservedObject var search = SettingsSearchModel()
     @ObservedObject var developerMode = DeveloperModeStore()
+    var statistics: ClipboardStatisticsStore?
+    var showStatistics: () -> Void = {}
     @State var exportingDiagnostics = false
     @State var showingDiagnosticsFailure = false
     @State var copySoundPlayer = CopySoundPlayer()
@@ -82,7 +84,8 @@ struct MacOS26SettingsView: View {
             automaticProtection: privacy.automaticEnabled, vimEnabled: general.vimNavigation,
             showsDeveloperTools: developerMode.showsTools,
             showsPinnedWindowLayout: general.pinnedPresentation == .separate,
-            recognizesSecrets: general.secretRecognition.enabled)
+            recognizesSecrets: general.secretRecognition.enabled,
+            statisticsClickMode: appearance.statisticsStatusClick.enabled)
     }
 
     var body: some View {

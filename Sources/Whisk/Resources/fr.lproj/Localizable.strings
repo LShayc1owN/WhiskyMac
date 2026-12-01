@@ -88,6 +88,8 @@
 	<string>Les filtres affichent les noms des applications dans la barre de filtres, indépendamment des sources sur les cartes. Le contenu du presse-papiers reste masqué.</string>
 	<key>App icon artwork</key>
 	<string>Style de l’icône de l’app</string>
+	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</key>
+	<string>Les noms d’apps, les nombres et les tailles restent sur ce Mac. L’enregistrement commence à l’activation. La désactivation efface les totaux.</string>
 	<key>Appearance</key>
 	<string>Apparence</string>
 	<key>Appearance and card size</key>
@@ -182,6 +184,10 @@
 	<string>Agrumes</string>
 	<key>Clear Unpinned Items</key>
 	<string>Effacer les éléments non épinglés</string>
+	<key>Clear all clipboard statistics?</key>
+	<string>Effacer toutes les statistiques du presse-papiers ?</string>
+	<key>Clear statistics</key>
+	<string>Effacer les statistiques</string>
 	<key>Clear the search</key>
 	<string>Effacer la recherche</string>
 	<key>Click a shortcut to record a new one — press Escape to cancel recording.</key>
@@ -194,6 +200,8 @@
 	<string>Cliquez pour copier ou coller. Lorsque vous activez la protection de la vie privée, le menu de la carte permet de l’afficher en entier et le survol en révèle une petite zone. Lorsque la détection déclenche la protection, les cartes restent masquées.</string>
 	<key>Click to filter</key>
 	<string>Cliquer pour filtrer</string>
+	<key>Click to open the menu</key>
+	<string>Clic pour ouvrir le menu</string>
 	<key>Click to record a shortcut. Escape cancels.</key>
 	<string>Cliquez pour enregistrer un raccourci. Appuyez sur Échap pour annuler.</string>
 	<key>Clipboard access</key>
@@ -202,6 +210,10 @@
 	<string>Apparence du presse-papiers</string>
 	<key>Clipboard cards</key>
 	<string>Cartes du presse-papiers</string>
+	<key>Clipboard statistics</key>
+	<string>Statistiques du presse-papiers</string>
+	<key>Clipboard statistics are off.</key>
+	<string>Les statistiques du presse-papiers sont désactivées.</string>
 	<key>Close the panel</key>
 	<string>Fermer le panneau</string>
 	<key>Coastal Peat</key>
@@ -228,6 +240,8 @@
 	<string>Contenu toujours masqué</string>
 	<key>Content hidden by Privacy Mode</key>
 	<string>Contenu masqué par le mode de confidentialité</string>
+	<key>Content size</key>
+	<string>Volume des données</string>
 	<key>Continue</key>
 	<string>Continuer</string>
 	<key>Control what is recorded, displayed and fetched online.</key>
@@ -384,6 +398,8 @@
 	<string>Suivre le système</string>
 	<key>Follow windows</key>
 	<string>Si une fenêtre est ouverte</string>
+	<key>Follow windows shows the Dock icon while an app window is open.</key>
+	<string>Avec « Suivre les fenêtres », l’icône du Dock s’affiche lorsqu’une fenêtre de l’app est ouverte.</string>
 	<key>Forever</key>
 	<string>Pour toujours</string>
 	<key>Format %lld</key>
@@ -500,6 +516,8 @@
 	<string>Lancer à l’ouverture de session</string>
 	<key>Launch at login needs the installed WhiskyMac.app: %@</key>
 	<string>Installez WhiskyMac.app pour le lancer à l’ouverture de session : %@</string>
+	<key>Left click</key>
+	<string>Clic gauche</string>
 	<key>Legal file is unavailable.</key>
 	<string>Impossible de lire le fichier original.</string>
 	<key>Licenses and notices</key>
@@ -576,8 +594,14 @@
 	<string>Les cartes récentes restent visibles. Les cartes masquées restent dans l’historique.</string>
 	<key>Next card or chip</key>
 	<string>Carte ou filtre suivant</string>
+	<key>No action</key>
+	<string>Aucune action</string>
+	<key>No copies recorded yet.</key>
+	<string>Aucune copie enregistrée pour le moment.</string>
 	<key>No excluded apps added.</key>
 	<string>Aucune app exclue</string>
+	<key>No known content size yet.</key>
+	<string>Aucun volume connu pour le moment.</string>
 	<key>No matches</key>
 	<string>Aucun résultat</string>
 	<key>No matching settings</key>
@@ -626,6 +650,8 @@
 	<string>Ouvrir le lien</string>
 	<key>Open Pasteboard Settings</key>
 	<string>Ouvrir les réglages du presse-papiers</string>
+	<key>Open Settings</key>
+	<string>Ouvrir les réglages</string>
 	<key>Open my clipboard</key>
 	<string>Ouvrir l’historique du presse-papiers</string>
 	<key>Open source file</key>
@@ -644,6 +670,10 @@
 	<string>Projet d’origine Whisk sur GitHub</string>
 	<key>Original text</key>
 	<string>Texte original</string>
+	<key>Other apps</key>
+	<string>Autres apps</string>
+	<key>Other mouse button</key>
+	<string>Autre bouton de la souris</string>
 	<key>Overview</key>
 	<string>Aperçu</string>
 	<key>Paste</key>
@@ -754,6 +784,10 @@
 	<string>Prêt</string>
 	<key>Recognition runs on this Mac and looks for common key, cookie, hash, and token formats.</key>
 	<string>La reconnaissance s’effectue sur ce Mac et recherche les formats courants de clés, de cookies, d’empreintes et de jetons.</string>
+	<key>Record clipboard statistics</key>
+	<string>Enregistrer les statistiques du presse-papiers</string>
+	<key>Recorded copies</key>
+	<string>Copies enregistrées</string>
 	<key>Recording settings</key>
 	<string>Réglages d’enregistrement</string>
 	<key>Red tag</key>
@@ -826,8 +860,6 @@
 	<string>Le texte enrichi conserve ses tailles de police d’origine.</string>
 	<key>Right click</key>
 	<string>Clic droit</string>
-	<key>Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.</key>
-	<string>Faites un clic droit pour afficher le menu. Avec « Si une fenêtre est ouverte », l’icône du Dock s’affiche uniquement quand les réglages ou le guide de bienvenue sont ouverts.</string>
 	<key>Right-click the menu bar icon for settings and pinned items.</key>
 	<string>Faites un clic droit sur l’icône de la barre des menus pour ouvrir les réglages ou les éléments épinglés.</string>
 	<key>Rollover tick</key>
@@ -958,6 +990,8 @@
 	<string>Afficher le menu</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>Afficher les apps d’origine en mode de confidentialité</string>
+	<key>Show statistics</key>
+	<string>Afficher les statistiques</string>
 	<key>Sidebar tabs</key>
 	<string>Onglets latéraux</string>
 	<key>Sidebar width</key>
@@ -1002,6 +1036,8 @@
 	<string>En début de texte</string>
 	<key>Startup and loading</key>
 	<string>Démarrage et chargement</string>
+	<key>Statistics click mode</key>
+	<string>Mode de clic pour les statistiques</string>
 	<key>Step %lld of %lld: %@</key>
 	<string>Étape %lld sur %lld : %@</string>
 	<key>Storage management</key>
@@ -1114,6 +1150,8 @@
 	<string>Annuler la dernière suppression ou modification</string>
 	<key>Unknown</key>
 	<string>Inconnu</string>
+	<key>Unknown size</key>
+	<string>Taille inconnue</string>
 	<key>Unlimited</key>
 	<string>Illimité</string>
 	<key>Unpin</key>

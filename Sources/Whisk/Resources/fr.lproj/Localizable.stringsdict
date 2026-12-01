@@ -18,6 +18,22 @@
 			<string>%lld caractères</string>
 		</dict>
 	</dict>
+	<key>%lld copies include unknown sizes. Unknown bytes are excluded.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld copie inclut une taille inconnue. Les données de taille inconnue sont exclues.</string>
+			<key>other</key>
+			<string>%lld copies incluent des tailles inconnues. Les données de taille inconnue sont exclues.</string>
+		</dict>
+	</dict>
 	<key>%lld in the paste stack</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

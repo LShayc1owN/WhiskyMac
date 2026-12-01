@@ -90,6 +90,8 @@
 	<string>App filters can show app names in the filter bar. Source labels on cards have a separate setting. Clipboard content stays hidden.</string>
 	<key>App icon artwork</key>
 	<string>App icon artwork</string>
+	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</key>
+	<string>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</string>
 	<key>Appearance</key>
 	<string>Appearance</string>
 	<key>Appearance and card size</key>
@@ -184,6 +186,10 @@
 	<string>Citrus</string>
 	<key>Clear Unpinned Items</key>
 	<string>Clear Unpinned Items</string>
+	<key>Clear all clipboard statistics?</key>
+	<string>Clear all clipboard statistics?</string>
+	<key>Clear statistics</key>
+	<string>Clear statistics</string>
 	<key>Clear the search</key>
 	<string>Clear the search</string>
 	<key>Click a shortcut to record a new one — press Escape to cancel recording.</key>
@@ -196,6 +202,8 @@
 	<string>Click to copy or paste. When you turn on privacy protection, use the card menu to show the full card or hover to see a small area. Protection triggered by detection keeps cards hidden.</string>
 	<key>Click to filter</key>
 	<string>Click to filter</string>
+	<key>Click to open the menu</key>
+	<string>Click to open the menu</string>
 	<key>Click to record a shortcut. Escape cancels.</key>
 	<string>Click to record a shortcut. Press Esc to cancel.</string>
 	<key>Clipboard access</key>
@@ -204,6 +212,10 @@
 	<string>Clipboard appearance</string>
 	<key>Clipboard cards</key>
 	<string>Clipboard cards</string>
+	<key>Clipboard statistics</key>
+	<string>Clipboard statistics</string>
+	<key>Clipboard statistics are off.</key>
+	<string>Clipboard statistics are off.</string>
 	<key>Close the panel</key>
 	<string>Close the panel</string>
 	<key>Coastal Peat</key>
@@ -230,6 +242,8 @@
 	<string>Content always hidden</string>
 	<key>Content hidden by Privacy Mode</key>
 	<string>Content hidden by Privacy Mode</string>
+	<key>Content size</key>
+	<string>Content size</string>
 	<key>Continue</key>
 	<string>Continue</string>
 	<key>Control what is recorded, displayed and fetched online.</key>
@@ -386,6 +400,8 @@
 	<string>Follow System</string>
 	<key>Follow windows</key>
 	<string>When windows are open</string>
+	<key>Follow windows shows the Dock icon while an app window is open.</key>
+	<string>Follow windows shows the Dock icon while an app window is open.</string>
 	<key>Forever</key>
 	<string>Forever</string>
 	<key>Format %lld</key>
@@ -502,6 +518,8 @@
 	<string>Launch at login</string>
 	<key>Launch at login needs the installed WhiskyMac.app: %@</key>
 	<string>Install WhiskyMac.app to launch at login: %@</string>
+	<key>Left click</key>
+	<string>Left click</string>
 	<key>Legal file is unavailable.</key>
 	<string>Couldn’t read the original file.</string>
 	<key>Licenses and notices</key>
@@ -578,8 +596,14 @@
 	<string>Newer cards stay visible. Hidden cards remain in history.</string>
 	<key>Next card or chip</key>
 	<string>Next card or filter</string>
+	<key>No action</key>
+	<string>No action</string>
+	<key>No copies recorded yet.</key>
+	<string>No copies recorded yet.</string>
 	<key>No excluded apps added.</key>
 	<string>No excluded apps</string>
+	<key>No known content size yet.</key>
+	<string>No known content size yet.</string>
 	<key>No matches</key>
 	<string>No matches</string>
 	<key>No matching settings</key>
@@ -628,6 +652,8 @@
 	<string>Open Link</string>
 	<key>Open Pasteboard Settings</key>
 	<string>Open Clipboard Settings</string>
+	<key>Open Settings</key>
+	<string>Open Settings</string>
 	<key>Open my clipboard</key>
 	<string>Open clipboard history</string>
 	<key>Open source file</key>
@@ -646,6 +672,10 @@
 	<string>Original Whisk on GitHub</string>
 	<key>Original text</key>
 	<string>Original text</string>
+	<key>Other apps</key>
+	<string>Other apps</string>
+	<key>Other mouse button</key>
+	<string>Other mouse button</string>
 	<key>Overview</key>
 	<string>Overview</string>
 	<key>Paste</key>
@@ -756,6 +786,10 @@
 	<string>Ready</string>
 	<key>Recognition runs on this Mac and looks for common key, cookie, hash, and token formats.</key>
 	<string>Recognition runs on this Mac and looks for common key, cookie, hash, and token formats.</string>
+	<key>Record clipboard statistics</key>
+	<string>Record clipboard statistics</string>
+	<key>Recorded copies</key>
+	<string>Recorded copies</string>
 	<key>Recording settings</key>
 	<string>History recording</string>
 	<key>Red tag</key>
@@ -828,8 +862,6 @@
 	<string>Rich text keeps its original font sizes.</string>
 	<key>Right click</key>
 	<string>Right click</string>
-	<key>Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.</key>
-	<string>Right-click to open the menu. “When windows are open” shows the Dock icon only while a Settings or welcome window is open.</string>
 	<key>Right-click the menu bar icon for settings and pinned items.</key>
 	<string>Right-click the menu bar icon for settings and pinned items.</string>
 	<key>Rollover tick</key>
@@ -960,6 +992,8 @@
 	<string>Show menu</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>Show source apps in Privacy Mode</string>
+	<key>Show statistics</key>
+	<string>Show statistics</string>
 	<key>Sidebar tabs</key>
 	<string>Sidebar tabs</string>
 	<key>Sidebar width</key>
@@ -1004,6 +1038,8 @@
 	<string>At the start</string>
 	<key>Startup and loading</key>
 	<string>Startup and loading</string>
+	<key>Statistics click mode</key>
+	<string>Statistics click mode</string>
 	<key>Step %lld of %lld: %@</key>
 	<string>Step %lld of %lld: %@</string>
 	<key>Storage management</key>
@@ -1116,6 +1152,8 @@
 	<string>Undo the last deletion or edit</string>
 	<key>Unknown</key>
 	<string>Unknown</string>
+	<key>Unknown size</key>
+	<string>Unknown size</string>
 	<key>Unlimited</key>
 	<string>Unlimited</string>
 	<key>Unpin</key>

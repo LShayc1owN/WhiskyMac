@@ -88,6 +88,8 @@
 	<string>I filtri mostrano i nomi delle app nella barra dei filtri, indipendentemente dalle origini sulle schede. Il contenuto degli appunti rimane nascosto.</string>
 	<key>App icon artwork</key>
 	<string>Stile dell’icona dell’app</string>
+	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</key>
+	<string>I nomi delle app, i conteggi e le dimensioni restano su questo Mac. La registrazione inizia quando la attivi. Disattivandola, i totali vengono cancellati.</string>
 	<key>Appearance</key>
 	<string>Aspetto</string>
 	<key>Appearance and card size</key>
@@ -182,6 +184,10 @@
 	<string>Agrumi</string>
 	<key>Clear Unpinned Items</key>
 	<string>Cancella gli elementi non fissati</string>
+	<key>Clear all clipboard statistics?</key>
+	<string>Cancellare tutte le statistiche degli appunti?</string>
+	<key>Clear statistics</key>
+	<string>Cancella le statistiche</string>
 	<key>Clear the search</key>
 	<string>Cancella la ricerca</string>
 	<key>Click a shortcut to record a new one — press Escape to cancel recording.</key>
@@ -194,6 +200,8 @@
 	<string>Fai clic per copiare o incollare. Quando attivi la protezione della privacy, puoi mostrare l’intera scheda dal suo menu o vederne una piccola parte al passaggio del puntatore. Quando il rilevamento attiva la protezione, le schede restano nascoste.</string>
 	<key>Click to filter</key>
 	<string>Filtra con un clic</string>
+	<key>Click to open the menu</key>
+	<string>Clic per aprire il menu</string>
 	<key>Click to record a shortcut. Escape cancels.</key>
 	<string>Fai clic per registrare un’abbreviazione. Premi Esc per annullare.</string>
 	<key>Clipboard access</key>
@@ -202,6 +210,10 @@
 	<string>Aspetto degli appunti</string>
 	<key>Clipboard cards</key>
 	<string>Schede degli appunti</string>
+	<key>Clipboard statistics</key>
+	<string>Statistiche degli appunti</string>
+	<key>Clipboard statistics are off.</key>
+	<string>Le statistiche degli appunti sono disattivate.</string>
 	<key>Close the panel</key>
 	<string>Chiudi il pannello</string>
 	<key>Coastal Peat</key>
@@ -228,6 +240,8 @@
 	<string>Contenuto sempre nascosto</string>
 	<key>Content hidden by Privacy Mode</key>
 	<string>Contenuto nascosto dalla modalità privacy</string>
+	<key>Content size</key>
+	<string>Dimensione dei contenuti</string>
 	<key>Continue</key>
 	<string>Continua</string>
 	<key>Control what is recorded, displayed and fetched online.</key>
@@ -384,6 +398,8 @@
 	<string>Segui il sistema</string>
 	<key>Follow windows</key>
 	<string>Quando ci sono finestre aperte</string>
+	<key>Follow windows shows the Dock icon while an app window is open.</key>
+	<string>Con «Segui le finestre», l’icona del Dock appare quando è aperta una finestra dell’app.</string>
 	<key>Forever</key>
 	<string>Per sempre</string>
 	<key>Format %lld</key>
@@ -500,6 +516,8 @@
 	<string>Avvia al login</string>
 	<key>Launch at login needs the installed WhiskyMac.app: %@</key>
 	<string>Installa WhiskyMac.app per avviarlo al login: %@</string>
+	<key>Left click</key>
+	<string>Clic sinistro</string>
 	<key>Legal file is unavailable.</key>
 	<string>Impossibile leggere il file originale.</string>
 	<key>Licenses and notices</key>
@@ -576,8 +594,14 @@
 	<string>Le schede più recenti restano visibili. Le schede nascoste restano nella cronologia.</string>
 	<key>Next card or chip</key>
 	<string>Scheda o filtro seguente</string>
+	<key>No action</key>
+	<string>Nessuna azione</string>
+	<key>No copies recorded yet.</key>
+	<string>Nessuna copia ancora registrata.</string>
 	<key>No excluded apps added.</key>
 	<string>Nessuna app esclusa</string>
+	<key>No known content size yet.</key>
+	<string>Nessuna dimensione nota al momento.</string>
 	<key>No matches</key>
 	<string>Nessun risultato</string>
 	<key>No matching settings</key>
@@ -626,6 +650,8 @@
 	<string>Apri il link</string>
 	<key>Open Pasteboard Settings</key>
 	<string>Apri le impostazioni degli appunti</string>
+	<key>Open Settings</key>
+	<string>Apri impostazioni</string>
 	<key>Open my clipboard</key>
 	<string>Apri la cronologia degli appunti</string>
 	<key>Open source file</key>
@@ -644,6 +670,10 @@
 	<string>Progetto originale Whisk su GitHub</string>
 	<key>Original text</key>
 	<string>Testo originale</string>
+	<key>Other apps</key>
+	<string>Altre app</string>
+	<key>Other mouse button</key>
+	<string>Altro pulsante del mouse</string>
 	<key>Overview</key>
 	<string>Panoramica</string>
 	<key>Paste</key>
@@ -754,6 +784,10 @@
 	<string>Pronto</string>
 	<key>Recognition runs on this Mac and looks for common key, cookie, hash, and token formats.</key>
 	<string>Il riconoscimento avviene su questo Mac e cerca i formati comuni di chiavi, cookie, hash e token.</string>
+	<key>Record clipboard statistics</key>
+	<string>Registra le statistiche degli appunti</string>
+	<key>Recorded copies</key>
+	<string>Copie registrate</string>
 	<key>Recording settings</key>
 	<string>Registrazione della cronologia</string>
 	<key>Red tag</key>
@@ -826,8 +860,6 @@
 	<string>Il testo formattato conserva le dimensioni originali.</string>
 	<key>Right click</key>
 	<string>Clic secondario</string>
-	<key>Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.</key>
-	<string>Un clic secondario apre il menu. «Quando ci sono finestre aperte» mostra l’icona nel Dock solo se è aperta la finestra delle impostazioni o di benvenuto.</string>
 	<key>Right-click the menu bar icon for settings and pinned items.</key>
 	<string>Fai clic destro sull’icona nella barra dei menu per aprire le impostazioni o gli elementi fissati.</string>
 	<key>Rollover tick</key>
@@ -958,6 +990,8 @@
 	<string>Mostra menu</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>Mostra le app di origine in modalità privacy</string>
+	<key>Show statistics</key>
+	<string>Mostra statistiche</string>
 	<key>Sidebar tabs</key>
 	<string>Schede laterali</string>
 	<key>Sidebar width</key>
@@ -1002,6 +1036,8 @@
 	<string>All’inizio del testo</string>
 	<key>Startup and loading</key>
 	<string>Avvio e caricamento</string>
+	<key>Statistics click mode</key>
+	<string>Modalità clic per le statistiche</string>
 	<key>Step %lld of %lld: %@</key>
 	<string>Passaggio %lld di %lld: %@</string>
 	<key>Storage management</key>
@@ -1114,6 +1150,8 @@
 	<string>Annulla l’ultima eliminazione o modifica</string>
 	<key>Unknown</key>
 	<string>Sconosciuto</string>
+	<key>Unknown size</key>
+	<string>Dimensione sconosciuta</string>
 	<key>Unlimited</key>
 	<string>Illimitata</string>
 	<key>Unpin</key>

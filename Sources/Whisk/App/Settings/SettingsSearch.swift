@@ -27,6 +27,7 @@ struct SettingsSearchContext: Equatable {
     var showsDeveloperTools = AppBuildInfo.current.channel == .debug
     var showsPinnedWindowLayout = true
     var recognizesSecrets = true
+    var statisticsClickMode = false
 }
 
 struct SettingsSearchEntry: Identifiable {
@@ -53,6 +54,7 @@ struct SettingsSearchEntry: Identifiable {
         case .filters: "line.3.horizontal.decrease.circle"
         case .screenSharingProtection, .sensitiveAccess: "hand.raised.fill"
         case .secretRecognition: ContentCategory.secret.symbolName
+        case .clipboardStatistics: "chart.bar.xaxis"
         case .network: "network"
         case .resetShortcuts: "arrow.counterclockwise"
         case .licenses: "doc.text"
@@ -132,7 +134,14 @@ struct SettingsSearchIndex {
                 "updateChannel", .aboutApp, settingsSearchText("Update channel"),
                 keywords: settingsSearchText("Beta and Release"))
         }
-        add("statusClick", .menuAndDock, settingsSearchText("Menu bar icon click"))
+        add(
+            "statusClick", .menuAndDock, settingsSearchText("Menu bar icon click"),
+            anchor: context.statisticsClickMode ? "statisticsStatusMode" : nil)
+        add("statisticsStatusMode", .menuAndDock, settingsSearchText("Statistics click mode"))
+        if context.statisticsClickMode {
+            add("statisticsMenuButton", .menuAndDock, settingsSearchText("Click to open the menu"))
+            add("statisticsOtherButton", .menuAndDock, settingsSearchText("Other mouse button"))
+        }
         add("dockIcon", .menuAndDock, settingsSearchText("Dock icon"))
         add(
             "applicationIcon", .colors, settingsSearchText("App icon artwork"),
@@ -228,6 +237,7 @@ struct SettingsSearchIndex {
             add("maskSecrets", .secretRecognition, settingsSearchText("Secret masking"))
             add("classifySecrets", .secretRecognition, settingsSearchText("Categorize secrets"))
         }
+        add("statisticsConsent", .clipboardStatistics, settingsSearchText("Record clipboard statistics"))
         add("linkPreviews", .network, settingsSearchText("Fetch link previews"))
         for action in KeyAction.allCases {
             add("shortcut.\(action.rawValue)", action.isGlobal ? .globalShortcuts : .panelShortcuts, action.searchTitle)

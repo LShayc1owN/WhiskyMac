@@ -28,6 +28,8 @@ struct AppUIFactoryTests {
         defer { handle.release() }
         #expect(factory.settingsPage == .about)
         #expect(handle.window === factory.settingsWindow)
+        let statistics = try #require(factory.settingsStatistics)
+        #expect(!statistics.isEnabled)
 
         let state = HistoryViewStateStore()
         let panel = PanelController(
@@ -151,12 +153,14 @@ struct AppUIFactoryTests {
 private final class FactorySpy: AppUIFactory {
     var settingsPage: SettingsPage?
     var settingsWindow: NSWindow?
+    var settingsStatistics: ClipboardStatisticsStore?
     var historyView: NSView?
     var historyContext: HistoryUIContext?
     var historyPresentation: HistoryUIPresentation?
 
     func makeSettingsWindow(context: SettingsUIContext, initialPage: SettingsPage) -> AppWindowHandle {
         settingsPage = initialPage
+        settingsStatistics = context.statistics
         let window = NSWindow()
         window.isReleasedWhenClosed = false
         settingsWindow = window
@@ -171,6 +175,7 @@ private final class FactorySpy: AppUIFactory {
         return view
     }
 
+    func makeStatisticsWindow(context: StatisticsUIContext) -> AppWindowHandle { fatalError("Unexpected statistics") }
     func makeOnboardingWindow(context: OnboardingUIContext) -> AppWindowHandle { fatalError("Unexpected guide") }
     func makePreviewContent(context: HistoryUIContext) -> NSView { fatalError("Unexpected preview") }
     func makeSplitContent(context: HistoryUIContext, dismiss: @escaping () -> Void) -> SplitUIContent? { nil }

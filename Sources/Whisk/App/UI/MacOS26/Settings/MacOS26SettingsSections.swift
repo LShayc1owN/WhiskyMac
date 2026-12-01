@@ -50,6 +50,10 @@ extension MacOS26SettingsView {
             screenSharingProtectionSection
         case .sensitiveAccess:
             sensitiveAccessSection
+        case .clipboardStatistics:
+            if let statistics {
+                MacOS26ClipboardStatisticsSettings(store: statistics, openStatistics: showStatistics)
+            }
         case .secretRecognition:
             secretRecognitionSection
         case .network:
@@ -134,10 +138,29 @@ extension MacOS26SettingsView {
 
     private var menuAndDockSection: some View {
         Section {
-            MacOS26MenuRow(localized("Menu bar icon click"), selection: $appearance.statusClick, display: \.label) {
-                ForEach(StatusClickAction.allCases) { option in Text(option.label).tag(option) }
+            Toggle(localized("Statistics click mode"), isOn: $appearance.statisticsStatusClick.enabled)
+                .macOS26SettingsSearchAnchor("statisticsStatusMode")
+            if appearance.statisticsStatusClick.enabled {
+                MacOS26MenuRow(
+                    localized("Click to open the menu"), selection: $appearance.statisticsStatusClick.menuButton,
+                    display: \.label
+                ) {
+                    ForEach(StatisticsStatusClick.MenuButton.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS26SettingsSearchAnchor("statisticsMenuButton")
+                MacOS26MenuRow(
+                    localized("Other mouse button"), selection: $appearance.statisticsStatusClick.otherButton,
+                    display: \.label
+                ) {
+                    ForEach(StatisticsStatusClick.OtherButton.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS26SettingsSearchAnchor("statisticsOtherButton")
+            } else {
+                MacOS26MenuRow(localized("Menu bar icon click"), selection: $appearance.statusClick, display: \.label) {
+                    ForEach(StatusClickAction.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS26SettingsSearchAnchor("statusClick")
             }
-            .macOS26SettingsSearchAnchor("statusClick")
             MacOS26MenuRow(localized("Dock icon"), selection: $appearance.dockIcon, display: \.label) {
                 ForEach(DockIconMode.allCases) { option in Text(option.label).tag(option) }
             }
@@ -145,10 +168,7 @@ extension MacOS26SettingsView {
         } header: {
             Text(localized("Menu bar and Dock"))
         } footer: {
-            Text(
-                localized(
-                    "Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only."
-                ))
+            Text(localized("Follow windows shows the Dock icon while an app window is open."))
         }
     }
 

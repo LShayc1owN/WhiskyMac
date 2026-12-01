@@ -111,12 +111,17 @@ struct SettingsSearchTests {
         #expect(hidden.first { $0.id == "normal.delay" }?.destination.anchor == "normal.hover")
         #expect(hidden.first { $0.id == "vim.undo" }?.destination.anchor == "vim")
         #expect(
+            hidden.first { $0.id == "statisticsConsent" }?.destination
+                == SettingsDestination(section: .clipboardStatistics, anchor: "statisticsConsent"))
+        #expect(hidden.first { $0.id == "statusClick" }?.destination.anchor == "statusClick")
+        #expect(!hidden.contains { $0.id == "statisticsOtherButton" })
+        #expect(
             SettingsPage.privacy.sections(isProtected: false) == [
-                .screenSharingProtection, .sensitiveAccess, .secretRecognition, .network,
+                .screenSharingProtection, .sensitiveAccess, .secretRecognition, .clipboardStatistics, .network,
             ])
         #expect(
             SettingsPage.privacy.sections(isProtected: true) == [
-                .screenSharingProtection, .secretRecognition, .network,
+                .screenSharingProtection, .secretRecognition, .clipboardStatistics, .network,
             ])
         for anchor in ["manualPrivacy", "privacySearch", "privacySources"] {
             #expect(
@@ -125,9 +130,14 @@ struct SettingsSearchTests {
         }
         context.normalHover = true
         context.vimEnabled = true
+        context.statisticsClickMode = true
         context.flavorAccent = true
         context.flavorIcon = true
         let enabled = SettingsSearchIndex.entries(context: context)
+        #expect(enabled.first { $0.id == "statusClick" }?.destination.anchor == "statisticsStatusMode")
+        #expect(
+            enabled.first { $0.id == "statisticsOtherButton" }?.destination
+                == SettingsDestination(section: .menuAndDock, anchor: "statisticsOtherButton"))
         #expect(
             enabled.first { $0.id == "applicationIconAppearance" }?.destination.anchor == "applicationIconAppearance")
         #expect(enabled.first { $0.id == "accentFlavorAppearance" }?.destination.anchor == "accentFlavorAppearance")

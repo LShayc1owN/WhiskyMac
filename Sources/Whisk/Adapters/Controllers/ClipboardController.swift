@@ -75,6 +75,8 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
     private var sensitiveBundleIDs: Set<String> = []
     var retainSensitive: (PasteboardSnapshot) -> Void = { _ in }
     var didRecord: () -> Void = {}
+    var statisticsTicket: () -> UInt64? = { nil }
+    var didMeasureCapture: (UInt64, ClipboardCaptureMeasurement) -> Void = { _, _ in }
     private var hiddenLinksNeedRefresh = true
     private(set) var hiddenLinkAddresses: Set<String> = []
     var hiddenLinksChanged: (Set<String>) -> Void = { _ in } {
@@ -213,6 +215,7 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
         guard !asyncReadInFlight else { return }
         asyncReadInFlight = true
         let generation = captureGeneration
+        let ticket = statisticsTicket()
         pasteboard.readIfChangedAsync { [weak self] snapshot in
             guard let self else { return }
             self.asyncReadInFlight = false
@@ -221,12 +224,18 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
                 self.refresh()
             }
             if generation == self.captureGeneration, !self.isPaused, let snapshot {
+                let measure: ((ClipboardCaptureMeasurement) -> Void)?
+                if let ticket, self.statisticsTicket() == ticket {
+                    measure = { self.didMeasureCapture(ticket, $0) }
+                } else {
+                    measure = nil
+                }
                 self.mutate {
                     try self.capture(
                         into: $0, excluding: self.excludedBundleIDs,
                         sensitiveBundleIDs: self.sensitiveBundleIDs,
                         retainSensitive: self.retainSensitive, didRecord: self.didRecord,
-                        snapshot: snapshot)
+                        didMeasure: measure, snapshot: snapshot)
                 }
             }
         }

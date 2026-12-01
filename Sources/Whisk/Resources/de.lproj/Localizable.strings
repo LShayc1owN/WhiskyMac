@@ -88,6 +88,8 @@
 	<string>App-Filter zeigen App-Namen in der Filterleiste unabhängig von den Quellenangaben auf Karten. Zwischenablageinhalte bleiben verborgen.</string>
 	<key>App icon artwork</key>
 	<string>App-Symboldesign</string>
+	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</key>
+	<string>App-Namen, Anzahl und Größen bleiben auf diesem Mac. Ab dem Einschalten wird erfasst. Beim Ausschalten werden die Summen gelöscht.</string>
 	<key>Appearance</key>
 	<string>Erscheinungsbild</string>
 	<key>Appearance and card size</key>
@@ -182,6 +184,10 @@
 	<string>Zitrus</string>
 	<key>Clear Unpinned Items</key>
 	<string>Nicht angeheftete Einträge löschen</string>
+	<key>Clear all clipboard statistics?</key>
+	<string>Gesamte Zwischenablage-Statistik löschen?</string>
+	<key>Clear statistics</key>
+	<string>Statistik löschen</string>
 	<key>Clear the search</key>
 	<string>Suche zurücksetzen</string>
 	<key>Click a shortcut to record a new one — press Escape to cancel recording.</key>
@@ -194,6 +200,8 @@
 	<string>Klicke zum Kopieren oder Einfügen. Wenn du den Privatsphärenschutz einschaltest, kannst du die ganze Karte über ihr Menü anzeigen oder beim Verweilen einen kleinen Bereich sehen. Wenn die Erkennung den Schutz auslöst, bleiben Karten ausgeblendet.</string>
 	<key>Click to filter</key>
 	<string>Zum Filtern klicken</string>
+	<key>Click to open the menu</key>
+	<string>Klick zum Öffnen des Menüs</string>
 	<key>Click to record a shortcut. Escape cancels.</key>
 	<string>Klicke, um einen Kurzbefehl festzulegen. Drücke Esc zum Abbrechen.</string>
 	<key>Clipboard access</key>
@@ -202,6 +210,10 @@
 	<string>Darstellung der Zwischenablage</string>
 	<key>Clipboard cards</key>
 	<string>Zwischenablagekarten</string>
+	<key>Clipboard statistics</key>
+	<string>Zwischenablage-Statistik</string>
+	<key>Clipboard statistics are off.</key>
+	<string>Die Zwischenablage-Statistik ist ausgeschaltet.</string>
 	<key>Close the panel</key>
 	<string>Zwischenablagefenster schließen</string>
 	<key>Coastal Peat</key>
@@ -228,6 +240,8 @@
 	<string>Inhalt immer ausgeblendet</string>
 	<key>Content hidden by Privacy Mode</key>
 	<string>Inhalt durch Privatmodus ausgeblendet</string>
+	<key>Content size</key>
+	<string>Datenmenge</string>
 	<key>Continue</key>
 	<string>Weiter</string>
 	<key>Control what is recorded, displayed and fetched online.</key>
@@ -384,6 +398,8 @@
 	<string>Systemstandard</string>
 	<key>Follow windows</key>
 	<string>Bei geöffneten Fenstern</string>
+	<key>Follow windows shows the Dock icon while an app window is open.</key>
+	<string>Bei „Fenstern folgen“ wird das Dock-Symbol angezeigt, solange ein App-Fenster geöffnet ist.</string>
 	<key>Forever</key>
 	<string>Für immer</string>
 	<key>Format %lld</key>
@@ -500,6 +516,8 @@
 	<string>Bei Anmeldung starten</string>
 	<key>Launch at login needs the installed WhiskyMac.app: %@</key>
 	<string>Für den Start bei der Anmeldung muss WhiskyMac.app installiert sein: %@</string>
+	<key>Left click</key>
+	<string>Linksklick</string>
 	<key>Legal file is unavailable.</key>
 	<string>Die Originaldatei konnte nicht gelesen werden.</string>
 	<key>Licenses and notices</key>
@@ -576,8 +594,14 @@
 	<string>Neuere Karten bleiben sichtbar. Ausgeblendete Karten bleiben im Verlauf.</string>
 	<key>Next card or chip</key>
 	<string>Nächste Karte oder nächster Filter</string>
+	<key>No action</key>
+	<string>Keine Aktion</string>
+	<key>No copies recorded yet.</key>
+	<string>Noch keine Kopien erfasst.</string>
 	<key>No excluded apps added.</key>
 	<string>Keine ausgeschlossenen Apps</string>
+	<key>No known content size yet.</key>
+	<string>Noch keine bekannte Datenmenge.</string>
 	<key>No matches</key>
 	<string>Keine Treffer</string>
 	<key>No matching settings</key>
@@ -626,6 +650,8 @@
 	<string>Link öffnen</string>
 	<key>Open Pasteboard Settings</key>
 	<string>Zwischenablage-Einstellungen öffnen</string>
+	<key>Open Settings</key>
+	<string>Einstellungen öffnen</string>
 	<key>Open my clipboard</key>
 	<string>Zwischenablageverlauf öffnen</string>
 	<key>Open source file</key>
@@ -644,6 +670,10 @@
 	<string>Originalprojekt Whisk auf GitHub</string>
 	<key>Original text</key>
 	<string>Originaltext</string>
+	<key>Other apps</key>
+	<string>Andere Apps</string>
+	<key>Other mouse button</key>
+	<string>Andere Maustaste</string>
 	<key>Overview</key>
 	<string>Überblick</string>
 	<key>Paste</key>
@@ -754,6 +784,10 @@
 	<string>Bereit</string>
 	<key>Recognition runs on this Mac and looks for common key, cookie, hash, and token formats.</key>
 	<string>Die Erkennung erfolgt auf diesem Mac und sucht nach gängigen Schlüssel-, Cookie-, Hash- und Tokenformaten.</string>
+	<key>Record clipboard statistics</key>
+	<string>Zwischenablage-Statistik erfassen</string>
+	<key>Recorded copies</key>
+	<string>Erfasste Kopien</string>
 	<key>Recording settings</key>
 	<string>Aufzeichnungseinstellungen</string>
 	<key>Red tag</key>
@@ -826,8 +860,6 @@
 	<string>Formatierter Text behält seine ursprünglichen Schriftgrößen.</string>
 	<key>Right click</key>
 	<string>Rechtsklick</string>
-	<key>Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.</key>
-	<string>Ein Rechtsklick öffnet das Menü. „Bei geöffneten Fenstern“ zeigt das Dock-Symbol nur an, solange die Einstellungen oder das Willkommensfenster geöffnet sind.</string>
 	<key>Right-click the menu bar icon for settings and pinned items.</key>
 	<string>Per Rechtsklick auf das Menüleistensymbol öffnest du die Einstellungen oder angeheftete Einträge.</string>
 	<key>Rollover tick</key>
@@ -958,6 +990,8 @@
 	<string>Menü anzeigen</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>Quell-Apps im Privatmodus anzeigen</string>
+	<key>Show statistics</key>
+	<string>Statistik anzeigen</string>
 	<key>Sidebar tabs</key>
 	<string>Tabs in der Seitenleiste</string>
 	<key>Sidebar width</key>
@@ -1002,6 +1036,8 @@
 	<string>Am Textanfang</string>
 	<key>Startup and loading</key>
 	<string>Start und Laden</string>
+	<key>Statistics click mode</key>
+	<string>Klickmodus für Statistik</string>
 	<key>Step %lld of %lld: %@</key>
 	<string>Schritt %lld von %lld: %@</string>
 	<key>Storage management</key>
@@ -1114,6 +1150,8 @@
 	<string>Letztes Löschen oder Bearbeiten rückgängig machen</string>
 	<key>Unknown</key>
 	<string>Unbekannt</string>
+	<key>Unknown size</key>
+	<string>Größe unbekannt</string>
 	<key>Unlimited</key>
 	<string>Unbegrenzt</string>
 	<key>Unpin</key>

@@ -16,6 +16,20 @@
 			<string>%lld文字</string>
 		</dict>
 	</dict>
+	<key>%lld copies include unknown sizes. Unknown bytes are excluded.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 件のコピーに不明なサイズがあります。不明な分は集計に含まれません。</string>
+		</dict>
+	</dict>
 	<key>%lld in the paste stack</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

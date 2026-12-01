@@ -17,6 +17,14 @@ struct SettingsUIContext {
     var previewClipboard: (Double, Double) -> Void = { _, _ in }
     var cancelClipboardPreview: () -> Void = {}
     var canFocusSearch: () -> Bool = { true }
+    var statistics: ClipboardStatisticsStore?
+    var showStatistics: () -> Void = {}
+}
+
+struct StatisticsUIContext {
+    let store: ClipboardStatisticsStore
+    let appearance: AppearanceSettingsStore
+    let openSettings: () -> Void
 }
 
 struct OnboardingUIContext {
@@ -47,6 +55,7 @@ struct SplitUIContent {
 @MainActor
 protocol AppUIFactory: AnyObject {
     func makeSettingsWindow(context: SettingsUIContext, initialPage: SettingsPage) -> AppWindowHandle
+    func makeStatisticsWindow(context: StatisticsUIContext) -> AppWindowHandle
     func makeOnboardingWindow(context: OnboardingUIContext) -> AppWindowHandle
     func makeHistoryContent(context: HistoryUIContext, presentation: HistoryUIPresentation) -> NSView
     func makePreviewContent(context: HistoryUIContext) -> NSView
