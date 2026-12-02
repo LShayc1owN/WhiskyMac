@@ -1184,8 +1184,6 @@
 	<string>Usa la navigazione in alto</string>
 	<key>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</key>
 	<string>Usa le funzioni di accessibilità per rilevare le barre di condivisione di Zoom e Teams. Il rilevamento può variare in base alla versione e alla lingua dell’app. La condivisione schermo di sistema, il desktop remoto, le registrazioni dello schermo e i pannelli del browser sono fuori dall’ambito di rilevamento. Attiva la protezione della privacy prima di condividere contenuti sensibili.</string>
-	<key>Uses the configured card action</key>
-	<string>Usa l’azione configurata per la scheda</string>
 	<key>Version</key>
 	<string>Versione</string>
 	<key>Version and introduction</key>

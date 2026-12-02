@@ -231,8 +231,10 @@ struct MacOS26SettingsView: View {
         .buttonStyle(.plain)
         .focused($focusedNavigation, equals: .page(page))
         .onMoveCommand { movePage($0, from: page) }
+        .accessibilityValue(selected ? localized("Selected") : "")
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("settingsPage.\(page.rawValue)")
+        .macOS26SettingsKeyboardFocus(isFocused: focusedNavigation == .page(page), cornerRadius: 7)
         .listRowInsets(EdgeInsets(top: 0, leading: 9, bottom: 0, trailing: 10))
         .listRowBackground(
             Capsule().fill(selected ? accent.opacity(0.18) : .clear)
@@ -287,8 +289,10 @@ struct MacOS26SettingsView: View {
             .buttonStyle(.plain)
             .focused($focusedNavigation, equals: .section(section))
             .onMoveCommand { moveSection($0, from: section) }
+            .accessibilityValue(selected ? localized("Selected") : "")
             .accessibilityAddTraits(selected ? .isSelected : [])
             .accessibilityIdentifier("settingsSection.\(section.rawValue)")
+            .macOS26SettingsKeyboardFocus(isFocused: focusedNavigation == .section(section), cornerRadius: 6)
     }
 
     private var navigationRowHeight: CGFloat { max(30, typography.lineHeight(12) + 14) }
@@ -343,8 +347,10 @@ struct MacOS26SettingsView: View {
                     .buttonStyle(.plain)
                     .focused($focusedNavigation, equals: .page(page))
                     .onMoveCommand { movePage($0, from: page) }
+                    .accessibilityValue(selected ? localized("Selected") : "")
                     .accessibilityAddTraits(selected ? .isSelected : [])
                     .accessibilityIdentifier("settingsPage.\(page.rawValue)")
+                    .macOS26SettingsKeyboardFocus(isFocused: focusedNavigation == .page(page), cornerRadius: 11)
                     .id(page)
             }
         }
@@ -391,8 +397,10 @@ struct MacOS26SettingsView: View {
                     .buttonStyle(.plain)
                     .focused($focusedNavigation, equals: .section(section))
                     .onMoveCommand { moveSection($0, from: section) }
+                    .accessibilityValue(selected ? localized("Selected") : "")
                     .accessibilityAddTraits(selected ? .isSelected : [])
                     .accessibilityIdentifier("settingsSection.\(section.rawValue)")
+                    .macOS26SettingsKeyboardFocus(isFocused: focusedNavigation == .section(section), cornerRadius: 7)
                     .id(section)
             }
         }

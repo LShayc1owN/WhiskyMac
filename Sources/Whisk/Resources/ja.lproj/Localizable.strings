@@ -1184,8 +1184,6 @@
 	<string>上部タブで移動</string>
 	<key>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</key>
 	<string>アクセシビリティ機能を使って、ZoomとTeamsの共有ツールバーを検出します。検出できるかどうかはアプリのバージョンや言語によって異なります。システムの画面共有、リモートデスクトップ、画面収録、ブラウザのタブは対象外です。機密情報を共有する前にプライバシー保護をオンにしてください。</string>
-	<key>Uses the configured card action</key>
-	<string>設定したカード操作を使う</string>
 	<key>Version</key>
 	<string>バージョン</string>
 	<key>Version and introduction</key>
