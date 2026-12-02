@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Sherry Ember</title><desc>WhiskyMac app icon study. Original editable vector geometry.</desc>
+<defs><linearGradient id="Seal" x1="0%" y1="0%" x2="65%" y2="100%"><stop offset="0%" stop-color="#9F4F4A"/><stop offset="49%" stop-color="#73363D"/><stop offset="100%" stop-color="#451F2A"/></linearGradient><linearGradient id="Sherry" x1="0%" y1="0%" x2="72%" y2="100%"><stop offset="0%" stop-color="#E3A15D"/><stop offset="100%" stop-color="#9F452F"/></linearGradient></defs>
+<g id="Background" inkscape:groupmode="layer" inkscape:label="Background">
+<path d="M513 112 C563 113 577 134 622 135 C672 135 710 125 743 155 C780 187 777 212 814 238 C856 265 892 269 906 314 C922 362 900 391 913 430 C930 472 960 490 953 539 C947 591 919 602 908 648 C902 693 913 733 880 766 C850 797 816 797 786 831 C755 871 748 900 698 911 C650 919 624 899 582 913 C538 930 518 950 474 940 C429 931 407 900 360 895 C314 896 277 904 244 869 C219 839 217 805 181 777 C141 748 114 738 105 694 C94 650 115 623 97 580 C80 540 63 517 72 475 C81 434 111 413 112 369 C108 325 106 292 138 260 C166 231 199 229 226 198 C257 161 267 137 312 129 C360 120 387 142 427 128 C466 115 479 110 513 112Z" fill="url(#Seal)" stroke="#3E2028" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="511" cy="523" rx="365" ry="354" fill="none" stroke="#C68865" stroke-width="7" opacity=".72"/><ellipse cx="511" cy="523" rx="342" ry="331" fill="none" stroke="#AD6B5A" stroke-width="4" opacity=".55"/>
+</g>
+<g id="Glass-and-Whisky" inkscape:groupmode="layer" inkscape:label="Glass and Whisky">
+<path d="M300 422 Q512 360 724 422 C692 567 628 655 546 679 L550 770 L633 785 Q658 793 646 812 Q636 833 512 833 Q390 833 376 812 Q365 794 391 785 L474 770 L478 679 C396 655 332 567 300 422Z" fill="#F9E3B8" stroke="#56262F" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M335 474 Q511 507 689 474 C657 587 583 650 511 654 C429 646 373 582 335 474Z" fill="url(#Sherry)"/><path d="M335 474 Q511 451 689 474 Q514 510 335 474Z" fill="#FEDC9A"/><path d="M300 422 Q511 458 724 422" fill="none" stroke="#7B3F3B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Orange-Peel" inkscape:groupmode="layer" inkscape:label="Orange Peel">
+<path d="M695 371 C859 279 771 170 680 229 C616 265 658 332 719 302 C741 290 754 266 743 251" fill="none" stroke="#582A2C" stroke-width="47" stroke-linecap="round" stroke-linejoin="round"/><path d="M695 371 C859 279 771 170 680 229 C616 265 658 332 719 302 C741 290 754 266 743 251" fill="none" stroke="#E8A458" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M697 361 Q799 298 770 252" fill="none" stroke="#FBCD83" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Highlights-and-Aroma" inkscape:groupmode="layer" inkscape:label="Highlights and Aroma">
+<path d="M412 368 C364 314 442 284 421 226 M523 361 C493 322 546 293 533 256" fill="none" stroke="#E6BF9A" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M382 544 Q415 605 467 626" fill="none" stroke="#FDC884" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+</g>
+</svg>

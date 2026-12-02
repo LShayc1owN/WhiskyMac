@@ -1146,8 +1146,6 @@
 	<string>Tabs oben verwenden</string>
 	<key>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</key>
 	<string>Nutzt die Bedienungshilfen, um Freigabeleisten von Zoom und Teams zu erkennen. Die Erkennung hängt von App-Version und Sprache ab. Systemweite Bildschirmfreigaben, Fernzugriff, Bildschirmaufnahmen und Browser-Tabs liegen außerhalb des Erkennungsbereichs. Schalte den Privatsphärenschutz ein, bevor du vertrauliche Inhalte teilst.</string>
-	<key>Uses the configured card action</key>
-	<string>Verwendet die festgelegte Kartenaktion</string>
 	<key>Version</key>
 	<string>Version</string>
 	<key>Version and introduction</key>

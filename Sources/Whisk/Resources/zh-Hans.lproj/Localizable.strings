@@ -1148,8 +1148,6 @@
 	<string>使用顶部标签栏</string>
 	<key>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</key>
 	<string>通过辅助功能检查 Zoom 和 Teams 的共享工具栏标题。检测结果可能因客户端版本和语言而异。系统屏幕共享、远程桌面、录屏和浏览器标签页均不在检测范围内。共享敏感内容前，请开启隐私保护。</string>
-	<key>Uses the configured card action</key>
-	<string>使用已配置的卡片操作</string>
 	<key>Version</key>
 	<string>版本</string>
 	<key>Version and introduction</key>

@@ -318,6 +318,8 @@ private struct MacOS26ChipButton<Label: View>: View {
                     showsBorder: !clickToFilter || isHovered || (isFocused && !focusFromPointer))
             )
             .accessibilityLabel(chip.accessibilityLabel)
+            .accessibilityHint(localized("Click to filter"))
+            .accessibilityValue(chip.isActive ? localized("Selected") : "")
             .accessibilityAddTraits(chip.isActive ? .isSelected : [])
             .macOS26LinkPointer()
             .onGeometryChange(for: FilterChipViewport.self) { geometry in

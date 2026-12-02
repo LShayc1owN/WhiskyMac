@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Apple SF Symbols template; original WhiskyMac fruit artwork. -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3300 2200">
+ <!--symbol: "CandiedPeel", point size: 100.0, template writer version: "WhiskyMac 1.0" -->
+ <style>
+ .symbol { fill:black; stroke:none; }
+ .defaults {-sfsymbols-draw-reverses-motion-groups:true}
+ .monochrome-0 {-sfsymbols-motion-group:0;-sfsymbols-always-pulses:true;-sfsymbols-layer-tags:CandiedPeel.fruit}
+ .multicolor-0:tintColor {-sfsymbols-motion-group:0;-sfsymbols-always-pulses:true;-sfsymbols-layer-tags:CandiedPeel.fruit}
+ .hierarchical-0:primary {-sfsymbols-motion-group:0;-sfsymbols-always-pulses:true;-sfsymbols-layer-tags:CandiedPeel.fruit}
+ </style>
+ <g id="Notes">
+  <rect height="2200" id="artboard" style="fill:white;opacity:1" width="3300" x="0" y="0"/>
+  <line style="fill:none;stroke:black;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="292" y2="292"/>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;font-weight:bold;" transform="matrix(1 0 0 1 263 322)">Weight/Scale Variations</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:middle;" transform="matrix(1 0 0 1 560 322)">Ultralight</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:middle;" transform="matrix(1 0 0 1 856 322)">Thin</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:middle;" transform="matrix(1 0 0 1 1153 322)">Light</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:middle;" transform="matrix(1 0 0 1 1450 322)">Regular</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:middle;" transform="matrix(1 0 0 1 1747 322)">Medium</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:middle;" transform="matrix(1 0 0 1 2043 322)">Semibold</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:middle;" transform="matrix(1 0 0 1 2340 322)">Bold</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:middle;" transform="matrix(1 0 0 1 2637 322)">Heavy</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:middle;" transform="matrix(1 0 0 1 2933 322)">Black</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;" transform="matrix(1 0 0 1 263 726)">Small</text>
+  <line style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="696" y2="696"/>
+  <line style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="625.54" y2="625.54"/>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;" transform="matrix(1 0 0 1 263 1156)">Medium</text>
+  <line style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1126" y2="1126"/>
+  <line style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1055.54" y2="1055.54"/>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;" transform="matrix(1 0 0 1 263 1586)">Large</text>
+  <line style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1556" y2="1556"/>
+  <line style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1485.54" y2="1485.54"/>
+  <line style="fill:none;stroke:black;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1903" y2="1903"/>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;font-weight:bold;" transform="matrix(1 0 0 1 263 1953)">Design Variations</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;" transform="matrix(1 0 0 1 263 1971)">Original filled-path fruit symbol with nine weights and three scales.</text>
+  <text id="descriptive-name" style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:end;" transform="matrix(1 0 0 1 3036 1969)">CandiedPeel - original custom symbol</text>
+  <text style="stroke:none;fill:black;font-family:sans-serif;font-size:13;text-anchor:end;" transform="matrix(1 0 0 1 3036 1987)">Requires Xcode 26 or greater</text>
+ </g>
+ <g id="Symbols">
+  <g id="Ultralight-S">
+   <path id="Ultralight-S-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(517.7600 653.7600) scale(3.5200)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Ultralight-S-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(517.7600 653.7600) scale(3.5200)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Thin-S">
+   <path id="Thin-S-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(811.8400 651.8400) scale(3.6800)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Thin-S-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(811.8400 651.8400) scale(3.6800)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Light-S">
+   <path id="Light-S-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1106.9200 649.9200) scale(3.8400)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Light-S-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1106.9200 649.9200) scale(3.8400)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Regular-S">
+   <path id="Regular-S-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1402.0000 648.0000) scale(4.0000)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Regular-S-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1402.0000 648.0000) scale(4.0000)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Medium-S">
+   <path id="Medium-S-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1697.0800 646.0800) scale(4.1600)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Medium-S-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1697.0800 646.0800) scale(4.1600)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Semibold-S">
+   <path id="Semibold-S-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1991.1600 644.1600) scale(4.3200)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Semibold-S-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1991.1600 644.1600) scale(4.3200)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Bold-S">
+   <path id="Bold-S-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2286.2400 642.2400) scale(4.4800)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Bold-S-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2286.2400 642.2400) scale(4.4800)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Heavy-S">
+   <path id="Heavy-S-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2581.3200 640.3200) scale(4.6400)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Heavy-S-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2581.3200 640.3200) scale(4.6400)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Black-S">
+   <path id="Black-S-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2875.4000 638.4000) scale(4.8000)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Black-S-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2875.4000 638.4000) scale(4.8000)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Ultralight-M">
+   <path id="Ultralight-M-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(509.3120 1075.3120) scale(4.2240)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Ultralight-M-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(509.3120 1075.3120) scale(4.2240)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Thin-M">
+   <path id="Thin-M-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(803.0080 1073.0080) scale(4.4160)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Thin-M-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(803.0080 1073.0080) scale(4.4160)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Light-M">
+   <path id="Light-M-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1097.7040 1070.7040) scale(4.6080)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Light-M-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1097.7040 1070.7040) scale(4.6080)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Regular-M">
+   <path id="Regular-M-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1392.4000 1068.4000) scale(4.8000)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Regular-M-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1392.4000 1068.4000) scale(4.8000)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Medium-M">
+   <path id="Medium-M-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1687.0960 1066.0960) scale(4.9920)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Medium-M-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1687.0960 1066.0960) scale(4.9920)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Semibold-M">
+   <path id="Semibold-M-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1980.7920 1063.7920) scale(5.1840)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Semibold-M-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1980.7920 1063.7920) scale(5.1840)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Bold-M">
+   <path id="Bold-M-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2275.4880 1061.4880) scale(5.3760)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Bold-M-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2275.4880 1061.4880) scale(5.3760)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Heavy-M">
+   <path id="Heavy-M-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2570.1840 1059.1840) scale(5.5680)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Heavy-M-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2570.1840 1059.1840) scale(5.5680)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Black-M">
+   <path id="Black-M-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2863.8800 1056.8800) scale(5.7600)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Black-M-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2863.8800 1056.8800) scale(5.7600)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Ultralight-L">
+   <path id="Ultralight-L-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(498.7520 1494.7520) scale(5.1040)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Ultralight-L-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(498.7520 1494.7520) scale(5.1040)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Thin-L">
+   <path id="Thin-L-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(791.9680 1491.9680) scale(5.3360)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Thin-L-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(791.9680 1491.9680) scale(5.3360)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Light-L">
+   <path id="Light-L-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1086.1840 1489.1840) scale(5.5680)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Light-L-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1086.1840 1489.1840) scale(5.5680)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Regular-L">
+   <path id="Regular-L-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1380.4000 1486.4000) scale(5.8000)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Regular-L-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1380.4000 1486.4000) scale(5.8000)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Medium-L">
+   <path id="Medium-L-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1674.6160 1483.6160) scale(6.0320)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Medium-L-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1674.6160 1483.6160) scale(6.0320)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Semibold-L">
+   <path id="Semibold-L-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1967.8320 1480.8320) scale(6.2640)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Semibold-L-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(1967.8320 1480.8320) scale(6.2640)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Bold-L">
+   <path id="Bold-L-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2262.0480 1478.0480) scale(6.4960)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Bold-L-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2262.0480 1478.0480) scale(6.4960)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Heavy-L">
+   <path id="Heavy-L-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2556.2640 1475.2640) scale(6.7280)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Heavy-L-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2556.2640 1475.2640) scale(6.7280)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+  <g id="Black-L">
+   <path id="Black-L-fruit-1" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2849.4800 1472.4800) scale(6.9600)" d="M4.1 6.3c2.2-2.1 5.6-2.9 8.7-1.6 2.8 1.2 4.5 3.8 4.2 6.4-.2 2.2-1.8 3.9-4 4.2-1.5.2-2.9-.5-3.5-1.7-.6-1.3-.2-2.8 1-3.6.8-.6 1.9-.6 2.6-.1.5.3.7.9.6 1.4-.1.4-.5.7-.9.6-.4-.1-.7-.5-.6-.9.1-.1 0-.2-.2-.3-.3-.2-.8-.2-1.1.1-.6.4-.8 1.1-.5 1.7.3.6 1.1 1 2 .9 1.5-.2 2.6-1.7 2.4-3.1-.2-1.9-1.4-3.6-3.5-4.5-2.5-1.1-5.3-.6-7.1 1.1-.3.3-.8.3-1.1 0-.3-.3-.3-.8 0-1.1Z"/>
+   <path id="Black-L-fruit-2" class="symbol monochrome-0 multicolor-0:tintColor hierarchical-0:primary" transform="translate(2849.4800 1472.4800) scale(6.9600)" d="M5.2 16.5c2.6 1.3 5.1 1.8 7.6 1.5.4-.1.8.2.9.6.1.4-.2.8-.6.9-2.9.4-5.8-.2-8.7-1.7-.4-.2-.5-.7-.3-1 .2-.4.7-.5 1.1-.3Z"/>
+  </g>
+ </g>
+</svg>

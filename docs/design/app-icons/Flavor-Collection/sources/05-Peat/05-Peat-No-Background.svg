@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Coastal Peat / No Background</title>
+<desc>WhiskyMac app icon study. Smoke, sea spray &amp; citrus. Editable grouped vector artwork.</desc>
+<defs><linearGradient id="Glass" x1="0%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#FFF1CF"/><stop offset="50%" stop-color="#D1DDC3"/><stop offset="100%" stop-color="#BEC4A3"/></linearGradient><linearGradient id="Spirit" x1="0%" y1="0%" x2="18%" y2="100%"><stop offset="0%" stop-color="#DBB280"/><stop offset="50%" stop-color="#A46740"/><stop offset="100%" stop-color="#673725"/></linearGradient><linearGradient id="Surface" x1="0%" y1="0%" x2="18%" y2="100%"><stop offset="0%" stop-color="#DBB280"/><stop offset="100%" stop-color="#F2CF91"/></linearGradient></defs>
+
+<g id="Foreground" transform="translate(512 508) scale(1.06) translate(-512 -512)">
+<g id="Flavor-Cues" inkscape:groupmode="layer" inkscape:label="Flavor Cues">
+<path d="M636 385 Q724 279 828 292 Q779 326 777 420 Q734 389 636 385Z" fill="#EFA555" stroke="#633F32" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M673 372 Q724 331 776 321 L753 380" fill="none" stroke="#FFE09D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g id="Aroma" inkscape:groupmode="layer" inkscape:label="Aroma">
+<path d="M358 414 C317 346 470 318 428 257 C399 213 450 163 492 147 C465 188 463 206 494 242 C545 306 469 353 416 362 Q372 381 358 414Z" fill="#A8BEB3" stroke="#2A4C40" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M509 373 C502 325 574 299 554 257 Q547 235 557 207 C598 227 605 272 577 302 Q535 333 509 373Z" fill="#A8BEB3" stroke="#2A4C40" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g id="Glass-and-Liquid" inkscape:groupmode="layer" inkscape:label="Glass and Liquid">
+<path d="M234 423 Q512 351 790 423 L731 813 Q718 865 512 865 Q306 865 293 813Z" fill="url(#Glass)" stroke="#263F34" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M234 423 Q512 351 790 423 L731 813 Q718 865 512 865 Q306 865 293 813Z" fill="none" stroke="#FFF0C7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M274 521 Q512 457 751 521 L701 779 Q693 816 512 825 Q329 816 323 779Z" fill="url(#Spirit)"/><path d="M274 521 Q512 466 751 521 Q512 577 274 521Z" fill="url(#Surface)"/><path d="M234 423 Q512 485 790 423" fill="none" stroke="#263F34" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M234 423 Q512 485 790 423" fill="none" stroke="#FFF0C7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 498 L607 481 L647 547 L611 622 L516 635 L474 572Z" fill="#F6DC9F" stroke="#DEC297" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M474 572 L568 564 L607 481 M568 564 L611 622" fill="none" stroke="#AE895F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g id="Glass-Highlights" inkscape:groupmode="layer" inkscape:label="Glass Highlights">
+<path d="M274 483 L324 779 M695 784 Q638 821 512 824" fill="none" opacity=".76" stroke="#FFF0CA" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

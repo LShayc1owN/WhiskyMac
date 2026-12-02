@@ -1,0 +1,16 @@
+{
+  "status": "UNAPPROVED REVIEW ONLY",
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "default_source": "Raster PNG and ICNS only; no original layered vector source was found. 00 is a new faithful vector redraw, not the original.",
+  "candidates": [
+    "01-Midnight-Heritage",
+    "02-Amber-Glass",
+    "03-Two-Tone-Geometry",
+    "04-Citrus-Paper"
+  ],
+  "approved_for_app": false,
+  "notes": "No candidate ICNS is produced or bundled before approval. All SVGs are native vector geometry and gradients without image elements."
+}
