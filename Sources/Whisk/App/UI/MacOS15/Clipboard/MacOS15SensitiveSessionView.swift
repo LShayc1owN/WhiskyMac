@@ -61,14 +61,11 @@ struct MacOS15SensitiveSessionView: View {
                     }
                     .scrollBounceBehavior(.basedOnSize)
                 } else {
-                    Button {
-                        session.reveal(id)
-                    } label: {
-                        Label(localized("Show for 10 seconds"), systemImage: "eye")
-                            .font(typography.font(.callout))
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .buttonStyle(.link)
+                    Label(localized("Show for 10 seconds"), systemImage: "eye")
+                        .font(typography.font(.callout))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .beButton { session.reveal(id) }
+                        .buttonStyle(.link)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

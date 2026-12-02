@@ -71,42 +71,39 @@ struct MacOS26AppearanceThemePicker: View {
         let icon = appearance.applicationIcons.resolve(theme.id, tone: tone).image
         let tileAccent = Color.macOS26ReadableAccent(in: scheme, color: theme.accent(tone).nsColor)
         let applied = appearance.activeFlavorTheme == theme
-        return Button {
-            draft = applied ? nil : theme
-        } label: {
-            VStack(spacing: typography.room(4)) {
-                iconArtwork(icon, accent: Color(nsColor: theme.accent(tone).nsColor))
-                    .frame(width: typography.room(44), height: typography.room(44))
-                Text(theme.label)
-                    .font(typography.font(.caption).weight(selected ? .semibold : .regular))
-                    .lineLimit(2, reservesSpace: true)
-                    .multilineTextAlignment(.center)
-                HStack(spacing: typography.room(4)) {
-                    Circle().fill(Color(nsColor: theme.accent(.light).nsColor))
-                    Circle().fill(Color(nsColor: theme.accent(.dark).nsColor))
-                }
-                .frame(width: typography.room(18), height: typography.room(7))
-                .accessibilityHidden(true)
+        return VStack(spacing: typography.room(4)) {
+            iconArtwork(icon, accent: Color(nsColor: theme.accent(tone).nsColor))
+                .frame(width: typography.room(44), height: typography.room(44))
+            Text(theme.label)
+                .font(typography.font(.caption).weight(selected ? .semibold : .regular))
+                .lineLimit(2, reservesSpace: true)
+                .multilineTextAlignment(.center)
+            HStack(spacing: typography.room(4)) {
+                Circle().fill(Color(nsColor: theme.accent(.light).nsColor))
+                Circle().fill(Color(nsColor: theme.accent(.dark).nsColor))
             }
-            .frame(width: typography.room(69))
-            .padding(.vertical, typography.room(7))
-            .background(.primary.opacity(selected ? 0.08 : 0.04), in: .rect(cornerRadius: 12))
-            .overlay {
-                RoundedRectangle(cornerRadius: 12).strokeBorder(
-                    selected ? tileAccent : Color.primary.opacity(0.08),
-                    lineWidth: selected ? typography.room(2) : 1)
-            }
-            .overlay(alignment: .topTrailing) {
-                if applied {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(tileAccent)
-                        .font(.caption)
-                        .padding(typography.room(5))
-                        .accessibilityHidden(true)
-                }
-            }
-            .contentShape(.rect)
+            .frame(width: typography.room(18), height: typography.room(7))
+            .accessibilityHidden(true)
         }
+        .frame(width: typography.room(69))
+        .padding(.vertical, typography.room(7))
+        .background(.primary.opacity(selected ? 0.08 : 0.04), in: .rect(cornerRadius: 12))
+        .overlay {
+            RoundedRectangle(cornerRadius: 12).strokeBorder(
+                selected ? tileAccent : Color.primary.opacity(0.08),
+                lineWidth: selected ? typography.room(2) : 1)
+        }
+        .overlay(alignment: .topTrailing) {
+            if applied {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(tileAccent)
+                    .font(.caption)
+                    .padding(typography.room(5))
+                    .accessibilityHidden(true)
+            }
+        }
+        .contentShape(.rect)
+        .beButton { draft = applied ? nil : theme }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }

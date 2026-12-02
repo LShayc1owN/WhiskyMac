@@ -76,13 +76,33 @@ final class ApplicationIconController {
     private var appliedResource: String?
     private var hasApplied = false
 
-    init(setImage: @escaping @MainActor (NSImage?) -> Void = { NSApp.applicationIconImage = $0 }) {
+    convenience init() {
+        let iconView = NSImageView(frame: .zero)
+        iconView.autoresizingMask = [.width, .height]
+        iconView.imageScaling = .scaleProportionallyUpOrDown
+
+        self.init { image in
+            let app = NSApplication.shared
+            let tile = app.dockTile
+            app.applicationIconImage = image
+            if let image {
+                iconView.frame.size = tile.size
+                iconView.image = image
+                tile.contentView = iconView
+            } else {
+                if tile.contentView === iconView { tile.contentView = nil }
+                iconView.image = nil
+            }
+            tile.display()
+        }
+    }
+
+    init(setImage: @escaping @MainActor (NSImage?) -> Void) {
         self.setImage = setImage
     }
 
-    func apply(_ icon: ResolvedApplicationIcon) {
-        guard !hasApplied || appliedResource != icon.resourceName else { return }
-        // nil restores the bundle icon through AppKit; it never edits the signed app.
+    func apply(_ icon: ResolvedApplicationIcon, refresh: Bool = false) {
+        guard refresh || !hasApplied || appliedResource != icon.resourceName else { return }
         setImage(icon.image)
         appliedResource = icon.resourceName
         hasApplied = true

@@ -4,17 +4,19 @@
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
 > [!NOTE]
-> WhiskyMac 是基于 [Whisk](https://github.com/nathan-poncet/whisk) 开发的独立项目，目前仍在开发中。下方功能对应当前源码，各公开版本所含功能和签名状态请查看各自的发行说明。
+> WhiskyMac 是基于 [Whisk](https://github.com/nathan-poncet/whisk) 开发的独立项目。
 
 ## 下载与入门
 
-**[下载最新版本](https://github.com/LShayc1owN/WhiskyMac/releases/latest)**
+**[下载最新稳定版](https://github.com/LShayc1owN/WhiskyMac/releases/latest)**
 
-1. 在发行页面的 **Assets** 列表中下载 `WhiskyMac-v*.zip` 安装包。解压后，将 `WhiskyMac.app` 拖到「应用程序」文件夹。
+1. 在发行页的 **Assets** 中下载应用 ZIP 或 DMG。解压 ZIP 或打开 DMG，再将 `WhiskyMac.app` 拖到「应用程序」文件夹。
 2. 打开 WhiskyMac，按欢迎指南操作。如果需要授予剪贴板权限，请右键点击 WhiskyMac 的菜单栏图标，选择「允许访问剪贴板…」。
 3. 在其他应用复制一段内容，然后点 WhiskyMac 的菜单栏图标，或从菜单选择「显示历史记录」。也可以在设置中启用全局快捷键。
 
-## 功能亮点
+## 稳定版功能（Release）
+
+下列功能已随 [v0.1.18](https://github.com/LShayc1owN/WhiskyMac/releases/tag/v0.1.18) 发布，支持运行 macOS 15 或更新版本的 Apple 芯片与 Intel Mac。
 
 - **查找剪贴板内容。** 文本、富文本、代码、链接、图片、文件和颜色保存在本机。可按内容或来源应用搜索，支持模糊、包含、整词、开头和结尾匹配。可按应用、类型、固定项、颜色标签或 Handoff 筛选，用 `type:path` 查找以文本形式复制的文件路径。
 - **复用内容。** 支持预览、编辑、拖放、复制、直接粘贴、纯文本粘贴和顺序粘贴。相同正文的富文本版本可分组选择，支持键盘操作和可选的 Vim 键位。
@@ -24,13 +26,23 @@
 - **遮蔽疑似密钥。** 在本机识别常见的 API 密钥、令牌、Cookie 和哈希格式。可分别设置卡片遮蔽和「密钥」分类。遮蔽控制的是卡片上的显示内容。
 - **随系统呈现。** macOS 26 及更新版本的历史记录和设置控件采用原生 Liquid Glass，macOS 15 使用磨砂界面。历史面板和设置可分别选择浅色、深色或跟随系统。
 - **按喜好设置。** 可调整卡片大小、菜单栏图标、卡片交互、快捷键与可选的拷贝音效。设置支持搜索，也可按类别重置快捷键并撤销。界面支持简体中文、繁体中文、英语、法语、德语、意大利语和日语。
+- **应用图标与风味主题。** 可独立选择应用图标和主题，并在浅色、深色外观下预览主题配色。
+- **复制响应与界面布局。** 从历史复制时，面板关闭后才播放可选音效。macOS 15 改善筛选栏滚动与键盘焦点定位，大字号下的主题预览、设置和隐私模式布局也有改进。
 
 详细行为和限制见[项目说明](docs/PROJECT.md)与[更新日志](CHANGELOG.md)。
 
+## Beta 测试中
+
+剪贴板统计已接入 Beta 分支源码，目前暂无公开的 Beta 安装包。 [查看 Beta 源码](https://github.com/LShayc1owN/WhiskyMac/tree/Beta)
+
+- **剪贴板统计。** 可自行开启，按来源应用查看复制次数和内容大小。汇总数据保存在本机。
+- **菜单栏统计入口。** 可设置一个鼠标键打开菜单，另一个打开统计图表。
+- **VoiceOver。** 本地 Beta 正在验证 macOS 15 和 26 上更清晰的筛选选中状态播报，以及更多可用的卡片操作。
+
 ## 隐私与数据
 
-- Bundle ID 为 `dev.whisky.maclx`，历史保存在 `~/Library/Application Support/WhiskyMac`。上游 Whisk 的历史不会自动导入。隔离测试可使用 `WHISKYMAC_DATA_DIR`。
-- 全局快捷键、链接预览、共享检测和启动时更新检查默认关闭。启用链接预览后会向所复制的网址请求元数据。可手动检查更新，或主动开启从 GitHub 稳定版获取更新信息；App Store 构建不进行外部更新检查。
+- Bundle ID 为 `dev.whisky.maclx`，历史保存在 `~/Library/Application Support/WhiskyMac`。上游 Whisk 的历史不会自动导入。旧版 `WhiskMay-Dev` 目录中的历史保留在原处。隔离测试可使用 `WHISKYMAC_DATA_DIR`。
+- 全局快捷键、链接预览、共享检测和启动时更新检查默认关闭。启用链接预览后会向所复制的网址请求元数据。手动检查和可选的启动时检查都使用设置中所选的更新渠道，默认检查稳定版。App Store 构建通过商店更新。
 - 直接粘贴和可选共享检测可能需要 macOS 授权。Handoff 来源仅是尽力而为的提示，不能确认具体设备或应用。隐私模式无法撤回已传给其他应用的内容。
 
 更多说明见[开发文档](docs/DEVELOPMENT.md)。
@@ -50,6 +62,8 @@ WhiskyMac 基于 [Whisk v1.0.3](https://github.com/nathan-poncet/whisk/tree/1ebc
 如果 WhiskyMac 对你有帮助，可以自愿赞助这个独立项目的开发：
 
 <a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" alt="请我喝杯咖啡 / Buy me a coffee"></a>
+
+[Patreon](https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716) · [爱发电](https://afdian.com/a/LShayc1owN)
 
 [WhiskyMac 赞助者名单](https://github.com/LShayc1owN/WhiskyMac-supporters)
 

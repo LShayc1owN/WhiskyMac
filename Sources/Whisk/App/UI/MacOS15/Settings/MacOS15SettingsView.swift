@@ -618,7 +618,7 @@ struct MacOS15SettingsView: View {
         _ title: String, isExpanded: Binding<Bool>, @ViewBuilder content: @escaping () -> Content
     ) -> some View {
         DisclosureGroup(title, isExpanded: isExpanded, content: content)
-            .disclosureGroupStyle(MacOS15DisclosureRowStyle(animation: contentAnimation))
+            .disclosureGroupStyle(DisclosureRowStyle(animation: contentAnimation))
     }
 
     private func requestDiagnosticsExport() {
@@ -1979,21 +1979,18 @@ struct MacOS15SettingsPicker<Selection: Hashable, Options: View>: View {
         let options: MenuOptions
 
         var body: some View {
-            Button {
-                presenter.present(options, typography: typography)
-            } label: {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(verbatim: value)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Image(systemName: "chevron.up.chevron.down")
-                        .font(typography.font(size: 9, weight: .semibold))
-                        .accessibilityHidden(true)
-                }
-                .font(typography.font(.body))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .background(.fill.secondary, in: RoundedRectangle(cornerRadius: 6))
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(verbatim: value)
+                    .fixedSize(horizontal: false, vertical: true)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(typography.font(size: 9, weight: .semibold))
+                    .accessibilityHidden(true)
             }
+            .font(typography.font(.body))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(.fill.secondary, in: RoundedRectangle(cornerRadius: 6))
+            .beButton { presenter.present(options, typography: typography) }
             .buttonStyle(.plain)
             .background(MenuAnchor(presenter: presenter).allowsHitTesting(false).accessibilityHidden(true))
             .accessibilityLabel(title)
