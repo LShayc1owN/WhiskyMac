@@ -353,19 +353,16 @@ struct MacOS15SplitVersionView: View {
             IndexedForEach(store.splitVersions) { index, item in
                 let number = index + 1
                 let title = localized("Format \(number)")
-                Button {
-                    store.beginSplit(item.id)
-                } label: {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(title)
-                            .font(typography.font(.headline))
-                            .fixedSize(horizontal: false, vertical: true)
-                        MacOS15RichTextPreviewPane(item: item)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 100)
-                    }
-                    .contentShape(Rectangle())
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(title)
+                        .font(typography.font(.headline))
+                        .fixedSize(horizontal: false, vertical: true)
+                    MacOS15RichTextPreviewPane(item: item)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 100)
                 }
+                .contentShape(Rectangle())
+                .beButton { store.beginSplit(item.id) }
                 .buttonStyle(.plain)
                 .accessibilityLabel(title)
             }

@@ -112,12 +112,9 @@ struct MacOS26StatusSymbolPicker: View {
     }
 
     @ViewBuilder private var buttons: some View {
-        Button {
-            choose(defaultName)
-        } label: {
-            Label(localized("Restore Defaults"), systemImage: "arrow.counterclockwise")
-        }
-        .buttonStyle(MacOS26DialogActionStyle())
+        Label(localized("Restore Defaults"), systemImage: "arrow.counterclockwise")
+            .beButton { choose(defaultName) }
+            .buttonStyle(MacOS26DialogActionStyle())
         Button(localized("Done")) { dismiss() }
             .buttonStyle(MacOS26DialogActionStyle(prominent: true))
             .keyboardShortcut(.cancelAction)

@@ -15,6 +15,7 @@ SHARED_VIEWS = {
     (Path("App/StatusMenu/StatusBarSymbol.swift"), "ClickThroughSymbolView"),
     (Path("Components/IndexedForEach.swift"), "IndexedForEach"),
     (Path("Components/MarqueeText.swift"), "MarqueeText"),
+    (Path("Components/SettingsActionLabel.swift"), "SettingsActionLabel"),
     (Path("Components/SettingsRowLabel.swift"), "SettingsRowLabel"),
 }
 

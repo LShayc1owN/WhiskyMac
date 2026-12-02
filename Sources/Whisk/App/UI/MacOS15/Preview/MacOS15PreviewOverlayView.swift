@@ -144,27 +144,21 @@ struct MacOS15PreviewOverlayView: View {
                 .frame(height: paneHeight)
                 .frame(maxWidth: .infinity, maxHeight: paneHeight == nil ? .infinity : nil)
             if let actions {
-                Button {
-                    store.chooseVersion(item.id, actions: actions)
-                } label: {
-                    Text(store.pendingAction?.label ?? localized("Copy"))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .buttonStyle(.borderless)
-                .layoutPriority(1)
+                Text(store.pendingAction?.label ?? localized("Copy"))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .beButton { store.chooseVersion(item.id, actions: actions) }
+                    .buttonStyle(.borderless)
+                    .layoutPriority(1)
             }
         }
     }
 
     @ViewBuilder private var moreVersionsButton: some View {
         if store.previewItems.count > 2 {
-            Button {
-                store.expandedVersions.toggle()
-            } label: {
-                Text(store.expandedVersions ? localized("Show fewer formats") : "+\(store.previewItems.count - 2)")
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .buttonStyle(.borderless)
+            Text(store.expandedVersions ? localized("Show fewer formats") : "+\(store.previewItems.count - 2)")
+                .fixedSize(horizontal: false, vertical: true)
+                .beButton { store.expandedVersions.toggle() }
+                .buttonStyle(.borderless)
         }
     }
 

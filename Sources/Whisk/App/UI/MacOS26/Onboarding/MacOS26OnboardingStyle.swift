@@ -91,7 +91,7 @@ struct MacOS26OnboardingDisclosure<Content: View>: View {
             Text(title)
                 .font(typography.font(size: 14, weight: .medium))
         }
-        .disclosureGroupStyle(MacOS26DisclosureRowStyle(animation: MacOS26OnboardingMotion.detail))
+        .disclosureGroupStyle(DisclosureRowStyle(animation: MacOS26OnboardingMotion.detail))
     }
 }
 

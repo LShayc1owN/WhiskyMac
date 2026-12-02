@@ -147,15 +147,8 @@ struct MacOS15OnboardingView: View {
     private func languageMenu(iconOnly: Bool) -> some View {
         Menu {
             ForEach(AppLanguage.allCases) { language in
-                Button {
-                    appearance.language = language
-                } label: {
-                    if language == appearance.language {
-                        Label(language.label, systemImage: "checkmark")
-                    } else {
-                        Text(language.label)
-                    }
-                }
+                checkedMenuLabel(language.label, isSelected: language == appearance.language)
+                    .beButton { appearance.language = language }
             }
         } label: {
             if iconOnly {
@@ -199,15 +192,8 @@ struct MacOS15OnboardingView: View {
         let values = options.map { ($0, label($0)) }
         let menu = Menu {
             ForEach(values, id: \.0) { option, name in
-                Button {
-                    selection.wrappedValue = option
-                } label: {
-                    if option == selection.wrappedValue {
-                        Label(name, systemImage: "checkmark")
-                    } else {
-                        Text(name)
-                    }
-                }
+                checkedMenuLabel(name, isSelected: option == selection.wrappedValue)
+                    .beButton { selection.wrappedValue = option }
             }
         } label: {
             Text(selected)

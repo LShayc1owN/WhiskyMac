@@ -286,14 +286,11 @@ struct MacOS26HistoryPanelView: View {
         messageSurface {
             VStack(spacing: 10) {
                 adaptiveMessage(prompt.message, symbol: "hand.raised")
-                Button {
-                    actions.requestClipboardAccess()
-                } label: {
-                    Label(prompt.buttonTitle, systemImage: "hand.raised")
-                }
-                .buttonStyle(MacOS26DialogActionStyle(prominent: true))
-                .accessibilityLabel(prompt.buttonTitle)
-                .layoutPriority(1)
+                Label(prompt.buttonTitle, systemImage: "hand.raised")
+                    .beButton { actions.requestClipboardAccess() }
+                    .buttonStyle(MacOS26DialogActionStyle(prominent: true))
+                    .accessibilityLabel(prompt.buttonTitle)
+                    .layoutPriority(1)
             }
         }
     }

@@ -191,6 +191,7 @@ final class AppearanceSettingsStore: ObservableObject {
             changed?()
         }
     }
+    private static let flavorDockVisibilityKey = "didConfigureFlavorDockVisibility"
     private let defaults: UserDefaults
     var changed: (() -> Void)?
     var nsAccent: NSColor {
@@ -261,6 +262,10 @@ final class AppearanceSettingsStore: ObservableObject {
         customAccent =
             defaults.data(forKey: "customAccent").flatMap { try? JSONDecoder().decode(AccentRGB.self, from: $0) }
             ?? .initial
+
+        if activeFlavorTheme != nil, !defaults.bool(forKey: Self.flavorDockVisibilityKey) {
+            showFlavorIconAfterClosingWindows()
+        }
     }
 
     func setInterfaceFontPercent(_ percent: Int) {
@@ -304,6 +309,12 @@ final class AppearanceSettingsStore: ObservableObject {
         if accentFlavor != theme { accentFlavor = theme }
         if accentFlavorAppearance != .system { accentFlavorAppearance = .system }
         if accentMode != .flavor { accentMode = .flavor }
+        showFlavorIconAfterClosingWindows()
+    }
+
+    private func showFlavorIconAfterClosingWindows() {
+        if dockIcon == .followWindows { dockIcon = .always }
+        defaults.set(true, forKey: Self.flavorDockVisibilityKey)
     }
 
     private static func restoredSymbol(_ name: String?, fallback: String) -> String {

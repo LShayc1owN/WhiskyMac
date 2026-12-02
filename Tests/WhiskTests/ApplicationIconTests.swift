@@ -80,6 +80,39 @@ import Testing
         #expect(restarted.settingsAppearance == .dark && restarted.clipboardAppearance == .light)
     }
 
+    @Test func applying_a_flavor_theme_keeps_its_dock_icon_visible_across_relaunch() throws {
+        let isolated = try IsolatedDefaults()
+        let appearance = AppearanceSettingsStore(defaults: isolated.defaults)
+        #expect(appearance.dockIcon == .followWindows)
+        appearance.applyFlavorTheme(.citrus)
+        #expect(appearance.dockIcon.isVisible(ordinaryWindowCount: 0))
+
+        let restored = AppearanceSettingsStore(defaults: isolated.defaults)
+        #expect(restored.dockIcon == .always)
+        #expect(restored.resolvedApplicationIcon().resourceName == FlavorTheme.citrus.iconResource(.light))
+
+        restored.dockIcon = .never
+        restored.applyFlavorTheme(.peat)
+        #expect(restored.dockIcon == .never)
+        #expect(!restored.dockIcon.isVisible(ordinaryWindowCount: 1))
+    }
+
+    @Test func a_previously_selected_theme_upgrades_window_only_visibility_once() throws {
+        let isolated = try IsolatedDefaults()
+        isolated.defaults.set(DockIconMode.followWindows.rawValue, forKey: "dockIcon")
+        isolated.defaults.set(FlavorTheme.citrus.id, forKey: "applicationIconID")
+        isolated.defaults.set(FlavorTheme.citrus.rawValue, forKey: "accentFlavor")
+        isolated.defaults.set(AccentMode.flavor.rawValue, forKey: "accentMode")
+
+        let upgraded = AppearanceSettingsStore(defaults: isolated.defaults)
+        #expect(upgraded.activeFlavorTheme == .citrus)
+        #expect(upgraded.dockIcon == .always)
+        #expect(isolated.defaults.string(forKey: "dockIcon") == DockIconMode.always.rawValue)
+
+        upgraded.dockIcon = .followWindows
+        #expect(AppearanceSettingsStore(defaults: isolated.defaults).dockIcon == .followWindows)
+    }
+
     @Test func selecting_an_approved_fixture_persists_and_applies_after_restart() throws {
         let isolated = try IsolatedDefaults()
         let other = try IsolatedDefaults()
@@ -146,6 +179,25 @@ import Testing
         #expect(
             AppearanceSettingsStore(defaults: isolated.defaults, applicationIcons: catalog).applicationIconID
                 == "default")
+    }
+
+    @Test func a_recreated_dock_tile_receives_the_saved_icon_even_when_the_resource_is_unchanged() throws {
+        let isolated = try IsolatedDefaults()
+        let image = NSImage(size: NSSize(width: 32, height: 32))
+        let catalog = ApplicationIconCatalog(choices: [fixture]) { _ in image }
+        let settings = AppearanceSettingsStore(defaults: isolated.defaults, applicationIcons: catalog)
+        settings.selectApplicationIcon(fixture.id)
+
+        var displayedImage: NSImage?
+        let controller = ApplicationIconController { displayedImage = $0 }
+        controller.apply(settings.resolvedApplicationIcon())
+        #expect(displayedImage === image)
+
+        displayedImage = nil  // The system recreated the tile on showing a window.
+        let reopened = AppearanceSettingsStore(defaults: isolated.defaults, applicationIcons: catalog)
+        controller.apply(reopened.resolvedApplicationIcon(), refresh: true)
+        #expect(reopened.applicationIconID == fixture.id)
+        #expect(displayedImage === image)
     }
 
     @Test func missing_or_unapproved_resources_fall_back_without_loading_arbitrary_paths() throws {

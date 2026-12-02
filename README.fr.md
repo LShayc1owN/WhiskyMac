@@ -4,17 +4,19 @@
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
 > [!NOTE]
-> WhiskyMac est un projet indépendant dérivé de [Whisk](https://github.com/nathan-poncet/whisk), toujours en développement. Les fonctionnalités ci-dessous décrivent le code source actuel. Les notes de chaque version précisent les fonctionnalités incluses et le statut de la signature.
+> WhiskyMac est un projet indépendant dérivé de [Whisk](https://github.com/nathan-poncet/whisk).
 
 ## Télécharger et démarrer
 
-**[Dernière version sur GitHub](https://github.com/LShayc1owN/WhiskyMac/releases/latest)**
+**[Télécharger la dernière version stable](https://github.com/LShayc1owN/WhiskyMac/releases/latest)**
 
-1. Dans **Assets**, téléchargez le fichier `WhiskyMac-v*.zip`. Décompressez-le, puis déplacez `WhiskyMac.app` dans le dossier Applications.
+1. Dans **Assets**, téléchargez le ZIP ou le DMG de l’application. Décompressez le ZIP ou ouvrez le DMG, puis glissez `WhiskyMac.app` dans le dossier Applications.
 2. Ouvrez WhiskyMac et suivez le guide de bienvenue. Si l’accès au presse-papiers est requis, faites un clic droit sur l’icône de WhiskyMac dans la barre des menus et choisissez **Autoriser l’accès au presse-papiers…**.
 3. Copiez un contenu dans une autre application, puis cliquez sur l’icône de WhiskyMac dans la barre des menus ou choisissez **Afficher l’historique**. Vous pouvez activer un raccourci global dans les réglages.
 
-## En bref
+## Fonctionnalités de la version stable
+
+Disponibles dans la [v0.1.18](https://github.com/LShayc1owN/WhiskyMac/releases/tag/v0.1.18) sur Mac avec puce Apple ou Intel sous macOS 15 ou ultérieur.
 
 - **Retrouver ses copies.** Le texte, le texte enrichi, le code, les liens, les images, les fichiers et les couleurs sont conservés localement. Recherchez par contenu ou application source, par correspondance approximative, sous-chaîne, mot entier, début ou fin du texte. Filtrez par application, type, épingle, étiquette de couleur ou origine Handoff. Utilisez `type:path` pour retrouver les chemins de fichiers copiés sous forme de texte.
 - **Réutiliser les copies.** Prévisualisez, modifiez, glissez, copiez, collez directement ou en texte brut, et utilisez la file de collage. Choisissez parmi les versions de texte enrichi regroupées et naviguez au clavier ou avec les raccourcis Vim facultatifs.
@@ -24,13 +26,23 @@
 - **Masquer les secrets probables.** La reconnaissance locale recherche les formats courants de clés API, de jetons, de cookies et d’empreintes. Le masquage des cartes et leur classement dans la catégorie des secrets se règlent séparément. Le masquage agit sur l’affichage des cartes.
 - **Adapter l’interface à son Mac.** À partir de macOS 26, les commandes de l’historique et des réglages utilisent Liquid Glass. Sous macOS 15, l’interface utilise un effet de verre dépoli. Choisissez séparément pour l’historique et les réglages un mode clair, sombre ou conforme au système.
 - **Personnaliser les commandes.** Ajustez la taille des cartes, l’icône de la barre des menus, les actions, les raccourcis et les sons de copie facultatifs. Recherchez dans les réglages et réinitialisez les raccourcis par catégorie avec possibilité d’annuler. L’interface est disponible en français, anglais, allemand, italien, chinois simplifié, chinois traditionnel et japonais.
+- **Icônes et thèmes.** Choisissez séparément l’icône de l’application et le thème. Prévisualisez les couleurs du thème en modes clair et sombre.
+- **Copie et disposition.** Le son facultatif de copie se joue après la fermeture du panneau. Sous macOS 15, le défilement et le focus clavier des filtres sont améliorés. Les aperçus de thème, les réglages et le mode de confidentialité s’adaptent mieux aux grandes tailles de texte.
 
 Pour les comportements précis et les limites, consultez le [périmètre du projet](docs/PROJECT.md) et le [journal des changements](CHANGELOG.md).
 
+## Fonctionnalités en test dans la Beta
+
+Les statistiques du presse-papiers figurent dans le code de la branche Beta. Le programme d’installation de la Beta reste à publier. [Code de la Beta](https://github.com/LShayc1owN/WhiskyMac/tree/Beta)
+
+- **Statistiques du presse-papiers.** Activez cette option pour voir le nombre de copies et la taille des contenus par application source. Les totaux restent sur votre Mac.
+- **Accès depuis la barre des menus.** Vous pouvez attribuer le menu à un bouton de la souris et les statistiques à l’autre.
+- **VoiceOver.** Les versions Beta locales testent une annonce plus claire des filtres sélectionnés et davantage d’actions sur les cartes sous macOS 15 et 26.
+
 ## Confidentialité et données
 
-- WhiskyMac enregistre l’historique dans `~/Library/Application Support/WhiskyMac` et utilise l’identifiant `dev.whisky.maclx`. L’historique de Whisk d’origine n’est pas importé automatiquement. `WHISKYMAC_DATA_DIR` permet d’isoler les tests.
-- Raccourcis globaux, aperçus de liens, détection du partage et recherche de mises à jour au démarrage sont désactivés par défaut. Les aperçus activés demandent les métadonnées au site copié. Les vérifications manuelles ou activées par l'utilisateur utilisent les versions stables de WhiskyMac sur GitHub ; les versions App Store omettent cette vérification externe.
+- WhiskyMac enregistre l’historique dans `~/Library/Application Support/WhiskyMac` et utilise l’identifiant `dev.whisky.maclx`. L’historique de Whisk d’origine n’est pas importé automatiquement. L’ancien historique dans `WhiskMay-Dev` reste à son emplacement d’origine. `WHISKYMAC_DATA_DIR` permet d’isoler les tests.
+- Raccourcis globaux, aperçus de liens, détection du partage et recherche de mises à jour au démarrage sont désactivés par défaut. Les aperçus activés demandent les métadonnées au site copié. Les vérifications manuelles et la vérification facultative au démarrage suivent le canal choisi dans les réglages. Par défaut, il s’agit du canal Release. Les versions App Store sont mises à jour par le magasin.
 - Le collage direct et la détection facultative du partage peuvent nécessiter des autorisations macOS. L'attribution Handoff est une indication approximative, sans identification vérifiée de l'appareil ou de l'application. Le mode de confidentialité ne peut pas retirer un contenu déjà transmis à une autre application.
 
 Voir les [notes de développement](docs/DEVELOPMENT.md).
@@ -50,6 +62,10 @@ Retrouvez les notes et les téléchargements des versions précédentes sur [Git
 Si WhiskyMac vous est utile, vous pouvez soutenir son développement indépendant par un don volontaire :
 
 <a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" alt="Buy me a coffee"></a>
+
+[Patreon](https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716) · [Afdian](https://afdian.com/a/LShayc1owN)
+
+[Personnes qui soutiennent WhiskyMac](https://github.com/LShayc1owN/WhiskyMac-supporters)
 
 ## En savoir plus
 

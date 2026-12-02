@@ -104,17 +104,8 @@ struct MacOS15SizeSettingEditor<Preview: View>: View {
     }
 
     private func editButton(_ title: String, symbol: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Label {
-                Text(verbatim: title)
-                    .lineLimit(nil)
-                    .fixedSize(horizontal: false, vertical: true)
-            } icon: {
-                Image(systemName: symbol).imageScale(.small)
-            }
-            .labelStyle(.titleAndIcon)
-            .padding(.vertical, typography.points(2))
-        }
+        SettingsActionLabel(title: title, symbol: symbol)
+            .beButton(action)
     }
 }
 

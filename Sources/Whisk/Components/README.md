@@ -18,3 +18,7 @@ consistent icon and title layout.
 
 Both settings search views use `AttributedTextRanges` to apply their own
 highlight styles to matched text ranges.
+
+Both macOS interfaces share expandable rows through `DisclosureRowStyle`,
+menu selection labels through `checkedMenuLabel`, and wrapping symbol
+labels through `SettingsActionLabel`.

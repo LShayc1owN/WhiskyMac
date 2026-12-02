@@ -74,19 +74,16 @@ struct MacOS26PinnedItemEditor: View {
                 ScrollView { fields }
             }
 
-            Button {
-                save(value.normalized)
-            } label: {
-                Text(localized("Save"))
-                    .font(typography.font(.body))
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(.fill.secondary, in: RoundedRectangle(cornerRadius: 7))
-            }
-            .buttonStyle(.plain)
-            .keyboardShortcut(.return, modifiers: [.command])
-            .layoutPriority(1)
+            Text(localized("Save"))
+                .font(typography.font(.body))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(.fill.secondary, in: RoundedRectangle(cornerRadius: 7))
+                .beButton { save(value.normalized) }
+                .buttonStyle(.plain)
+                .keyboardShortcut(.return, modifiers: [.command])
+                .layoutPriority(1)
         }
         .frame(width: min(typography.room(320), available.width - 64), alignment: .leading)
         .frame(maxHeight: available.height - 80, alignment: .topLeading)

@@ -4,17 +4,19 @@
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
 > [!NOTE]
-> WhiskyMac ist ein eigenständiges Projekt auf Basis von [Whisk](https://github.com/nathan-poncet/whisk) und wird weiterentwickelt. Die Funktionen unten beziehen sich auf den aktuellen Quellcode. Was in einem Download enthalten ist und wie er signiert wurde, steht in den jeweiligen Versionshinweisen.
+> WhiskyMac ist ein eigenständiges Projekt auf Basis von [Whisk](https://github.com/nathan-poncet/whisk).
 
 ## Download und erste Schritte
 
-**[Aktuelle Version auf GitHub](https://github.com/LShayc1owN/WhiskyMac/releases/latest)**
+**[Aktuelle stabile Version herunterladen](https://github.com/LShayc1owN/WhiskyMac/releases/latest)**
 
-1. Lade unter **Assets** das App-Archiv `WhiskyMac-v*.zip` herunter. Entpacke es und verschiebe `WhiskyMac.app` in den Ordner „Programme“.
+1. Lade unter **Assets** die App als ZIP oder DMG herunter. Entpacke die ZIP-Datei oder öffne die DMG-Datei und ziehe `WhiskyMac.app` in den Ordner „Programme“.
 2. Öffne WhiskyMac und folge der Willkommensanleitung. Wenn Zugriff auf die Zwischenablage erforderlich ist, klicke mit der rechten Maustaste auf das WhiskyMac-Symbol in der Menüleiste und wähle **Zwischenablagezugriff erlauben…**.
 3. Kopiere etwas in einer anderen App. Klicke dann auf das WhiskyMac-Symbol in der Menüleiste oder wähle **Verlauf anzeigen**. In den Einstellungen kannst du ein globales Tastenkürzel aktivieren.
 
-## Funktionen im Überblick
+## Funktionen der stabilen Version
+
+Verfügbar in [v0.1.18](https://github.com/LShayc1owN/WhiskyMac/releases/tag/v0.1.18) auf Macs mit Apple-Chip oder Intel-Prozessor ab macOS 15.
 
 - **Kopierte Inhalte finden.** Text, Rich Text, Code, Links, Bilder, Dateien und Farben werden lokal gespeichert. Suche nach Inhalt oder Quell-App, wahlweise unscharf, nach Teilzeichenfolge oder ganzem Wort sowie nach Textanfang oder Textende. Filtere nach App, Typ, angehefteten Einträgen, Farbmarkierungen oder Handoff. Mit `type:path` findest du Dateipfade, die als Text kopiert wurden.
 - **Inhalte wiederverwenden.** Öffne die Vorschau, bearbeite, ziehe oder kopiere Inhalte, füge sie direkt oder als Klartext ein und stelle sie in die Einfügewarteschlange. Wähle zwischen gruppierten Rich-Text-Versionen und navigiere per Tastatur oder optional mit Vim-Tastenbelegungen.
@@ -24,13 +26,23 @@
 - **Mögliche Geheimnisse verdecken.** Die lokale Erkennung sucht nach gängigen Formaten für API-Schlüssel, Tokens, Cookies und Hashwerte. Kartenmaskierung und Zuordnung zur Kategorie für Geheimnisse sind separat einstellbar. Die Maskierung betrifft die Anzeige auf der Karte.
 - **Die passende Optik für deinen Mac.** Ab macOS 26 nutzen Bedienelemente im Verlauf und in den Einstellungen Liquid Glass. Unter macOS 15 kommt eine Milchglasoptik zum Einsatz. Wähle für den Verlauf und die Einstellungen getrennt zwischen hellem, dunklem und systemgesteuertem Erscheinungsbild.
 - **Persönlich einstellen.** Passe Kartengröße, Menüleistensymbol, Kartenaktionen, Tastenkürzel und optionale Kopiergeräusche an. Durchsuche die Einstellungen oder setze Kürzel nach Kategorie zurück und mache das bei Bedarf rückgängig. Die Oberfläche ist auf Deutsch, Englisch, Französisch, Italienisch, vereinfachtem und traditionellem Chinesisch sowie Japanisch verfügbar.
+- **App-Symbole und Designs.** Wähle App-Symbol und Design getrennt aus. Sieh dir die Designfarben im hellen und dunklen Modus an.
+- **Kopieren und Darstellung.** Beim Kopieren aus dem Verlauf ertönt der optionale Kopierton nach dem Schließen des Fensters. Unter macOS 15 wurden das Scrollen und der Tastaturfokus der Filter verbessert. Designvorschau, Einstellungen und Datenschutzmodus kommen besser mit großer Schrift zurecht.
 
 Genaues Verhalten und Grenzen stehen im [Projektumfang](docs/PROJECT.md) und [Änderungsprotokoll](CHANGELOG.md).
 
+## Funktionen im Beta-Test
+
+Die Zwischenablagenstatistik ist im Quellcode des Beta-Branches verfügbar. Ein öffentlicher Beta-Download steht noch aus. [Beta-Quellcode](https://github.com/LShayc1owN/WhiskyMac/tree/Beta)
+
+- **Zwischenablagenstatistik.** Aktiviere die Statistik, um Anzahl und Datengröße der Kopien pro Quell-App zu sehen. Die Summen bleiben auf deinem Mac.
+- **Zugriff über die Menüleiste.** Du kannst einer Maustaste das Menü und der anderen die Statistik zuweisen.
+- **VoiceOver.** Lokale Beta-Builds testen klarere Ansagen für ausgewählte Filter und mehr Kartenaktionen unter macOS 15 und 26.
+
 ## Datenschutz und Daten
 
-- WhiskyMac speichert den Verlauf unter `~/Library/Application Support/WhiskyMac` und verwendet die Bundle-ID `dev.whisky.maclx`. Der Verlauf der ursprünglichen Whisk-App wird nicht automatisch importiert. `WHISKYMAC_DATA_DIR` dient isolierten Tests.
-- Globale Kürzel, Linkvorschauen, Freigabeerkennung und Updateprüfungen beim Start sind anfangs aus. Aktivierte Linkvorschauen fragen Metadaten bei der kopierten Website ab. Manuelle und freiwillig aktivierte automatische Updateprüfungen verwenden stabile WhiskyMac-Versionen auf GitHub; App-Store-Builds verzichten auf externe Prüfungen.
+- WhiskyMac speichert den Verlauf unter `~/Library/Application Support/WhiskyMac` und verwendet die Bundle-ID `dev.whisky.maclx`. Der Verlauf der ursprünglichen Whisk-App wird nicht automatisch importiert. Der frühere Verlauf in `WhiskMay-Dev` bleibt im ursprünglichen Ordner. `WHISKYMAC_DATA_DIR` dient isolierten Tests.
+- Globale Kürzel, Linkvorschauen, Freigabeerkennung und Updateprüfungen beim Start sind anfangs aus. Aktivierte Linkvorschauen fragen Metadaten bei der kopierten Website ab. Manuelle und optionale automatische Updateprüfungen folgen dem in den Einstellungen gewählten Kanal. Release ist voreingestellt. App-Store-Builds werden über den Store aktualisiert.
 - Direktes Einfügen und die optionale Freigabeerkennung können macOS-Berechtigungen benötigen. Die Handoff-Zuordnung ist ein Hinweis nach bestem Bemühen, keine verifizierte Geräte- oder App-Identität. Der Datenschutzmodus kann bereits an andere Apps übertragene Inhalte nicht zurückholen.
 
 Weitere Einzelheiten: [Entwicklungshinweise](docs/DEVELOPMENT.md).
@@ -50,6 +62,10 @@ Versionshinweise und Downloads für frühere Versionen findest du auf [GitHub Re
 Wenn WhiskyMac Ihnen hilft, können Sie die unabhängige Entwicklung freiwillig mit einer Spende unterstützen:
 
 <a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" alt="Buy me a coffee"></a>
+
+[Patreon](https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716) · [Afdian](https://afdian.com/a/LShayc1owN)
+
+[Unterstützende von WhiskyMac](https://github.com/LShayc1owN/WhiskyMac-supporters)
 
 ## Weitere Informationen
 

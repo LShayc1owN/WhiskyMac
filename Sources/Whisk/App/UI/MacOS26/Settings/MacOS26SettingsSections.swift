@@ -566,7 +566,7 @@ extension MacOS26SettingsView {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             }
-            .disclosureGroupStyle(MacOS26DisclosureRowStyle())
+            .disclosureGroupStyle(DisclosureRowStyle())
             .macOS26SettingsSearchAnchor("detection")
             if privacy.automaticEnabled {
                 HStack(spacing: 10) {
@@ -872,7 +872,7 @@ extension MacOS26SettingsView {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             }
-            .disclosureGroupStyle(MacOS26DisclosureRowStyle())
+            .disclosureGroupStyle(DisclosureRowStyle())
         }
     }
 

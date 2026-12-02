@@ -530,12 +530,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         openSettings()
         precondition(settingsWindow?.isVisible == true && NSApp.activationPolicy() == .regular)
         precondition(settingsWindow?.title == localized("WhiskyMac Settings"))
+        appearance.applyFlavorTheme(.sherry)
+        precondition(appearance.dockIcon == .always)
+        let themedTile = NSApp.dockTile.contentView as? NSImageView
+        precondition(themedTile?.image != nil)
         let previousWindow = settingsWindow
         previousWindow?.close()
         precondition(settingsWindow == nil && previousWindow?.contentView == nil && previousWindow?.toolbar == nil)
+        precondition(NSApp.activationPolicy() == .regular && NSApp.dockTile.contentView === themedTile)
+        let restoredAppearance = AppearanceSettingsStore(defaults: defaults)
+        precondition(restoredAppearance.activeFlavorTheme == .sherry && restoredAppearance.dockIcon == .always)
+        appearance.dockIcon = .followWindows
         precondition(NSApp.activationPolicy() == .accessory)
+        // Recreate the visible tile without changing the saved icon selection.
+        NSApp.dockTile.contentView = nil
         openSettings()
         precondition(settingsWindow !== previousWindow && settingsWindow?.isVisible == true)
+        precondition(NSApp.dockTile.contentView === themedTile && themedTile?.image != nil)
+        precondition(AppearanceSettingsStore(defaults: defaults).activeFlavorTheme == .sherry)
+        appearance.resetApplicationIcon()
+        precondition(NSApp.dockTile.contentView == nil && themedTile?.image == nil)
         settingsWindow?.close()
         appearance.statusClick = .menu
         precondition(appearance.statusClick.opensMenu(rightClick: false))
@@ -879,7 +893,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             statisticsUI?.prepareForPresentation()
             statisticsWindow?.center()
         }
-        if appearance.dockIcon != .never { NSApp.setActivationPolicy(.regular) }
+        if appearance.dockIcon != .never { setDockActivationPolicy(.regular) }
         NSApp.activate(ignoringOtherApps: true)
         statisticsWindow?.makeKeyAndOrderFront(nil)
         updateDockIcon()
@@ -920,7 +934,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         settingsUI?.prepareForPresentation()
         settingsWindow?.center()
-        if appearance.dockIcon != .never { NSApp.setActivationPolicy(.regular) }
+        if appearance.dockIcon != .never { setDockActivationPolicy(.regular) }
         NSApp.activate(ignoringOtherApps: true)
         settingsWindow?.makeKeyAndOrderFront(nil)
         DispatchQueue.main.async { [weak window = settingsWindow] in
@@ -941,7 +955,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let policy: NSApplication.ActivationPolicy =
             appearance.dockIcon.isVisible(ordinaryWindowCount: visible)
             ? .regular : .accessory
-        if NSApp.activationPolicy() != policy { NSApp.setActivationPolicy(policy) }
+        setDockActivationPolicy(policy)
+    }
+
+    private func setDockActivationPolicy(_ policy: NSApplication.ActivationPolicy) {
+        guard NSApp.activationPolicy() != policy, NSApp.setActivationPolicy(policy) else { return }
+        if policy == .regular {
+            // The visible tile may have been recreated since this image last applied.
+            applicationIcon.apply(appearance.resolvedApplicationIcon(), refresh: true)
+        }
     }
 
     private func applyAppearance(forceColor: Bool = false) {

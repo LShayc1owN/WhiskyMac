@@ -86,7 +86,7 @@ struct MacOS15OnboardingDisclosure<Content: View>: View {
             Text(title)
                 .font(typography.font(size: 14, weight: .medium))
         }
-        .disclosureGroupStyle(MacOS15DisclosureRowStyle(animation: MacOS15OnboardingMotion.detail))
+        .disclosureGroupStyle(DisclosureRowStyle(animation: MacOS15OnboardingMotion.detail))
     }
 }
 

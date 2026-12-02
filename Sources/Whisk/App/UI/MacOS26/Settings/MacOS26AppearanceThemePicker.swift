@@ -70,41 +70,38 @@ struct MacOS26AppearanceThemePicker: View {
         let icon = appearance.applicationIcons.resolve(theme.id, tone: tone).image
         let tileAccent = Color.macOS26ReadableAccent(in: scheme, color: theme.accent(tone).nsColor)
         let applied = appearance.activeFlavorTheme == theme
-        return Button {
-            draft = applied ? nil : theme
-        } label: {
-            VStack(spacing: 4) {
-                iconArtwork(icon, accent: Color(nsColor: theme.accent(tone).nsColor))
-                    .frame(width: 44, height: 44)
-                Text(theme.label)
-                    .font(.caption.weight(selected ? .semibold : .regular))
-                    .lineLimit(2, reservesSpace: true)
-                    .multilineTextAlignment(.center)
-                HStack(spacing: 4) {
-                    Circle().fill(Color(nsColor: theme.accent(.light).nsColor))
-                    Circle().fill(Color(nsColor: theme.accent(.dark).nsColor))
-                }
-                .frame(width: 18, height: 7)
-                .accessibilityHidden(true)
+        return VStack(spacing: 4) {
+            iconArtwork(icon, accent: Color(nsColor: theme.accent(tone).nsColor))
+                .frame(width: 44, height: 44)
+            Text(theme.label)
+                .font(.caption.weight(selected ? .semibold : .regular))
+                .lineLimit(2, reservesSpace: true)
+                .multilineTextAlignment(.center)
+            HStack(spacing: 4) {
+                Circle().fill(Color(nsColor: theme.accent(.light).nsColor))
+                Circle().fill(Color(nsColor: theme.accent(.dark).nsColor))
             }
-            .frame(width: 69)
-            .padding(.vertical, 7)
-            .background(.primary.opacity(selected ? 0.08 : 0.04), in: .rect(cornerRadius: 12))
-            .overlay {
-                RoundedRectangle(cornerRadius: 12).strokeBorder(
-                    selected ? tileAccent : Color.primary.opacity(0.08), lineWidth: selected ? 2 : 1)
-            }
-            .overlay(alignment: .topTrailing) {
-                if applied {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(tileAccent)
-                        .font(.caption)
-                        .padding(5)
-                        .accessibilityHidden(true)
-                }
-            }
-            .contentShape(.rect)
+            .frame(width: 18, height: 7)
+            .accessibilityHidden(true)
         }
+        .frame(width: 69)
+        .padding(.vertical, 7)
+        .background(.primary.opacity(selected ? 0.08 : 0.04), in: .rect(cornerRadius: 12))
+        .overlay {
+            RoundedRectangle(cornerRadius: 12).strokeBorder(
+                selected ? tileAccent : Color.primary.opacity(0.08), lineWidth: selected ? 2 : 1)
+        }
+        .overlay(alignment: .topTrailing) {
+            if applied {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(tileAccent)
+                    .font(.caption)
+                    .padding(5)
+                    .accessibilityHidden(true)
+            }
+        }
+        .contentShape(.rect)
+        .beButton { draft = applied ? nil : theme }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
