@@ -28,7 +28,8 @@ enum HistoryPanelHosting {
             host.setAccessibilityLabel(localized("Content hidden by Privacy Mode"))
             if store.protectedCardCount == 0, !store.privacyAllowsSearch,
                 !store.privacyShowsSourceApps, !store.privacyAllowsFiltering, !store.privacyAllowsAppFiltering,
-                !store.privacyAllowsHandoffFiltering, !store.canToggleHistoryVisibility
+                !store.privacyAllowsHandoffFiltering, !store.canToggleHistoryVisibility,
+                !store.quickCardActions, !store.keepsClipboardPanelOpen, !NSWorkspace.shared.isSwitchControlEnabled
             {
                 host.setAccessibilityElement(true)
                 host.setAccessibilityRole(.group)

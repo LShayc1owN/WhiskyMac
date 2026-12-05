@@ -46,6 +46,8 @@
 	<string>Sharing detection needs Accessibility permission. Content is hidden as a precaution.</string>
 	<key>Actions</key>
 	<string>Actions</string>
+	<key>Actions for card %lld</key>
+	<string>Actions for card %lld</string>
 	<key>Add App…</key>
 	<string>Add App…</string>
 	<key>Add cards to the paste stack and enable its shortcut to paste them in order.</key>
@@ -210,12 +212,16 @@
 	<string>Clipboard access</string>
 	<key>Clipboard appearance</key>
 	<string>Clipboard appearance</string>
+	<key>Clipboard card %lld</key>
+	<string>Clipboard card %lld</string>
 	<key>Clipboard cards</key>
 	<string>Clipboard cards</string>
 	<key>Clipboard statistics</key>
 	<string>Clipboard statistics</string>
 	<key>Clipboard statistics are off.</key>
 	<string>Clipboard statistics are off.</string>
+	<key>Close clipboard panel</key>
+	<string>Close clipboard panel</string>
 	<key>Close the panel</key>
 	<string>Close the panel</string>
 	<key>Coastal Peat</key>
@@ -256,6 +262,8 @@
 	<string>Copy</string>
 	<key>Copy a little text in another app, such as TextEdit. Leave the cursor where you want to paste.</key>
 	<string>Copy a little text in another app, such as TextEdit. Leave the cursor where you want to paste.</string>
+	<key>Copy card %lld</key>
+	<string>Copy card %lld</string>
 	<key>Copy something new. If it doesn’t appear, check clipboard access, capture status and app exclusions.</key>
 	<string>Copy something new. If it doesn’t appear, check clipboard access, capture status and app exclusions.</string>
 	<key>Copy something to get started</key>
@@ -490,6 +498,8 @@
 	<string>Interactions</string>
 	<key>Interface font size</key>
 	<string>Interface font size</string>
+	<key>Keep browsing, copying, and pasting until you close the panel.</key>
+	<string>Keep browsing, copying, and pasting until you close the panel.</string>
 	<key>Keep history for</key>
 	<string>Keep history for</string>
 	<key>Keep original and add cards</key>
@@ -498,6 +508,8 @@
 	<string>Keep sensitive items for</string>
 	<key>Keep separators at the end of the previous part</key>
 	<string>Keep each separator at the end of its part</string>
+	<key>Keep the clipboard panel open</key>
+	<string>Keep the clipboard panel open</string>
 	<key>Kenney UI Audio is provided under CC0. Open the original license for its full text.</key>
 	<string>Kenney UI Audio is provided under CC0. Open the original license for its full text.</string>
 	<key>Kenney UI Audio license</key>
@@ -688,6 +700,8 @@
 	<string>Paste as plain text</string>
 	<key>Paste as…</key>
 	<string>Paste as…</string>
+	<key>Paste card %lld</key>
+	<string>Paste card %lld</string>
 	<key>Paste in order</key>
 	<string>Paste in order</string>
 	<key>Paste next from the stack</key>
@@ -774,6 +788,8 @@
 	<string>Protection mode options</string>
 	<key>Purple tag</key>
 	<string>Purple tag</string>
+	<key>Quick card actions</key>
+	<string>Quick card actions</string>
 	<key>Quick reference</key>
 	<string>Quick reference</string>
 	<key>Quit WhiskyMac</key>
@@ -862,6 +878,8 @@
 	<string>Rich text keeps its original font sizes.</string>
 	<key>Right click</key>
 	<string>Right click</string>
+	<key>Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.</key>
+	<string>Right-click to open the menu. “When windows are open” shows the Dock icon only while a Settings or welcome window is open.</string>
 	<key>Right-click the menu bar icon for settings and pinned items.</key>
 	<string>Right-click the menu bar icon for settings and pinned items.</string>
 	<key>Rollover tick</key>
@@ -920,6 +938,10 @@
 	<string>Select all types</string>
 	<key>Select at least one result.</key>
 	<string>Select at least one result.</string>
+	<key>Select clipboard card</key>
+	<string>Select clipboard card</string>
+	<key>Select or hover over a card to show Copy, Paste, and Actions on its right.</key>
+	<string>Select or hover over a card to show Copy, Paste, and Actions on its right.</string>
 	<key>Select the card you just copied. Press %@ to copy it or %@ to paste it.</key>
 	<string>Select the card you just copied. Press %@ to copy it or %@ to paste it.</string>
 	<key>Select the card you just copied. Press %@, then return to the text field and press ⌘V.</key>
@@ -990,6 +1012,8 @@
 	<string>Show in Finder</string>
 	<key>Show menu</key>
 	<string>Show menu</string>
+	<key>Show quick card actions</key>
+	<string>Show quick card actions</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>Show source apps in Privacy Mode</string>
 	<key>Show statistics</key>

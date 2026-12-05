@@ -23,6 +23,7 @@ struct MacOS15CardActionMenu: View {
     @State private var keyboardRegistration = UUID()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
+    @SettingsAccessibility private var accessibility
     @Environment(\.cardPopoverCoordinator) private var popoverCoordinator
     @Environment(\.cardPopoverKeyboard) private var keyboard
 
@@ -46,7 +47,9 @@ struct MacOS15CardActionMenu: View {
                         menuRow(id: "back", title: localized("Paste as…"), symbol: "chevron.left") {
                             showsTransforms = false
                         }
-                        Divider().padding(.horizontal, 7).padding(.vertical, 3)
+                        Divider()
+                            .padding(.horizontal, typography.room(7))
+                            .padding(.vertical, typography.room(3))
                         ForEach(TextTransform.allCases, id: \.rawValue) { transform in
                             menuRow(id: "transform.\(transform.rawValue)", title: transform.label, symbol: "textformat")
                             {
@@ -59,12 +62,17 @@ struct MacOS15CardActionMenu: View {
                             Text(localized("Pin, delete and stack actions apply to the newest format."))
                                 .font(typography.font(.caption)).foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
-                                .padding(.horizontal, 7).padding(.bottom, 4)
+                                .padding(.horizontal, typography.room(7))
+                                .padding(.bottom, typography.room(4))
                         }
                         IndexedForEach(
                             Self.sections(for: card, pinnedWorkspace: pinnedWorkspace), indexID: \.self
                         ) { index, section in
-                            if index > 0 { Divider().padding(.horizontal, 7).padding(.vertical, 3) }
+                            if index > 0 {
+                                Divider()
+                                    .padding(.horizontal, typography.room(7))
+                                    .padding(.vertical, typography.room(3))
+                            }
                             ForEach(section) { command in
                                 menuRow(
                                     id: command.id, title: command.title(for: card), symbol: command.symbol,
@@ -78,10 +86,14 @@ struct MacOS15CardActionMenu: View {
                         }
                     }
                 }
-                .padding(3)
+                .padding(typography.room(3))
             }
             .frame(width: min(typography.room(304), (NSScreen.main?.visibleFrame.width ?? 720) - 32))
-            .frame(maxHeight: min(520, (NSScreen.main?.visibleFrame.height ?? 700) - 70))
+            .frame(
+                maxHeight: min(
+                    typography.room(520),
+                    (NSScreen.main?.visibleFrame.height ?? 700) - typography.room(70))
+            )
             .onMoveCommand { direction in
                 guard let current = focusedID.flatMap({ visibleIDs.firstIndex(of: $0) }) else {
                     focusedID = visibleIDs.first
@@ -117,39 +129,53 @@ struct MacOS15CardActionMenu: View {
         id: String, title: String, symbol: String, shortcut: String? = nil,
         destructive: Bool = false, accessory: String? = nil, action: @escaping () -> Void
     ) -> some View {
-        let destructiveColor = scheme == .light ? Color.macOS15ReadableAccent(in: scheme, color: .systemRed) : .red
-        return HStack(alignment: .center, spacing: 8) {
+        let destructiveColor =
+            scheme == .light ? Color.macOS15ReadableAccent(in: scheme, color: .systemRed) : .red
+        let primary: Color = destructive && !accessibility.increasedContrast ? destructiveColor : .primary
+        let secondary: Color = accessibility.increasedContrast ? .primary : .secondary
+        return HStack(alignment: .center, spacing: typography.room(8)) {
             Image(systemName: symbol)
                 .font(typography.font(size: 14))
                 .frame(width: typography.room(18), alignment: .center)
-                .foregroundStyle(destructive ? destructiveColor : .secondary)
+                .foregroundStyle(destructive ? primary : secondary)
                 .accessibilityHidden(true)
             Text(title)
-                .font(typography.font(size: 13))
+                .font(
+                    typography.font(size: 13, weight: destructive && accessibility.increasedContrast ? .semibold : nil)
+                )
                 .fixedSize(horizontal: false, vertical: true)
                 .multilineTextAlignment(.leading)
-                .foregroundStyle(destructive ? destructiveColor : .primary)
+                .foregroundStyle(primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let shortcut {
                 Text(shortcut)
                     .font(typography.font(size: 12).monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(secondary)
                     .fixedSize()
                     .accessibilityHidden(true)
             }
             if let accessory {
                 Image(systemName: accessory).font(typography.font(size: 10, weight: .semibold))
-                    .foregroundStyle(.secondary).accessibilityHidden(true)
+                    .foregroundStyle(secondary).accessibilityHidden(true)
             }
         }
-        .frame(minHeight: 30)
-        .padding(.horizontal, 6)
-        .padding(.vertical, 1)
+        .frame(minHeight: typography.room(30))
+        .padding(.horizontal, typography.room(6))
+        .padding(.vertical, typography.room(1))
         .frame(maxWidth: .infinity)
         .background(
-            focusedID == id ? Color.accentColor.opacity(0.16) : Color.clear,
+            focusedID == id
+                ? (accessibility.increasedContrast ? Color.primary.opacity(0.12) : Color.accentColor.opacity(0.16))
+                : Color.clear,
             in: RoundedRectangle(cornerRadius: 7, style: .continuous)
         )
+        .overlay {
+            if accessibility.increasedContrast, focusedID == id {
+                RoundedRectangle(cornerRadius: 7).strokeBorder(.primary, lineWidth: 2)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
         .contentShape(Rectangle())
         .beButton(action)
         .buttonStyle(.plain)

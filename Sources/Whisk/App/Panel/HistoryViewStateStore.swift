@@ -362,6 +362,10 @@ final class HistoryViewStateStore: ObservableObject {
         protectedExport?(versionID, action)
     }
 
+    @Published var quickCardActions = false
+    @Published var keepsClipboardPanelOpen = false
+    var closePanel: () -> Void = {}
+
     @Published var interactions = InteractionBindings() {
         didSet {
             if oldValue != interactions, case .hover = previewOrigin { dismissPreview() }

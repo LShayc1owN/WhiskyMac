@@ -16,6 +16,8 @@ struct MacOS26HistoryCard: View, Equatable {
     let hoverEnabled: Bool
     let pinnedWorkspace: Bool
     let interactions: InteractionBindings
+    var cardNumber: Int? = nil
+    var quickActionsEnabled = false
     let canExport: () -> Bool
     let interact: (CardAction) -> Void
     let hoverPreview: () -> Void
@@ -30,6 +32,7 @@ struct MacOS26HistoryCard: View, Equatable {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.cardPopoverCoordinator) private var popoverCoordinator
+    @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
 
     private var shape: RoundedRectangle { MacOS26CardSurface.outline }
     private var focusColor: Color { .macOS26ReadableAccent(in: scheme) }
@@ -43,6 +46,7 @@ struct MacOS26HistoryCard: View, Equatable {
         lhs.card == rhs.card && lhs.side == rhs.side && lhs.showsSelection == rhs.showsSelection
             && lhs.isVisible == rhs.isVisible && lhs.hoverEnabled == rhs.hoverEnabled
             && lhs.pinnedWorkspace == rhs.pinnedWorkspace && lhs.interactions == rhs.interactions
+            && lhs.cardNumber == rhs.cardNumber && lhs.quickActionsEnabled == rhs.quickActionsEnabled
     }
 
     var body: some View {
@@ -64,6 +68,17 @@ struct MacOS26HistoryCard: View, Equatable {
             .overlay(alignment: .topTrailing) {
                 actionButton
                     .padding(card.isSelected ? 10 : slotInset + 10)
+            }
+            .overlay(alignment: .trailing) {
+                if let cardNumber, (quickActionsEnabled || switchControl),
+                    isHovering || isFocused || switchControl
+                {
+                    MacOS26ClipboardQuickActions(cardNumber: cardNumber) { action in
+                        hoverTask?.cancel()
+                        perform(action)
+                    }
+                    .padding(.trailing, 8)
+                }
             }
             .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: card.isSelected)
             .background(MacOS26CardRightClick { perform(interactions.rightClick) })
@@ -90,9 +105,20 @@ struct MacOS26HistoryCard: View, Equatable {
             .accessibilityIdentifier("clipboard-card-macos26-\(card.id.uuidString)")
             .accessibilityLabel(card.accessibilityLabel)
             .accessibilityValue(accessibilityValue)
-            .accessibilityHint(accessibilityActivation.label)
+            .accessibilityHint(
+                quickActionsEnabled || switchControl
+                    ? localized("Select clipboard card") : accessibilityActivation.label
+            )
+            .accessibilityInputLabels(cardNumber.map { [Text(localized("Clipboard card \($0)"))] } ?? [])
+            .accessibilityRespondsToUserInteraction(true)
             .accessibilityAddTraits(isFocused ? [.isButton, .isSelected] : [.isButton])
-            .accessibilityAction(.default) { perform(accessibilityActivation) }
+            .accessibilityAction(.default) {
+                if quickActionsEnabled || switchControl {
+                    if canExport() { actions.highlight(card.id) }
+                } else {
+                    perform(accessibilityActivation)
+                }
+            }
             .accessibilityActions {
                 Button(CardAction.menu.label) { perform(.menu) }
                 Button(CardAction.paste.label) { perform(.paste) }
@@ -224,7 +250,7 @@ struct MacOS26HistoryCard: View, Equatable {
             Image(systemName: card.kindSymbol).help(card.kindLabel)
         }
         .font(.caption2)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(contrast == .increased ? .primary : .secondary)
         .lineLimit(1)
     }
 

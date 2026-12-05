@@ -46,6 +46,7 @@ struct MacOS26SettingsView: View {
     @Namespace private var tabSelection
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @Environment(\.colorScheme) private var scheme
+    @SettingsAccessibility private var accessibility
 
     var accent: Color { .macOS26ReadableAccent(in: scheme, color: appearance.nsAccent) }
     private var navigationPrimary: Color { Color(white: scheme == .dark ? 0.92 : 0.10) }
@@ -85,7 +86,7 @@ struct MacOS26SettingsView: View {
             showsDeveloperTools: developerMode.showsTools,
             showsPinnedWindowLayout: general.pinnedPresentation == .separate,
             recognizesSecrets: general.secretRecognition.enabled,
-            statisticsClickMode: appearance.statisticsStatusClick.enabled)
+            showsQuickCardActions: true, statisticsClickMode: appearance.statisticsStatusClick.enabled)
     }
 
     var body: some View {
@@ -311,7 +312,7 @@ struct MacOS26SettingsView: View {
                 }
             }
             .padding(4)
-            .glassEffect(.regular, in: .capsule)
+            .glassEffect(accessibility.reduceTransparency ? .identity : .regular, in: .capsule)
             .overlay {
                 Capsule().strokeBorder(.primary.opacity(0.10))
                     .allowsHitTesting(false)

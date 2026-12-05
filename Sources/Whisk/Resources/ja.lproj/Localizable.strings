@@ -46,6 +46,8 @@
 	<string>画面共有の検出にはアクセシビリティの許可が必要です。念のため、内容を非表示にしています。</string>
 	<key>Actions</key>
 	<string>操作</string>
+	<key>Actions for card %lld</key>
+	<string>カード %lld の操作</string>
 	<key>Add App…</key>
 	<string>アプリを追加…</string>
 	<key>Add cards to the paste stack and enable its shortcut to paste them in order.</key>
@@ -208,12 +210,16 @@
 	<string>クリップボードへのアクセス</string>
 	<key>Clipboard appearance</key>
 	<string>クリップボードの外観</string>
+	<key>Clipboard card %lld</key>
+	<string>クリップボードカード %lld</string>
 	<key>Clipboard cards</key>
 	<string>クリップボードのカード</string>
 	<key>Clipboard statistics</key>
 	<string>クリップボード統計</string>
 	<key>Clipboard statistics are off.</key>
 	<string>クリップボード統計はオフです。</string>
+	<key>Close clipboard panel</key>
+	<string>クリップボードパネルを閉じる</string>
 	<key>Close the panel</key>
 	<string>パネルを閉じる</string>
 	<key>Coastal Peat</key>
@@ -254,6 +260,8 @@
 	<string>コピー</string>
 	<key>Copy a little text in another app, such as TextEdit. Leave the cursor where you want to paste.</key>
 	<string>テキストエディットなどの別のアプリで短いテキストをコピーし、貼り付けたい場所にカーソルを置きます。</string>
+	<key>Copy card %lld</key>
+	<string>カード %lld をコピー</string>
 	<key>Copy something new. If it doesn’t appear, check clipboard access, capture status and app exclusions.</key>
 	<string>新しく何かをコピーしてください。表示されない場合は、クリップボードへのアクセス許可、記録の状態、除外設定を確認してください。</string>
 	<key>Copy something to get started</key>
@@ -488,6 +496,8 @@
 	<string>操作方法</string>
 	<key>Interface font size</key>
 	<string>インターフェイスの文字サイズ</string>
+	<key>Keep browsing, copying, and pasting until you close the panel.</key>
+	<string>パネルを閉じるまで閲覧、コピー、ペーストを続けられます。</string>
 	<key>Keep history for</key>
 	<string>履歴の保存期間</string>
 	<key>Keep original and add cards</key>
@@ -496,6 +506,8 @@
 	<string>機密項目の保存期間</string>
 	<key>Keep separators at the end of the previous part</key>
 	<string>各区切り文字を直前の部分の末尾に残す</string>
+	<key>Keep the clipboard panel open</key>
+	<string>クリップボードパネルを開いたままにする</string>
 	<key>Kenney UI Audio is provided under CC0. Open the original license for its full text.</key>
 	<string>Kenney UI AudioはCC0で提供されています。全文は原文のライセンスを参照してください。</string>
 	<key>Kenney UI Audio license</key>
@@ -686,6 +698,8 @@
 	<string>プレーンテキストでペースト</string>
 	<key>Paste as…</key>
 	<string>形式を選んでペースト…</string>
+	<key>Paste card %lld</key>
+	<string>カード %lld をペースト</string>
 	<key>Paste in order</key>
 	<string>順番にペースト</string>
 	<key>Paste next from the stack</key>
@@ -772,6 +786,8 @@
 	<string>保護モードのオプション</string>
 	<key>Purple tag</key>
 	<string>紫のタグ</string>
+	<key>Quick card actions</key>
+	<string>カードのクイック操作</string>
 	<key>Quick reference</key>
 	<string>クイックガイド</string>
 	<key>Quit WhiskyMac</key>
@@ -860,6 +876,8 @@
 	<string>リッチテキストには元の文字サイズが使われます。</string>
 	<key>Right click</key>
 	<string>右クリック</string>
+	<key>Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.</key>
+	<string>右クリックでメニューが開きます。「ウインドウを開いているとき」を選ぶと、設定画面かウェルカムガイドを開いている間だけDockアイコンが表示されます。</string>
 	<key>Right-click the menu bar icon for settings and pinned items.</key>
 	<string>メニューバーアイコンを右クリックすると、設定やピン留めした項目を開けます。</string>
 	<key>Rollover tick</key>
@@ -918,6 +936,10 @@
 	<string>すべての種類を選択</string>
 	<key>Select at least one result.</key>
 	<string>少なくとも1件の結果を選択してください。</string>
+	<key>Select clipboard card</key>
+	<string>クリップボードカードを選択</string>
+	<key>Select or hover over a card to show Copy, Paste, and Actions on its right.</key>
+	<string>カードを選択するかポインタを重ねると、右側にコピー、ペースト、操作が表示されます。</string>
 	<key>Select the card you just copied. Press %@ to copy it or %@ to paste it.</key>
 	<string>コピーしたばかりのカードを選び、コピーするには %@、ペーストするには %@ を押します。</string>
 	<key>Select the card you just copied. Press %@, then return to the text field and press ⌘V.</key>
@@ -988,6 +1010,8 @@
 	<string>Finderに表示</string>
 	<key>Show menu</key>
 	<string>メニューを表示</string>
+	<key>Show quick card actions</key>
+	<string>カードのクイック操作を表示</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>プライバシーモード中にコピー元のアプリを表示</string>
 	<key>Show statistics</key>

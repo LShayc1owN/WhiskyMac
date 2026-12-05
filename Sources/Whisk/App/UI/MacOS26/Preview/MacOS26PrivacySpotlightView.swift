@@ -89,7 +89,7 @@ struct MacOS26PrivacySpotlightView: View {
         } content: {
             ScrollView([.horizontal, .vertical], showsIndicators: false) {
                 LazyHStack(spacing: HistoryViewStateStore.cardGap) {
-                    ForEach(ids, id: \.self) { id in
+                    IndexedForEach(ids, id: \.self) { index, id in
                         VStack(spacing: 6) {
                             if let source = store.protectedSourceLabel(for: id) {
                                 Text(source)
@@ -97,9 +97,11 @@ struct MacOS26PrivacySpotlightView: View {
                                     .lineLimit(typography.usesLargeLayout ? 2 : 1)
                                     .frame(width: store.cardSide, alignment: .leading)
                                     .help(source)
+                                    .accessibilityHidden(true)
                             }
                             MacOS26SpotlightCard(
-                                store: store, id: id, revealedCardID: $revealedCardID, imageThumbnails: imageThumbnails)
+                                store: store, id: id, cardNumber: index + 1, revealedCardID: $revealedCardID,
+                                imageThumbnails: imageThumbnails)
                         }
                         .frame(height: cardHeight, alignment: .bottom)
                         .transition(.opacity)
@@ -179,8 +181,10 @@ struct MacOS26PrivacySpotlightView: View {
 private struct MacOS26SpotlightCard: View {
     @ObservedObject var store: HistoryViewStateStore
     let id: UUID
+    let cardNumber: Int
     @Binding var revealedCardID: UUID?
     @State private var point: CGPoint?
+    @State private var isHovering = false
     @State private var content: SpotlightExcerpt?
     @StateObject private var imageLoader = ImageThumbnailLoader()
     let imageThumbnails: ImageThumbnailStore
@@ -188,6 +192,11 @@ private struct MacOS26SpotlightCard: View {
     @State private var showingMenu = false
     @State private var pendingExport: CardAction?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    private var quickActionsEnabled: Bool { store.quickCardActions || switchControl }
 
     private var showsFullCard: Bool { revealedCardID == id }
     private var canReveal: Bool { store.isProtected && store.allowsSpotlight && store.panelVisible }
@@ -206,6 +215,12 @@ private struct MacOS26SpotlightCard: View {
             side: store.cardSide, content: canReveal ? content : nil, point: point,
             thumbnail: canReveal ? imageLoader.image : nil, spotlight: store.spotlight, showsFullCard: showsFullCard
         )
+        .overlay(alignment: .trailing) {
+            if quickActionsEnabled, isHovering || switchControl {
+                MacOS26ClipboardQuickActions(cardNumber: cardNumber, perform: perform)
+                    .padding(.trailing, 8)
+            }
+        }
         .contentShape(Rectangle())
         .onContinuousHover { phase in
             switch phase {
@@ -225,14 +240,8 @@ private struct MacOS26SpotlightCard: View {
             case .ended: clear()
             }
         }
-        .gesture(
-            TapGesture(count: 2).exclusively(before: TapGesture(count: 1)).onEnded { value in
-                switch value {
-                case .first: perform(store.privacyInteractions.doubleClick)
-                case .second: perform(store.privacyInteractions.singleClick)
-                }
-            }
-        )
+        .onHover { isHovering = $0 }
+        .gesture(store.privacyInteractions.cardClicks().onEnded { perform($0) })
         .background(
             MacOS26CardRightClick {
                 let action = store.privacyInteractions.rightClick
@@ -260,7 +269,11 @@ private struct MacOS26SpotlightCard: View {
                     Button(CardAction.paste.label) { perform(.paste) }
                     Button(localized("Show card"), action: revealCard).disabled(!canReveal)
                 }
-            }.padding()
+            }
+            .padding()
+            .background {
+                if reduceTransparency { Color(nsColor: .windowBackgroundColor) }
+            }
         }
         .onDisappear {
             clear(); showingMenu = false; pendingExport = nil
@@ -280,9 +293,18 @@ private struct MacOS26SpotlightCard: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(localized("Protected clipboard item"))
+        .accessibilityValue(localized("Privacy Mode is on"))
         .accessibilityAddTraits(.isButton)
-        .accessibilityHint(accessibilityActivation.label)
-        .accessibilityAction(.default) { perform(accessibilityActivation) }
+        .accessibilityHint(quickActionsEnabled ? localized("Select clipboard card") : accessibilityActivation.label)
+        .accessibilityInputLabels([Text(localized("Clipboard card \(cardNumber)"))])
+        .accessibilityRespondsToUserInteraction(true)
+        .accessibilityAction(.default) {
+            if quickActionsEnabled {
+                clear()
+            } else {
+                perform(accessibilityActivation)
+            }
+        }
         .accessibilityActions {
             Button(CardAction.menu.label) { perform(.menu) }
             Button(CardAction.copy.label) { perform(.copy) }
@@ -366,16 +388,23 @@ struct MacOS26SpotlightCardSurface: View {
     var spotlight = SpotlightPreferences()
     var showsFullCard = false
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
         RoundedRectangle(cornerRadius: 18)
-            .fill(Material.ultraThin)
-            .opacity(0.88)
+            .fill(
+                reduceTransparency
+                    ? AnyShapeStyle(Color(nsColor: .windowBackgroundColor)) : AnyShapeStyle(Material.ultraThin)
+            )
+            .opacity(reduceTransparency ? 1 : 0.88)
             .overlay {
                 if scheme == .light {
                     let shape = RoundedRectangle(cornerRadius: 18)
                     shape.fill(.white.opacity(0.72))
-                    shape.strokeBorder(.primary.opacity(0.11), lineWidth: 0.5)
+                    shape.strokeBorder(
+                        .primary.opacity(contrast == .increased ? 0.70 : 0.11),
+                        lineWidth: contrast == .increased ? 1.5 : 0.5)
                 }
             }
             .frame(width: side, height: side)
@@ -384,7 +413,7 @@ struct MacOS26SpotlightCardSurface: View {
                 ZStack {
                     Image(systemName: "lock.fill")
                         .font(.largeTitle)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(contrast == .increased ? .primary : .secondary)
                         .opacity(0.7)
                     if let content, showsFullCard || point != nil {
                         MacOS26SpotlightCanvas(

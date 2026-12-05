@@ -46,6 +46,8 @@
 	<string>检测共享工具栏需要辅助功能权限。当前已预防性遮盖内容。</string>
 	<key>Actions</key>
 	<string>操作</string>
+	<key>Actions for card %lld</key>
+	<string>卡片 %lld 的操作</string>
 	<key>Add App…</key>
 	<string>添加应用…</string>
 	<key>Add cards to the paste stack and enable its shortcut to paste them in order.</key>
@@ -210,12 +212,16 @@
 	<string>剪贴板访问权限</string>
 	<key>Clipboard appearance</key>
 	<string>剪贴板外观</string>
+	<key>Clipboard card %lld</key>
+	<string>剪贴板卡片 %lld</string>
 	<key>Clipboard cards</key>
 	<string>剪贴板卡片</string>
 	<key>Clipboard statistics</key>
 	<string>剪贴板统计</string>
 	<key>Clipboard statistics are off.</key>
 	<string>剪贴板统计已关闭。</string>
+	<key>Close clipboard panel</key>
+	<string>关闭剪贴板面板</string>
 	<key>Close the panel</key>
 	<string>关闭面板</string>
 	<key>Coastal Peat</key>
@@ -256,6 +262,8 @@
 	<string>拷贝</string>
 	<key>Copy a little text in another app, such as TextEdit. Leave the cursor where you want to paste.</key>
 	<string>在其他 App（如「文本编辑」）里拷贝一小段文字，再把光标放到想粘贴的位置。</string>
+	<key>Copy card %lld</key>
+	<string>复制卡片 %lld</string>
 	<key>Copy something new. If it doesn’t appear, check clipboard access, capture status and app exclusions.</key>
 	<string>拷贝新的内容。如果未出现，请检查剪贴板权限、记录状态和排除应用列表。</string>
 	<key>Copy something to get started</key>
@@ -490,6 +498,8 @@
 	<string>交互</string>
 	<key>Interface font size</key>
 	<string>界面字号</string>
+	<key>Keep browsing, copying, and pasting until you close the panel.</key>
+	<string>可继续浏览、复制和粘贴，直到手动关闭面板。</string>
 	<key>Keep history for</key>
 	<string>历史记录保留时间</string>
 	<key>Keep original and add cards</key>
@@ -498,6 +508,8 @@
 	<string>敏感拷贝保留时长</string>
 	<key>Keep separators at the end of the previous part</key>
 	<string>保留分隔符到上一条末尾</string>
+	<key>Keep the clipboard panel open</key>
+	<string>保持剪贴板面板打开</string>
 	<key>Kenney UI Audio is provided under CC0. Open the original license for its full text.</key>
 	<string>Kenney UI Audio 采用 CC0 许可。完整许可文本请查看原文。</string>
 	<key>Kenney UI Audio license</key>
@@ -688,6 +700,8 @@
 	<string>粘贴为纯文本</string>
 	<key>Paste as…</key>
 	<string>粘贴为…</string>
+	<key>Paste card %lld</key>
+	<string>粘贴卡片 %lld</string>
 	<key>Paste in order</key>
 	<string>按顺序粘贴</string>
 	<key>Paste next from the stack</key>
@@ -774,6 +788,8 @@
 	<string>保护模式选项</string>
 	<key>Purple tag</key>
 	<string>紫色标签</string>
+	<key>Quick card actions</key>
+	<string>卡片快捷操作</string>
 	<key>Quick reference</key>
 	<string>速查指南</string>
 	<key>Quit WhiskyMac</key>
@@ -862,6 +878,8 @@
 	<string>富文本保留原来的字号。</string>
 	<key>Right click</key>
 	<string>右键点按</string>
+	<key>Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.</key>
+	<string>右键始终打开菜单。“跟随窗口”仅在设置、欢迎等普通窗口打开时显示程序坞图标。</string>
 	<key>Right-click the menu bar icon for settings and pinned items.</key>
 	<string>右键点击菜单栏图标，即可打开设置或固定项目。</string>
 	<key>Rollover tick</key>
@@ -920,6 +938,10 @@
 	<string>全选类型</string>
 	<key>Select at least one result.</key>
 	<string>请至少选择一个结果。</string>
+	<key>Select clipboard card</key>
+	<string>选中剪贴板卡片</string>
+	<key>Select or hover over a card to show Copy, Paste, and Actions on its right.</key>
+	<string>选中或悬停在卡片上，右侧会显示复制、粘贴和操作。</string>
 	<key>Select the card you just copied. Press %@ to copy it or %@ to paste it.</key>
 	<string>选中刚拷贝的卡片，按 %@ 拷贝，或按 %@ 粘贴。</string>
 	<key>Select the card you just copied. Press %@, then return to the text field and press ⌘V.</key>
@@ -990,6 +1012,8 @@
 	<string>在访达中显示</string>
 	<key>Show menu</key>
 	<string>显示菜单</string>
+	<key>Show quick card actions</key>
+	<string>显示卡片快捷操作</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>隐私模式下显示来源应用</string>
 	<key>Show statistics</key>

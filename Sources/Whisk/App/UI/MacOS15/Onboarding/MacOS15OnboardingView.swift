@@ -586,6 +586,11 @@ struct MacOS15OnboardingView: View {
     private var basicSettings: some View {
         MacOS15OnboardingSurface {
             VStack(alignment: .leading, spacing: 10) {
+                Toggle(localized("Show quick card actions"), isOn: $general.quickCardActions)
+                detail(localized("Select or hover over a card to show Copy, Paste, and Actions on its right."))
+                Toggle(localized("Keep the clipboard panel open"), isOn: $general.keepsClipboardPanelOpen)
+                detail(localized("Keep browsing, copying, and pasting until you close the panel."))
+                Divider()
                 textSizePicker
                 Divider()
                 optionMenu(

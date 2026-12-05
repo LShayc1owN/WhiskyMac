@@ -23,7 +23,9 @@ struct MacOS26CardActionMenu: View {
     @State private var focusedID: String?
     @State private var keyboardRegistration = UUID()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.cardPopoverCoordinator) private var popoverCoordinator
     @Environment(\.cardPopoverKeyboard) private var keyboard
 
@@ -47,7 +49,9 @@ struct MacOS26CardActionMenu: View {
                         menuRow(id: "back", title: localized("Paste as…"), symbol: "chevron.left") {
                             showsTransforms = false
                         }
-                        Divider().padding(.horizontal, 7).padding(.vertical, 3)
+                        Divider()
+                            .padding(.horizontal, typography.room(7))
+                            .padding(.vertical, typography.room(3))
                         ForEach(TextTransform.allCases, id: \.rawValue) { transform in
                             menuRow(id: "transform.\(transform.rawValue)", title: transform.label, symbol: "textformat")
                             {
@@ -60,12 +64,17 @@ struct MacOS26CardActionMenu: View {
                             Text(localized("Pin, delete and stack actions apply to the newest format."))
                                 .font(typography.font(.caption)).foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
-                                .padding(.horizontal, 7).padding(.bottom, 4)
+                                .padding(.horizontal, typography.room(7))
+                                .padding(.bottom, typography.room(4))
                         }
                         IndexedForEach(
                             Self.sections(for: card, pinnedWorkspace: pinnedWorkspace), indexID: \.self
                         ) { index, section in
-                            if index > 0 { Divider().padding(.horizontal, 7).padding(.vertical, 3) }
+                            if index > 0 {
+                                Divider()
+                                    .padding(.horizontal, typography.room(7))
+                                    .padding(.vertical, typography.room(3))
+                            }
                             ForEach(section) { command in
                                 menuRow(
                                     id: command.id, title: command.title(for: card), symbol: command.symbol,
@@ -79,10 +88,19 @@ struct MacOS26CardActionMenu: View {
                         }
                     }
                 }
-                .padding(3)
+                .padding(typography.room(3))
+                .background {
+                    if reduceTransparency {
+                        Color(nsColor: .windowBackgroundColor)
+                    }
+                }
             }
             .frame(width: min(typography.room(304), (NSScreen.main?.visibleFrame.width ?? 720) - 32))
-            .frame(maxHeight: min(520, (NSScreen.main?.visibleFrame.height ?? 700) - 70))
+            .frame(
+                maxHeight: min(
+                    typography.room(520),
+                    (NSScreen.main?.visibleFrame.height ?? 700) - typography.room(70))
+            )
             .onMoveCommand { direction in
                 guard let current = focusedID.flatMap({ visibleIDs.firstIndex(of: $0) }) else {
                     focusedID = visibleIDs.first
@@ -119,7 +137,7 @@ struct MacOS26CardActionMenu: View {
         destructive: Bool = false, accessory: String? = nil, action: @escaping () -> Void
     ) -> some View {
         let destructiveColor = scheme == .light ? Color.macOS26ReadableAccent(in: scheme, color: .systemRed) : .red
-        return HStack(alignment: .center, spacing: 8) {
+        return HStack(alignment: .center, spacing: typography.room(8)) {
             Image(systemName: symbol)
                 .font(typography.font(size: 14))
                 .frame(width: typography.room(18), alignment: .center)
@@ -143,14 +161,21 @@ struct MacOS26CardActionMenu: View {
                     .foregroundStyle(.secondary).accessibilityHidden(true)
             }
         }
-        .frame(minHeight: 30)
-        .padding(.horizontal, 6)
-        .padding(.vertical, 1)
+        .frame(minHeight: typography.room(30))
+        .padding(.horizontal, typography.room(6))
+        .padding(.vertical, typography.room(1))
         .frame(maxWidth: .infinity)
         .background(
             focusedID == id ? Color.accentColor.opacity(0.16) : Color.clear,
             in: RoundedRectangle(cornerRadius: 7, style: .continuous)
         )
+        .overlay {
+            if focusedID == id, contrast == .increased {
+                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                    .strokeBorder(.primary, lineWidth: 2)
+                    .allowsHitTesting(false)
+            }
+        }
         .contentShape(Rectangle())
         .beButton(action)
         .buttonStyle(.plain)

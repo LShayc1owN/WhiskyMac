@@ -17,6 +17,7 @@ struct MacOS15HistoryPanelView: View {
     @FocusState private var searchFocused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
 
     private var accent: Color { .macOS15ReadableAccent(in: scheme) }
 
@@ -68,6 +69,13 @@ struct MacOS15HistoryPanelView: View {
                 .padding(.leading, 20)
                 .padding(.top, 15)
                 .allowsHitTesting(false)
+        }
+        .overlay(alignment: .topTrailing) {
+            if store.quickCardActions || store.keepsClipboardPanelOpen || switchControl {
+                MacOS15CloseClipboardPanelButton(close: store.closePanel)
+                    .padding(.trailing, 16)
+                    .padding(.top, 10)
+            }
         }
         .tint(accent)
         .environment(\.cardPopoverCoordinator, popoverCoordinator)
@@ -168,15 +176,20 @@ struct MacOS15HistoryPanelView: View {
             MacOS15ClipboardSearchIcon()
             Group {
                 if store.vimEnabled && !store.searchActive {
-                    // NORMAL mode leaves the persisted query readable while the field is inactive.
-                    Text(
-                        searchText.isEmpty
-                            ? String(format: localized("Press %@ to search"), store.vimSearchKey)
-                            : searchText
-                    )
-                    .foregroundStyle(.secondary)
-                    .lineLimit(searchText.isEmpty ? nil : 1)
-                    .fixedSize(horizontal: false, vertical: true)
+                    Button {
+                        store.setSearchActive(true)
+                    } label: {
+                        Text(
+                            searchText.isEmpty
+                                ? String(format: localized("Press %@ to search"), store.vimSearchKey)
+                                : searchText
+                        )
+                        .foregroundStyle(.secondary)
+                        .lineLimit(searchText.isEmpty ? nil : 1)
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(localized("Search clipboard history"))
                     .macOS15LinkPointer()
                 } else {
                     TextField(
@@ -221,17 +234,8 @@ struct MacOS15HistoryPanelView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .modifier(MacOS15ClipboardSearchSurface())
+        .modifier(MacOS15ClipboardSearchSurface(isExpanded: searchExpanded))
         .accessibilityIdentifier("clipboard-search")
-        // The capsule lights up as it stretches: a crisp macOS15Matcha rim, the
-        // same language as the cards' selection ring. Plain opacity (not
-        // if/else) so the outer animation carries the fade.
-        .overlay {
-            Capsule()
-                .strokeBorder(accent.opacity(0.9), lineWidth: 1)
-                .opacity(searchExpanded ? 1 : 0)
-                .allowsHitTesting(false)
-        }
         .contentShape(Capsule())
         .onTapGesture {
             if store.vimEnabled, !store.searchActive {
@@ -325,9 +329,34 @@ struct MacOS15HistoryPanelView: View {
 }
 
 struct MacOS15ClipboardSearchSurface: ViewModifier {
-    func body(content: Content) -> some View {
-        content.background(MacOS15ClipboardSearchBackground())
+    var isExpanded = false
+    @Environment(\.colorScheme) private var scheme
+    @SettingsAccessibility private var accessibility
 
+    func body(content: Content) -> some View {
+        content
+            .background {
+                Capsule()
+                    .fill(Color.macOS15Matcha.opacity(scheme == .light ? 0.23 : 0.30))
+                    .background {
+                        if accessibility.reduceTransparency {
+                            Capsule().fill(Color(nsColor: .windowBackgroundColor))
+                        }
+                    }
+                    .allowsHitTesting(false)
+            }
+            .overlay {
+                Capsule()
+                    .strokeBorder(outline, lineWidth: accessibility.increasedContrast && isExpanded ? 2 : 1)
+                    .opacity(isExpanded || accessibility.increasedContrast ? 1 : 0)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+    }
+
+    private var outline: Color {
+        if accessibility.increasedContrast { return .primary.opacity(isExpanded ? 1 : 0.70) }
+        return .macOS15ReadableAccent(in: scheme).opacity(0.9)
     }
 }
 
@@ -336,22 +365,6 @@ struct MacOS15ClipboardSearchIcon: View {
         Image(systemName: "magnifyingglass")
             .foregroundStyle(Color.secondary)
             .accessibilityHidden(true)
-    }
-}
-
-private struct MacOS15ClipboardSearchBackground: View {
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-
-    var body: some View {
-        Capsule()
-            .fill(Color.macOS15Matcha.opacity(scheme == .light ? 0.23 : 0.30))
-            .background {
-                if reduceTransparency {
-                    Capsule().fill(Color(nsColor: .windowBackgroundColor))
-                }
-            }
-            .allowsHitTesting(false)
     }
 }
 

@@ -16,24 +16,33 @@ struct MacOS26ClipboardMaterialSurface<Surface: InsettableShape>: View {
     var castsCompactShadowInDarkMode = false
     @Environment(\.colorScheme) private var scheme
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
-        MacOS26NativeMaterialBackground(material: material, cornerRadius: cornerRadius)
-            .overlay {
-                if scheme == .light {
-                    shape.fill(.white.opacity(cornerRadius == nil ? 0.62 : 0.72))
-                }
-                shape.fill(tint)
-                if scheme == .light, cornerRadius != nil {
-                    shape.strokeBorder(.primary.opacity(contrast == .increased ? 0.24 : 0.11), lineWidth: 0.5)
-                }
+        Group {
+            if reduceTransparency {
+                Color(nsColor: .windowBackgroundColor)
+            } else {
+                MacOS26NativeMaterialBackground(material: material, cornerRadius: cornerRadius)
             }
-            .background {
-                if cornerRadius == nil, scheme == .light || castsCompactShadowInDarkMode {
-                    Color.clear.macOS26ClipboardShadow(in: shape, compact: true)
-                }
+        }
+        .overlay {
+            if scheme == .light {
+                shape.fill(.white.opacity(cornerRadius == nil ? 0.62 : 0.72))
             }
-            .allowsHitTesting(false)
+            shape.fill(tint)
+            if scheme == .light, cornerRadius != nil {
+                shape.strokeBorder(
+                    .primary.opacity(contrast == .increased ? 0.70 : 0.11),
+                    lineWidth: contrast == .increased ? 1.5 : 0.5)
+            }
+        }
+        .background {
+            if cornerRadius == nil, scheme == .light || castsCompactShadowInDarkMode {
+                Color.clear.macOS26ClipboardShadow(in: shape, compact: true)
+            }
+        }
+        .allowsHitTesting(false)
     }
 }
 

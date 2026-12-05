@@ -85,7 +85,7 @@ struct MacOS15SettingsView: View {
             privacyHover: general.privacyInteractions.hover == .preview,
             automaticProtection: privacy.automaticEnabled, vimEnabled: general.vimNavigation,
             showsDeveloperTools: developerMode.showsTools,
-            recognizesSecrets: general.secretRecognition.enabled,
+            recognizesSecrets: general.secretRecognition.enabled, showsQuickCardActions: true,
             statisticsClickMode: appearance.statisticsStatusClick.enabled)
     }
 
@@ -680,10 +680,6 @@ struct MacOS15SettingsView: View {
             switch selectedSectionID {
             case .screenSharingProtection: screenSharingProtectionSection
             case .sensitiveAccess: sensitiveAccessSection
-            case .clipboardStatistics:
-                if let statistics {
-                    MacOS15ClipboardStatisticsSettings(store: statistics, openStatistics: showStatistics)
-                }
             case .secretRecognition: secretRecognitionSection
             case .network: networkSection
             default: EmptyView()
@@ -1003,31 +999,12 @@ struct MacOS15SettingsView: View {
                 ))
         }
         Section {
-            Toggle(localized("Statistics click mode"), isOn: $appearance.statisticsStatusClick.enabled)
-                .macOS15SettingsSearchAnchor("statisticsStatusMode")
-            if appearance.statisticsStatusClick.enabled {
-                MacOS15SettingsPicker(
-                    localized("Click to open the menu"), selection: $appearance.statisticsStatusClick.menuButton,
-                    display: \.label
-                ) {
-                    ForEach(StatisticsStatusClick.MenuButton.allCases) { option in Text(option.label).tag(option) }
-                }
-                .macOS15SettingsSearchAnchor("statisticsMenuButton")
-                MacOS15SettingsPicker(
-                    localized("Other mouse button"), selection: $appearance.statisticsStatusClick.otherButton,
-                    display: \.label
-                ) {
-                    ForEach(StatisticsStatusClick.OtherButton.allCases) { option in Text(option.label).tag(option) }
-                }
-                .macOS15SettingsSearchAnchor("statisticsOtherButton")
-            } else {
-                MacOS15SettingsPicker(
-                    localized("Menu bar icon click"), selection: $appearance.statusClick, display: \.label
-                ) {
-                    ForEach(StatusClickAction.allCases) { option in Text(option.label).tag(option) }
-                }
-                .macOS15SettingsSearchAnchor("statusClick")
+            MacOS15SettingsPicker(
+                localized("Menu bar icon click"), selection: $appearance.statusClick, display: \.label
+            ) {
+                ForEach(StatusClickAction.allCases) { option in Text(option.label).tag(option) }
             }
+            .macOS15SettingsSearchAnchor("statusClick")
             MacOS15SettingsPicker(localized("Dock icon"), selection: $appearance.dockIcon, display: \.label) {
                 ForEach(DockIconMode.allCases) { option in Text(option.label).tag(option) }
             }
@@ -1035,7 +1012,10 @@ struct MacOS15SettingsView: View {
         } header: {
             Text(localized("Menu bar and Dock"))
         } footer: {
-            Text(localized("Follow windows shows the Dock icon while an app window is open."))
+            Text(
+                localized(
+                    "Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only."
+                ))
         }
         Section {
             MacOS15SettingsPicker(localized("Language"), selection: $appearance.language, display: \.label) {
@@ -1048,6 +1028,16 @@ struct MacOS15SettingsView: View {
     }
 
     @ViewBuilder private var interactionSection: some View {
+        Section {
+            Toggle(localized("Show quick card actions"), isOn: $general.quickCardActions)
+                .macOS15SettingsSearchAnchor("quickCardActions")
+            Toggle(localized("Keep the clipboard panel open"), isOn: $general.keepsClipboardPanelOpen)
+                .macOS15SettingsSearchAnchor("keepsClipboardPanelOpen")
+        } header: {
+            Text(localized("Quick card actions"))
+        } footer: {
+            Text(localized("Select or hover over a card to show Copy, Paste, and Actions on its right."))
+        }
         Section {
             MacOS15SettingsPicker(localized("Filter trigger"), selection: $general.appFilterTrigger, display: \.label) {
                 ForEach(AppFilterTrigger.allCases) { trigger in Text(trigger.label).tag(trigger) }

@@ -31,6 +31,7 @@ struct MacOS15CardActionPopover<Content: View>: NSViewRepresentable {
     @Binding var isPresented: Bool
     @ViewBuilder var content: () -> Content
     @Environment(\.self) private var environment
+    @SettingsAccessibility private var accessibility
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -53,7 +54,15 @@ struct MacOS15CardActionPopover<Content: View>: NSViewRepresentable {
         var contentEnvironment = environment
         contentEnvironment.cardPopoverCoordinator = coordinator.ordering
         contentEnvironment.cardPopoverKeyboard = coordinator.keyboard
-        coordinator.content = AnyView(content().environment(\.self, contentEnvironment))
+        let reduceTransparency = accessibility.reduceTransparency
+        coordinator.content = AnyView(
+            content()
+                .background {
+                    if reduceTransparency {
+                        Color(nsColor: .windowBackgroundColor)
+                    }
+                }
+                .environment(\.self, contentEnvironment))
         coordinator.reduceMotion = environment.accessibilityReduceMotion
         coordinator.scheduleUpdate()
     }

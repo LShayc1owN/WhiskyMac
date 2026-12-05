@@ -28,7 +28,7 @@ struct MacOS15HistoryCardRail: View {
                 ) { entry in
                     switch entry {
                     case .card(let index, _):
-                        card(store.state.cards[index])
+                        card(store.state.cards[index], number: index + 1)
                             .transition(.opacity)
                     case .gap(let range):
                         gap(range)
@@ -99,13 +99,13 @@ struct MacOS15HistoryCardRail: View {
             .accessibilityHidden(true)
     }
 
-    @ViewBuilder private func card(_ card: CardViewState) -> some View {
+    @ViewBuilder private func card(_ card: CardViewState, number: Int) -> some View {
         let canExport = { !store.isProtected && store.state.cards.contains { $0.id == card.id } }
         MacOS15ItemCardView(
             card: card, actions: actions, keyBindings: keyBindings,
             showsSelection: !store.cursorOnSearch, side: store.cardSide, interactions: store.interactions,
             isPanelVisible: store.panelVisible, hoverEnabled: !store.cardMenuOpen && !store.pinMetadataEditing,
-            canExport: canExport,
+            cardNumber: number, quickActionsEnabled: store.quickCardActions, canExport: canExport,
             onInteraction: { action in store.interact(card, action: action, actions: actions) },
             onHoverPreview: { store.hoverPreview(card, actions: actions) },
             onHoverChanged: { inside in store.cardHoverChanged(card.id, inside: inside) }

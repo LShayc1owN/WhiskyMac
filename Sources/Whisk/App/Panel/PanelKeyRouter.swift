@@ -62,7 +62,8 @@ final class PanelKeyRouter {
             if handleHistoryVisibility(event) { return true }
             // Native filter buttons may navigate/activate; never run card commands.
             if stateStore.privacyAllowsFiltering || stateStore.privacyAllowsAppFiltering
-                || stateStore.privacyAllowsHandoffFiltering,
+                || stateStore.privacyAllowsHandoffFiltering || stateStore.quickCardActions
+                || NSWorkspace.shared.isSwitchControlEnabled,
                 event.modifierFlags.intersection([.command, .option, .control]).isEmpty,
                 [kVK_Tab, kVK_Space, kVK_Return, kVK_ANSI_KeypadEnter].contains(Int(event.keyCode))
             {

@@ -14,7 +14,10 @@ import Foundation
 enum PasteSimulator {
     private static var didPromptForAccess = false
 
-    static func paste(to target: NSRunningApplication? = nil, allowed: @escaping () -> Bool = { true }) {
+    static func paste(
+        to target: NSRunningApplication? = nil, directlyToTarget: Bool = false,
+        allowed: @escaping () -> Bool = { true }
+    ) {
         guard allowed(), trusted() else { return }
         if let target {
             guard !target.isTerminated else { return }
@@ -28,7 +31,7 @@ enum PasteSimulator {
             guard NSWorkspace.shared.frontmostApplication?.bundleIdentifier != AppIdentity.bundleIdentifier else {
                 return
             }
-            postCommandV()
+            postCommandV(to: directlyToTarget ? target?.processIdentifier : nil)
         }
     }
 
@@ -42,7 +45,7 @@ enum PasteSimulator {
         return AXIsProcessTrustedWithOptions(options)
     }
 
-    private static func postCommandV() {
+    private static func postCommandV(to processID: pid_t?) {
         let keyCode = CGKeyCode(KeyboardLayout.keyCode(for: "v", orANSI: kVK_ANSI_V))
         let source = CGEventSource(stateID: .combinedSessionState)
         // Right after the global pop shortcut the user is still holding
@@ -59,7 +62,13 @@ enum PasteSimulator {
         let keyUp = CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: false)
         keyDown?.flags = .maskCommand
         keyUp?.flags = .maskCommand
-        keyDown?.post(tap: .cgAnnotatedSessionEventTap)
-        keyUp?.post(tap: .cgAnnotatedSessionEventTap)
+        if let processID {
+            // The floating panel can still be key while the destination app is frontmost.
+            keyDown?.postToPid(processID)
+            keyUp?.postToPid(processID)
+        } else {
+            keyDown?.post(tap: .cgAnnotatedSessionEventTap)
+            keyUp?.post(tap: .cgAnnotatedSessionEventTap)
+        }
     }
 }

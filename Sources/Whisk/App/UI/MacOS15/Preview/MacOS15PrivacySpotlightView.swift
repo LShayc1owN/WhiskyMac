@@ -17,6 +17,7 @@ struct MacOS15PrivacySpotlightView: View {
     @State private var scrolling = CardRailScrollState()
     @State private var position = ScrollPosition()
     @State private var revealedCardID: UUID?
+    @State private var selectedCardID: UUID?
     @State private var hasRevealedContent = false
     @StateObject private var imageThumbnails = ImageThumbnailStore(byteLimit: 0)
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -88,7 +89,7 @@ struct MacOS15PrivacySpotlightView: View {
         } content: {
             ScrollView([.horizontal, .vertical], showsIndicators: false) {
                 LazyHStack(spacing: HistoryViewStateStore.cardGap) {
-                    ForEach(ids, id: \.self) { id in
+                    IndexedForEach(ids, id: \.self) { index, id in
                         VStack(spacing: 6) {
                             if let source = store.protectedSourceLabel(for: id) {
                                 Text(source)
@@ -98,7 +99,8 @@ struct MacOS15PrivacySpotlightView: View {
                                     .help(source)
                             }
                             MacOS15SpotlightCard(
-                                store: store, id: id, revealedCardID: $revealedCardID, imageThumbnails: imageThumbnails)
+                                store: store, id: id, cardNumber: index + 1, selectedCardID: $selectedCardID,
+                                revealedCardID: $revealedCardID, imageThumbnails: imageThumbnails)
                         }
                         .frame(height: cardHeight, alignment: .bottom)
                         .transition(.opacity)
@@ -177,7 +179,13 @@ struct MacOS15PrivacySpotlightView: View {
 private struct MacOS15SpotlightCard: View {
     @ObservedObject var store: HistoryViewStateStore
     let id: UUID
+    let cardNumber: Int
+    @Binding var selectedCardID: UUID?
     @Binding var revealedCardID: UUID?
+    @State private var isHovering = false
+    @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
+
+    private var quickActionsEnabled: Bool { store.quickCardActions || switchControl }
     @State private var point: CGPoint?
     @State private var content: SpotlightExcerpt?
     @StateObject private var imageLoader = ImageThumbnailLoader()
@@ -200,6 +208,18 @@ private struct MacOS15SpotlightCard: View {
     }
 
     var body: some View {
+        cardBody
+            .overlay(alignment: .trailing) {
+                if quickActionsEnabled, isHovering || selectedCardID == id || switchControl {
+                    MacOS15ClipboardQuickActions(cardNumber: cardNumber, perform: perform)
+                        .padding(.trailing, 8)
+                }
+            }
+            .onHover { isHovering = $0 }
+            .accessibilityElement(children: .contain)
+    }
+
+    private var cardBody: some View {
         MacOS15SpotlightCardSurface(
             side: store.cardSide, content: canReveal ? content : nil, point: point,
             thumbnail: canReveal ? imageLoader.image : nil, spotlight: store.spotlight, showsFullCard: showsFullCard
@@ -238,10 +258,12 @@ private struct MacOS15SpotlightCard: View {
             }
         )
         .overlay(alignment: .topTrailing) {
-            Image(systemName: "ellipsis")
-                .padding(10)
-                .beButton { perform(.menu) }
-                .buttonStyle(.plain).accessibilityLabel(localized("Actions"))
+            if !quickActionsEnabled {
+                Image(systemName: "ellipsis")
+                    .padding(10)
+                    .beButton { perform(.menu) }
+                    .buttonStyle(.plain).accessibilityLabel(localized("Actions"))
+            }
         }
         .macOS15CardActionPopover(isPresented: $showingMenu) {
             VStack(alignment: .leading, spacing: 10) {
@@ -279,8 +301,18 @@ private struct MacOS15SpotlightCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(localized("Protected clipboard item"))
         .accessibilityAddTraits(.isButton)
-        .accessibilityHint(accessibilityActivation.label)
-        .accessibilityAction(.default) { perform(accessibilityActivation) }
+        .accessibilityHint(quickActionsEnabled ? localized("Select clipboard card") : accessibilityActivation.label)
+        .accessibilityInputLabels([Text(localized("Clipboard card \(cardNumber)"))])
+        .accessibilityRespondsToUserInteraction(true)
+        .accessibilityAction(.default) {
+            if quickActionsEnabled {
+                guard store.isProtected, store.panelVisible, store.containsProtectedCard(id) else { return }
+                clear()
+                selectedCardID = id
+            } else {
+                perform(accessibilityActivation)
+            }
+        }
         .accessibilityActions {
             Button(CardAction.menu.label) { perform(.menu) }
             Button(CardAction.copy.label) { perform(.copy) }
@@ -362,38 +394,47 @@ struct MacOS15SpotlightCardSurface: View {
     var spotlight = SpotlightPreferences()
     var showsFullCard = false
     @Environment(\.colorScheme) private var scheme
+    @SettingsAccessibility private var accessibility
 
     var body: some View {
-        RoundedRectangle(cornerRadius: 18)
-            .fill(Material.ultraThin)
-            .opacity(0.88)
-            .overlay {
-                if scheme == .light {
-                    let shape = RoundedRectangle(cornerRadius: 18)
-                    shape.fill(.white.opacity(0.72))
-                    shape.strokeBorder(.primary.opacity(0.11), lineWidth: 0.5)
+        let shape = RoundedRectangle(cornerRadius: 18)
+        Group {
+            if accessibility.reduceTransparency {
+                shape.fill(Color(nsColor: .windowBackgroundColor))
+            } else {
+                shape.fill(Material.ultraThin).opacity(0.88)
+            }
+        }
+        .overlay {
+            if !accessibility.reduceTransparency, scheme == .light {
+                shape.fill(.white.opacity(0.72))
+            }
+            if accessibility.increasedContrast {
+                shape.strokeBorder(.primary.opacity(0.70), lineWidth: 1)
+            } else if scheme == .light {
+                shape.strokeBorder(.primary.opacity(0.11), lineWidth: 0.5)
+            }
+        }
+        .frame(width: side, height: side)
+        .macOS15ClipboardShadow(in: RoundedRectangle(cornerRadius: 18))
+        .overlay {
+            ZStack {
+                Image(systemName: "lock.fill")
+                    .font(.largeTitle)
+                    .foregroundStyle(accessibility.increasedContrast ? Color.primary : .secondary)
+                    .opacity(accessibility.increasedContrast ? 1 : 0.7)
+                if let content, showsFullCard || point != nil {
+                    MacOS15SpotlightCanvas(
+                        content: content, point: showsFullCard ? nil : point, thumbnail: thumbnail,
+                        spotlight: spotlight
+                    )
+                    .transition(.opacity)
+                    .allowsHitTesting(false)
+                    .preference(key: MacOS15SpotlightContentVisible.self, value: true)
                 }
             }
-            .frame(width: side, height: side)
-            .macOS15ClipboardShadow(in: RoundedRectangle(cornerRadius: 18))
-            .overlay {
-                ZStack {
-                    Image(systemName: "lock.fill")
-                        .font(.largeTitle)
-                        .foregroundStyle(.secondary)
-                        .opacity(0.7)
-                    if let content, showsFullCard || point != nil {
-                        MacOS15SpotlightCanvas(
-                            content: content, point: showsFullCard ? nil : point, thumbnail: thumbnail,
-                            spotlight: spotlight
-                        )
-                        .transition(.opacity)
-                        .allowsHitTesting(false)
-                        .preference(key: MacOS15SpotlightContentVisible.self, value: true)
-                    }
-                }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 18))
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 18))
 
     }
 }

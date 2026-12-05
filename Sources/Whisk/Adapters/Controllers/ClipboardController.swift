@@ -500,13 +500,29 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
     }
 
     @discardableResult
-    func select(_ id: UUID, plain: Bool = false, forPaste: Bool = false) -> Bool {
+    func select(
+        _ id: UUID, plain: Bool = false, forPaste: Bool = false, onCommitted: () -> Void = {}
+    ) -> Bool {
         guard let item = item(for: id) else { return false }
         if item.splitGroup != nil {
             requestGroupSelection(id, plain, forPaste)
             return false
         }
-        return mutate { try selectItem(id, in: $0, plain: plain, forPaste: forPaste) }
+        let previous = history
+        do {
+            history = try selectItem(id, in: history, plain: plain, forPaste: forPaste)
+        } catch {
+            logger.log(.historyMutationFailed)
+            return false
+        }
+        let changed = history != previous
+        onCommitted()
+        if changed {
+            presenter.prune(keeping: Set(history.items.map(\.id)))
+            nextExpiry = .distantPast
+            refresh()
+        }
+        return true
     }
 
     func assessSplit(_ request: SplitSaveRequest) throws -> SplitSaveAssessment {
@@ -716,9 +732,11 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
     /// Puts the highlighted card back on the pasteboard; the first visible
     /// card counts as highlighted until the selection is stepped.
     @discardableResult
-    func activateSelected(plain: Bool = false, forPaste: Bool = false) -> Bool {
+    func activateSelected(
+        plain: Bool = false, forPaste: Bool = false, onCommitted: () -> Void = {}
+    ) -> Bool {
         guard let id = selectedID ?? visibleIDs.first else { return false }
-        return select(id, plain: plain, forPaste: forPaste)
+        return select(id, plain: plain, forPaste: forPaste, onCommitted: onCommitted)
     }
 
     /// Queues the highlighted card, or removes it when already queued; the
