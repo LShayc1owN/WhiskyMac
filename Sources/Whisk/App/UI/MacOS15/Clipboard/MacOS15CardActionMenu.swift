@@ -23,6 +23,7 @@ struct MacOS15CardActionMenu: View {
     @State private var keyboardRegistration = UUID()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
+    @SettingsAccessibility private var accessibility
     @Environment(\.cardPopoverCoordinator) private var popoverCoordinator
     @Environment(\.cardPopoverKeyboard) private var keyboard
 
@@ -128,29 +129,34 @@ struct MacOS15CardActionMenu: View {
         id: String, title: String, symbol: String, shortcut: String? = nil,
         destructive: Bool = false, accessory: String? = nil, action: @escaping () -> Void
     ) -> some View {
-        let destructiveColor = scheme == .light ? Color.macOS15ReadableAccent(in: scheme, color: .systemRed) : .red
+        let destructiveColor =
+            scheme == .light ? Color.macOS15ReadableAccent(in: scheme, color: .systemRed) : .red
+        let primary: Color = destructive && !accessibility.increasedContrast ? destructiveColor : .primary
+        let secondary: Color = accessibility.increasedContrast ? .primary : .secondary
         return HStack(alignment: .center, spacing: typography.room(8)) {
             Image(systemName: symbol)
                 .font(typography.font(size: 14))
                 .frame(width: typography.room(18), alignment: .center)
-                .foregroundStyle(destructive ? destructiveColor : .secondary)
+                .foregroundStyle(destructive ? primary : secondary)
                 .accessibilityHidden(true)
             Text(title)
-                .font(typography.font(size: 13))
+                .font(
+                    typography.font(size: 13, weight: destructive && accessibility.increasedContrast ? .semibold : nil)
+                )
                 .fixedSize(horizontal: false, vertical: true)
                 .multilineTextAlignment(.leading)
-                .foregroundStyle(destructive ? destructiveColor : .primary)
+                .foregroundStyle(primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let shortcut {
                 Text(shortcut)
                     .font(typography.font(size: 12).monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(secondary)
                     .fixedSize()
                     .accessibilityHidden(true)
             }
             if let accessory {
                 Image(systemName: accessory).font(typography.font(size: 10, weight: .semibold))
-                    .foregroundStyle(.secondary).accessibilityHidden(true)
+                    .foregroundStyle(secondary).accessibilityHidden(true)
             }
         }
         .frame(minHeight: typography.room(30))
@@ -158,9 +164,18 @@ struct MacOS15CardActionMenu: View {
         .padding(.vertical, typography.room(1))
         .frame(maxWidth: .infinity)
         .background(
-            focusedID == id ? Color.accentColor.opacity(0.16) : Color.clear,
+            focusedID == id
+                ? (accessibility.increasedContrast ? Color.primary.opacity(0.12) : Color.accentColor.opacity(0.16))
+                : Color.clear,
             in: RoundedRectangle(cornerRadius: 7, style: .continuous)
         )
+        .overlay {
+            if accessibility.increasedContrast, focusedID == id {
+                RoundedRectangle(cornerRadius: 7).strokeBorder(.primary, lineWidth: 2)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
         .contentShape(Rectangle())
         .beButton(action)
         .buttonStyle(.plain)

@@ -27,6 +27,7 @@ struct SettingsSearchContext: Equatable {
     var showsDeveloperTools = AppBuildInfo.current.channel == .debug
     var showsPinnedWindowLayout = true
     var recognizesSecrets = true
+    var showsQuickCardActions = false
 }
 
 struct SettingsSearchEntry: Identifiable {
@@ -180,6 +181,10 @@ struct SettingsSearchIndex {
         add(
             "clearHistory", .clearHistory, settingsSearchText("Clear Unpinned Items"),
             keywords: settingsSearchText("clear history delete history empty history"))
+        if context.showsQuickCardActions {
+            add("quickCardActions", .normalInteractions, settingsSearchText("Show quick card actions"))
+            add("keepsClipboardPanelOpen", .normalInteractions, settingsSearchText("Keep the clipboard panel open"))
+        }
         add("filterTrigger", .filters, settingsSearchText("Filter trigger"))
         for (section, prefix, enabled) in [
             (SettingsSectionID.normalInteractions, "normal", context.normalHover),

@@ -124,6 +124,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         stateStore.setPrivacy(privacy.isProtected)
         stateStore.setSpotlightAllowed(privacy.allowsSpotlight)
         stateStore.spotlight = privacy.spotlight
+        stateStore.quickCardActions = generalSettings.quickCardActions
+        stateStore.keepsClipboardPanelOpen = generalSettings.keepsClipboardPanelOpen
         stateStore.interactions = generalSettings.interactions
         stateStore.privacyInteractions = generalSettings.privacyInteractions
         stateStore.appFilterTrigger = generalSettings.appFilterTrigger
@@ -236,7 +238,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 },
                 beginEditing: { stateStore.beginEditing($0) },
                 openPasteboardSettings: { [weak self] in self?.openPasteboardSettings() }
-            )
+            ),
+            keepOpenAfterClipboardAction: { [weak self] in self?.panelController?.keepsOpenAfterClipboardAction == true
+            }
         )
         stateStore.protectedExport = { [weak self, weak clipboard] id, action in
             guard self?.privacy.isProtected == true else { return }
@@ -287,7 +291,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 })
             session.completed = { [weak self, weak stateStore] in
                 stateStore?.closeSplitSessions()
-                self?.panelController?.hide()
+                if self?.panelController?.keepsOpenAfterClipboardAction != true { self?.panelController?.hide() }
                 if paste { self?.panelController?.pasteToPreviousApplication() }
             }
             stateStore.splitGroupSession = session
@@ -423,6 +427,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 LinkPreviewStore.shared.setEnabled(self.generalSettings.linkPreviews)
                 self.applyClipboardSizing()
                 if let state = self.stateStore {
+                    if state.quickCardActions != self.generalSettings.quickCardActions {
+                        state.quickCardActions = self.generalSettings.quickCardActions
+                    }
+                    if state.keepsClipboardPanelOpen != self.generalSettings.keepsClipboardPanelOpen {
+                        state.keepsClipboardPanelOpen = self.generalSettings.keepsClipboardPanelOpen
+                    }
                     if state.interactions != self.generalSettings.interactions {
                         state.interactions = self.generalSettings.interactions
                     }

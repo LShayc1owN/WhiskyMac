@@ -46,6 +46,8 @@
 	<string>La détection du partage nécessite l’autorisation d’accessibilité. Le contenu est masqué par précaution.</string>
 	<key>Actions</key>
 	<string>Actions</string>
+	<key>Actions for card %lld</key>
+	<string>Actions de la carte %lld</string>
 	<key>Add App…</key>
 	<string>Ajouter une app…</string>
 	<key>Add cards to the paste stack and enable its shortcut to paste them in order.</key>
@@ -200,8 +202,12 @@
 	<string>Accès au presse-papiers</string>
 	<key>Clipboard appearance</key>
 	<string>Apparence du presse-papiers</string>
+	<key>Clipboard card %lld</key>
+	<string>Carte %lld du presse-papiers</string>
 	<key>Clipboard cards</key>
 	<string>Cartes du presse-papiers</string>
+	<key>Close clipboard panel</key>
+	<string>Fermer le panneau du presse-papiers</string>
 	<key>Close the panel</key>
 	<string>Fermer le panneau</string>
 	<key>Coastal Peat</key>
@@ -240,6 +246,8 @@
 	<string>Copier</string>
 	<key>Copy a little text in another app, such as TextEdit. Leave the cursor where you want to paste.</key>
 	<string>Copiez un peu de texte dans une autre app, comme TextEdit. Placez le curseur à l’endroit où vous voulez coller le texte.</string>
+	<key>Copy card %lld</key>
+	<string>Copier la carte %lld</string>
 	<key>Copy something new. If it doesn’t appear, check clipboard access, capture status and app exclusions.</key>
 	<string>Copiez du nouveau contenu. S’il n’apparaît pas, vérifiez l’accès au presse-papiers, la capture et les apps exclues.</string>
 	<key>Copy something to get started</key>
@@ -472,6 +480,8 @@
 	<string>Interactions</string>
 	<key>Interface font size</key>
 	<string>Taille du texte de l’interface</string>
+	<key>Keep browsing, copying, and pasting until you close the panel.</key>
+	<string>Continuez à parcourir, copier et coller jusqu’à la fermeture du panneau.</string>
 	<key>Keep history for</key>
 	<string>Conserver l’historique pendant</string>
 	<key>Keep original and add cards</key>
@@ -480,6 +490,8 @@
 	<string>Conserver les éléments sensibles pendant</string>
 	<key>Keep separators at the end of the previous part</key>
 	<string>Garder les séparateurs à la fin de la partie précédente</string>
+	<key>Keep the clipboard panel open</key>
+	<string>Garder le panneau du presse-papiers ouvert</string>
 	<key>Kenney UI Audio is provided under CC0. Open the original license for its full text.</key>
 	<string>Kenney UI Audio est fourni sous CC0. Consultez la licence originale pour lire le texte intégral.</string>
 	<key>Kenney UI Audio license</key>
@@ -656,6 +668,8 @@
 	<string>Coller en texte brut</string>
 	<key>Paste as…</key>
 	<string>Coller en…</string>
+	<key>Paste card %lld</key>
+	<string>Coller la carte %lld</string>
 	<key>Paste in order</key>
 	<string>Coller dans l’ordre</string>
 	<key>Paste next from the stack</key>
@@ -742,6 +756,8 @@
 	<string>Options du mode de protection</string>
 	<key>Purple tag</key>
 	<string>Étiquette violette</string>
+	<key>Quick card actions</key>
+	<string>Actions rapides des cartes</string>
 	<key>Quick reference</key>
 	<string>Aide-mémoire</string>
 	<key>Quit WhiskyMac</key>
@@ -886,6 +902,10 @@
 	<string>Tout sélectionner</string>
 	<key>Select at least one result.</key>
 	<string>Sélectionnez au moins un résultat.</string>
+	<key>Select clipboard card</key>
+	<string>Sélectionner la carte du presse-papiers</string>
+	<key>Select or hover over a card to show Copy, Paste, and Actions on its right.</key>
+	<string>Sélectionnez ou survolez une carte pour afficher Copier, Coller et Actions à sa droite.</string>
 	<key>Select the card you just copied. Press %@ to copy it or %@ to paste it.</key>
 	<string>Sélectionnez la carte que vous venez de copier. Appuyez sur %@ pour la copier ou sur %@ pour la coller.</string>
 	<key>Select the card you just copied. Press %@, then return to the text field and press ⌘V.</key>
@@ -956,6 +976,8 @@
 	<string>Afficher dans le Finder</string>
 	<key>Show menu</key>
 	<string>Afficher le menu</string>
+	<key>Show quick card actions</key>
+	<string>Afficher les actions rapides des cartes</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>Afficher les apps d’origine en mode de confidentialité</string>
 	<key>Sidebar tabs</key>

@@ -18,6 +18,9 @@ final class PanelController {
     }
     private var sizingBeforePreview: Sizing?
     var isSizePreview: Bool { sizingBeforePreview != nil }
+    var keepsOpenAfterClipboardAction: Bool {
+        stateStore.keepsClipboardPanelOpen && !stateStore.isProtected && !isSizePreview
+    }
     var sizePreviewEnded: () -> Void = {}
     private var panel: FloatingPanel
     private let historyPanel: FloatingPanel
@@ -79,6 +82,7 @@ final class PanelController {
             guard let self else { return false }
             return self.popoverCoordinator.handleKey(event) || self.router.handle(event)
         }
+        stateStore.closePanel = { [weak self] in self?.hide() }
         stateStore.hidePreview = { [weak self] in self?.hidePreview() }
         stateStore.showPreview = { [weak self] in self?.showPreview() }
         stateStore.auxiliaryDidChange = { [weak self] in self?.updateSplitPanel() }
@@ -143,9 +147,10 @@ final class PanelController {
         pinsPanel.onClose = panel.onClose
         pinsPanel.onCancel = panel.onCancel
         pinsPanel.acceptsMouseMovedEvents = true
-        historyPanel.keepsOpenOnResignKey = { [weak stateStore] in
-            stateStore?.historyHidingOptionsOpen == true || stateStore?.cardMenuOpen == true
-                || stateStore?.pinMetadataEditing == true
+        historyPanel.keepsOpenOnResignKey = { [weak self] in
+            guard let self else { return false }
+            return keepsOpenAfterClipboardAction || stateStore.historyHidingOptionsOpen
+                || stateStore.cardMenuOpen || stateStore.pinMetadataEditing
         }
         pinsPanel.keepsOpenOnResignKey = historyPanel.keepsOpenOnResignKey
 
@@ -410,8 +415,21 @@ final class PanelController {
     }
 
     func pasteToPreviousApplication(explicitProtectedExport: Bool = false) {
+        let keepsPanel = keepsOpenAfterClipboardAction && panel.isVisible
+        var target = pasteTarget
+        if keepsPanel {
+            // A panel that stays open can serve a different app on the next paste.
+            if let frontmost = NSWorkspace.shared.frontmostApplication,
+                frontmost.activationPolicy == .regular,
+                frontmost.bundleIdentifier != AppIdentity.bundleIdentifier
+            {
+                target = frontmost
+            }
+            hidePreview()
+            if target == nil { hide() }
+        }
         PasteSimulator.paste(
-            to: pasteTarget,
+            to: target, directlyToTarget: keepsPanel && target != nil,
             allowed: { [weak stateStore] in
                 guard let stateStore else { return false }
                 return explicitProtectedExport ? stateStore.isProtected : !stateStore.isProtected

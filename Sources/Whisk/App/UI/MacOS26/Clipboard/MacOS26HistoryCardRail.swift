@@ -18,6 +18,7 @@ struct MacOS26HistoryCardRail: View {
     @State private var position = ScrollPosition()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
 
     var body: some View {
         ScrollView([.horizontal, .vertical], showsIndicators: false) {
@@ -29,7 +30,7 @@ struct MacOS26HistoryCardRail: View {
                 ) { entry in
                     switch entry {
                     case .card(let index, _):
-                        card(store.state.cards[index])
+                        card(store.state.cards[index], number: index + 1)
                             .transition(.opacity)
                     case .gap(let range):
                         gap(range)
@@ -100,19 +101,18 @@ struct MacOS26HistoryCardRail: View {
             .accessibilityHidden(true)
     }
 
-    @ViewBuilder private func card(_ card: CardViewState) -> some View {
+    @ViewBuilder private func card(_ card: CardViewState, number: Int) -> some View {
         let canExport = { !store.isProtected && store.state.cards.contains { $0.id == card.id } }
         MacOS26HistoryCard(
             card: card, actions: actions, keyBindings: keyBindings, side: store.cardSide,
             showsSelection: !store.cursorOnSearch, isVisible: store.panelVisible,
             hoverEnabled: !store.cardMenuOpen && !store.pinMetadataEditing,
             pinnedWorkspace: store.isPinnedWorkspace,
-            interactions: store.interactions, canExport: canExport,
+            interactions: store.interactions, cardNumber: number,
+            quickActionsEnabled: store.quickCardActions || switchControl, canExport: canExport,
             interact: { store.interact(card, action: $0, actions: actions) },
             hoverPreview: { store.hoverPreview(card, actions: actions) },
             hoverChanged: { store.cardHoverChanged(card.id, inside: $0) }
         )
-        .equatable()
-
     }
 }

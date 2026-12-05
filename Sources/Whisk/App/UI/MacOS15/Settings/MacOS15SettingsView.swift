@@ -83,7 +83,7 @@ struct MacOS15SettingsView: View {
             privacyHover: general.privacyInteractions.hover == .preview,
             automaticProtection: privacy.automaticEnabled, vimEnabled: general.vimNavigation,
             showsDeveloperTools: developerMode.showsTools,
-            recognizesSecrets: general.secretRecognition.enabled)
+            recognizesSecrets: general.secretRecognition.enabled, showsQuickCardActions: true)
     }
 
     var body: some View {
@@ -1025,6 +1025,16 @@ struct MacOS15SettingsView: View {
     }
 
     @ViewBuilder private var interactionSection: some View {
+        Section {
+            Toggle(localized("Show quick card actions"), isOn: $general.quickCardActions)
+                .macOS15SettingsSearchAnchor("quickCardActions")
+            Toggle(localized("Keep the clipboard panel open"), isOn: $general.keepsClipboardPanelOpen)
+                .macOS15SettingsSearchAnchor("keepsClipboardPanelOpen")
+        } header: {
+            Text(localized("Quick card actions"))
+        } footer: {
+            Text(localized("Select or hover over a card to show Copy, Paste, and Actions on its right."))
+        }
         Section {
             MacOS15SettingsPicker(localized("Filter trigger"), selection: $general.appFilterTrigger, display: \.label) {
                 ForEach(AppFilterTrigger.allCases) { trigger in Text(trigger.label).tag(trigger) }

@@ -224,6 +224,8 @@ struct MacOS15FilterBarView: View {
         .onChange(of: filters.focusedChipID) { _, id in
             if id != pointerFocusedID { pointerFocusedID = nil }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(localized("Filters"))
         .environment(\.macOS15FilterTagScale, tagScale)
     }
 
@@ -376,6 +378,7 @@ private struct MacOS15ChipButton<Label: View>: View {
                     showsBorder: !clickToFilter || isHovered || (isFocused && !focusFromPointer))
             )
             .accessibilityLabel(chip.accessibilityLabel)
+            .accessibilityInputLabels([Text(chip.label)])
             .accessibilityHint(localized("Click to filter"))
             .accessibilityValue(chip.isActive ? localized("Selected") : "")
             .accessibilityAddTraits(chip.isActive ? .isSelected : [])

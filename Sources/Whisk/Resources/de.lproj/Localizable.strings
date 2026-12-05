@@ -46,6 +46,8 @@
 	<string>Die Freigabeerkennung benötigt Zugriff auf die Bedienungshilfen. Der Inhalt wird vorsorglich ausgeblendet.</string>
 	<key>Actions</key>
 	<string>Aktionen</string>
+	<key>Actions for card %lld</key>
+	<string>Aktionen für Karte %lld</string>
 	<key>Add App…</key>
 	<string>App hinzufügen…</string>
 	<key>Add cards to the paste stack and enable its shortcut to paste them in order.</key>
@@ -200,8 +202,12 @@
 	<string>Zugriff auf die Zwischenablage</string>
 	<key>Clipboard appearance</key>
 	<string>Darstellung der Zwischenablage</string>
+	<key>Clipboard card %lld</key>
+	<string>Zwischenablagekarte %lld</string>
 	<key>Clipboard cards</key>
 	<string>Zwischenablagekarten</string>
+	<key>Close clipboard panel</key>
+	<string>Zwischenablagefenster schließen</string>
 	<key>Close the panel</key>
 	<string>Zwischenablagefenster schließen</string>
 	<key>Coastal Peat</key>
@@ -240,6 +246,8 @@
 	<string>Kopieren</string>
 	<key>Copy a little text in another app, such as TextEdit. Leave the cursor where you want to paste.</key>
 	<string>Kopiere einen kurzen Text in einer anderen App, etwa TextEdit. Setze den Cursor an die Stelle, an der du ihn einfügen möchtest.</string>
+	<key>Copy card %lld</key>
+	<string>Karte %lld kopieren</string>
 	<key>Copy something new. If it doesn’t appear, check clipboard access, capture status and app exclusions.</key>
 	<string>Kopiere etwas Neues. Erscheint es nicht, prüfe den Zugriff auf die Zwischenablage, den Aufnahmestatus und die ausgeschlossenen Apps.</string>
 	<key>Copy something to get started</key>
@@ -472,6 +480,8 @@
 	<string>Interaktionen</string>
 	<key>Interface font size</key>
 	<string>Schriftgröße der Oberfläche</string>
+	<key>Keep browsing, copying, and pasting until you close the panel.</key>
+	<string>Du kannst weiter suchen, kopieren und einsetzen, bis du das Fenster schließt.</string>
 	<key>Keep history for</key>
 	<string>Aufbewahrungsdauer</string>
 	<key>Keep original and add cards</key>
@@ -480,6 +490,8 @@
 	<string>Vertrauliche Einträge aufbewahren für</string>
 	<key>Keep separators at the end of the previous part</key>
 	<string>Trennzeichen am Ende des vorherigen Teils behalten</string>
+	<key>Keep the clipboard panel open</key>
+	<string>Zwischenablagefenster geöffnet lassen</string>
 	<key>Kenney UI Audio is provided under CC0. Open the original license for its full text.</key>
 	<string>Kenney UI Audio steht unter CC0. Der vollständige Lizenztext ist im Original zu finden.</string>
 	<key>Kenney UI Audio license</key>
@@ -656,6 +668,8 @@
 	<string>Als reinen Text einfügen</string>
 	<key>Paste as…</key>
 	<string>Einfügen als…</string>
+	<key>Paste card %lld</key>
+	<string>Karte %lld einsetzen</string>
 	<key>Paste in order</key>
 	<string>Der Reihe nach einfügen</string>
 	<key>Paste next from the stack</key>
@@ -742,6 +756,8 @@
 	<string>Optionen für den Schutzmodus</string>
 	<key>Purple tag</key>
 	<string>Violettes Tag</string>
+	<key>Quick card actions</key>
+	<string>Karten-Schnellaktionen</string>
 	<key>Quick reference</key>
 	<string>Kurzüberblick</string>
 	<key>Quit WhiskyMac</key>
@@ -886,6 +902,10 @@
 	<string>Alle Typen auswählen</string>
 	<key>Select at least one result.</key>
 	<string>Wähle mindestens ein Ergebnis aus.</string>
+	<key>Select clipboard card</key>
+	<string>Zwischenablagekarte auswählen</string>
+	<key>Select or hover over a card to show Copy, Paste, and Actions on its right.</key>
+	<string>Wähle eine Karte aus oder halte den Zeiger darüber, um rechts „Kopieren“, „Einsetzen“ und „Aktionen“ anzuzeigen.</string>
 	<key>Select the card you just copied. Press %@ to copy it or %@ to paste it.</key>
 	<string>Wähle die eben kopierte Karte. Drücke %@ zum Kopieren oder %@ zum Einfügen.</string>
 	<key>Select the card you just copied. Press %@, then return to the text field and press ⌘V.</key>
@@ -956,6 +976,8 @@
 	<string>Im Finder zeigen</string>
 	<key>Show menu</key>
 	<string>Menü anzeigen</string>
+	<key>Show quick card actions</key>
+	<string>Karten-Schnellaktionen anzeigen</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>Quell-Apps im Privatmodus anzeigen</string>
 	<key>Sidebar tabs</key>

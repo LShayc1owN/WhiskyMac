@@ -46,6 +46,8 @@
 	<string>Il rilevamento della condivisione richiede l’autorizzazione di Accessibilità. Il contenuto è nascosto per precauzione.</string>
 	<key>Actions</key>
 	<string>Azioni</string>
+	<key>Actions for card %lld</key>
+	<string>Azioni per la scheda %lld</string>
 	<key>Add App…</key>
 	<string>Aggiungi app…</string>
 	<key>Add cards to the paste stack and enable its shortcut to paste them in order.</key>
@@ -200,8 +202,12 @@
 	<string>Accesso agli appunti</string>
 	<key>Clipboard appearance</key>
 	<string>Aspetto degli appunti</string>
+	<key>Clipboard card %lld</key>
+	<string>Scheda %lld degli appunti</string>
 	<key>Clipboard cards</key>
 	<string>Schede degli appunti</string>
+	<key>Close clipboard panel</key>
+	<string>Chiudi il pannello degli appunti</string>
 	<key>Close the panel</key>
 	<string>Chiudi il pannello</string>
 	<key>Coastal Peat</key>
@@ -240,6 +246,8 @@
 	<string>Copia</string>
 	<key>Copy a little text in another app, such as TextEdit. Leave the cursor where you want to paste.</key>
 	<string>Copia un breve testo in un’altra app, come TextEdit. Posiziona il cursore dove vuoi incollarlo.</string>
+	<key>Copy card %lld</key>
+	<string>Copia la scheda %lld</string>
 	<key>Copy something new. If it doesn’t appear, check clipboard access, capture status and app exclusions.</key>
 	<string>Copia qualcosa di nuovo. Se non appare, verifica l’accesso agli appunti, lo stato della registrazione e le app escluse.</string>
 	<key>Copy something to get started</key>
@@ -472,6 +480,8 @@
 	<string>Interazioni</string>
 	<key>Interface font size</key>
 	<string>Dimensione del testo dell’interfaccia</string>
+	<key>Keep browsing, copying, and pasting until you close the panel.</key>
+	<string>Continua a sfogliare, copiare e incollare fino alla chiusura del pannello.</string>
 	<key>Keep history for</key>
 	<string>Conserva la cronologia per</string>
 	<key>Keep original and add cards</key>
@@ -480,6 +490,8 @@
 	<string>Conserva gli elementi sensibili per</string>
 	<key>Keep separators at the end of the previous part</key>
 	<string>Mantieni ogni separatore alla fine della sua parte</string>
+	<key>Keep the clipboard panel open</key>
+	<string>Mantieni aperto il pannello degli appunti</string>
 	<key>Kenney UI Audio is provided under CC0. Open the original license for its full text.</key>
 	<string>Kenney UI Audio è distribuito con licenza CC0. Apri la licenza originale per il testo completo.</string>
 	<key>Kenney UI Audio license</key>
@@ -656,6 +668,8 @@
 	<string>Incolla come testo semplice</string>
 	<key>Paste as…</key>
 	<string>Incolla come…</string>
+	<key>Paste card %lld</key>
+	<string>Incolla la scheda %lld</string>
 	<key>Paste in order</key>
 	<string>Incolla in ordine</string>
 	<key>Paste next from the stack</key>
@@ -742,6 +756,8 @@
 	<string>Opzioni della modalità di protezione</string>
 	<key>Purple tag</key>
 	<string>Etichetta viola</string>
+	<key>Quick card actions</key>
+	<string>Azioni rapide delle schede</string>
 	<key>Quick reference</key>
 	<string>Guida rapida</string>
 	<key>Quit WhiskyMac</key>
@@ -886,6 +902,10 @@
 	<string>Seleziona tutti i tipi</string>
 	<key>Select at least one result.</key>
 	<string>Seleziona almeno un risultato.</string>
+	<key>Select clipboard card</key>
+	<string>Seleziona la scheda degli appunti</string>
+	<key>Select or hover over a card to show Copy, Paste, and Actions on its right.</key>
+	<string>Seleziona una scheda o passa il puntatore sopra per mostrare Copia, Incolla e Azioni sulla destra.</string>
 	<key>Select the card you just copied. Press %@ to copy it or %@ to paste it.</key>
 	<string>Seleziona la scheda appena copiata. Premi %@ per copiarla o %@ per incollarla.</string>
 	<key>Select the card you just copied. Press %@, then return to the text field and press ⌘V.</key>
@@ -956,6 +976,8 @@
 	<string>Mostra nel Finder</string>
 	<key>Show menu</key>
 	<string>Mostra menu</string>
+	<key>Show quick card actions</key>
+	<string>Mostra le azioni rapide delle schede</string>
 	<key>Show source apps in Privacy Mode</key>
 	<string>Mostra le app di origine in modalità privacy</string>
 	<key>Sidebar tabs</key>

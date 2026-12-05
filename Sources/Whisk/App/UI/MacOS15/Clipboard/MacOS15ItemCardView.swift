@@ -23,6 +23,9 @@ struct MacOS15ItemCardView: View, Equatable {
     var interactions = InteractionBindings()
     var isPanelVisible = true
     var hoverEnabled = true
+    var cardNumber: Int? = nil
+    var quickActionsEnabled = false
+    @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
     var canExport: () -> Bool = { true }
     var onInteraction: ((CardAction) -> Void)? = nil
     var onHoverPreview: (() -> Void)? = nil
@@ -52,10 +55,12 @@ struct MacOS15ItemCardView: View, Equatable {
             && lhs.interactions == rhs.interactions
             && lhs.isPanelVisible == rhs.isPanelVisible
             && lhs.hoverEnabled == rhs.hoverEnabled
+            && lhs.cardNumber == rhs.cardNumber && lhs.quickActionsEnabled == rhs.quickActionsEnabled
     }
 
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @SettingsAccessibility private var accessibility
 
     private static let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
 
@@ -90,6 +95,27 @@ struct MacOS15ItemCardView: View, Equatable {
     }
 
     var body: some View {
+        cardBody
+            .overlay(alignment: .trailing) {
+                if let cardNumber, (quickActionsEnabled || switchControl),
+                    isHovering || card.isSelected || switchControl
+                {
+                    MacOS15ClipboardQuickActions(cardNumber: cardNumber) {
+                        hoverTask?.cancel()
+                        perform($0)
+                    }
+                    .padding(.trailing, 8)
+                }
+            }
+            .onHover { inside in
+                isHovering = inside
+                onHoverChanged?(inside)
+                scheduleHoverPreview()
+            }
+            .accessibilityElement(children: .contain)
+    }
+
+    private var cardBody: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
             if !card.pinnedMetadata.note.isEmpty {
@@ -124,11 +150,6 @@ struct MacOS15ItemCardView: View, Equatable {
         }
         .gesture(interactions.cardClicks(on: card).onEnded { perform($0) })
         .background(MacOS15CardRightClick { perform(interactions.rightClick) })
-        .onHover { inside in
-            isHovering = inside
-            onHoverChanged?(inside)
-            scheduleHoverPreview()
-        }
         .onChange(of: showingMenu) { _, shown in
             hoverTask?.cancel()
             if !shown { setEditingPin(false) }
@@ -172,9 +193,19 @@ struct MacOS15ItemCardView: View, Equatable {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(card.accessibilityLabel)
         .accessibilityValue(cardAccessibilityValue)
-        .accessibilityHint(accessibilityActivation.label)
+        .accessibilityHint(
+            quickActionsEnabled || switchControl ? localized("Select clipboard card") : accessibilityActivation.label
+        )
+        .accessibilityInputLabels(cardNumber.map { [Text(localized("Clipboard card \($0)"))] } ?? [])
+        .accessibilityRespondsToUserInteraction(true)
         .accessibilityAddTraits(card.isSelected && showsSelection ? [.isButton, .isSelected] : [.isButton])
-        .accessibilityAction(.default) { perform(accessibilityActivation) }
+        .accessibilityAction(.default) {
+            if quickActionsEnabled || switchControl {
+                if canExport() { actions.highlight(card.id) }
+            } else {
+                perform(accessibilityActivation)
+            }
+        }
         .accessibilityActions {
             Button(CardAction.menu.label) { perform(.menu) }
             Button(CardAction.paste.label) { perform(.paste) }
@@ -228,7 +259,11 @@ struct MacOS15ItemCardView: View, Equatable {
     @ViewBuilder private var selectionRing: some View {
         if card.isSelected && showsSelection {
             Self.shape
-                .strokeBorder(Color.macOS15ReadableAccent(in: scheme), lineWidth: 2)
+                .strokeBorder(
+                    accessibility.increasedContrast ? Color.primary : .macOS15ReadableAccent(in: scheme),
+                    lineWidth: accessibility.increasedContrast ? 3 : 2
+                )
+                .allowsHitTesting(false)
         }
     }
 
@@ -370,7 +405,7 @@ struct MacOS15ItemCardView: View, Equatable {
                 .help(card.kindLabel)
         }
         .font(.caption2)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(accessibility.increasedContrast ? Color.primary : .secondary)
         .lineLimit(1)
         .minimumScaleFactor(0.75)
         .padding(.horizontal, 14)

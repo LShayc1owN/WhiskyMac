@@ -448,6 +448,12 @@ extension MacOS26SettingsView {
         -> some View
     {
         Section {
+            if !privacyMode {
+                Toggle(localized("Show quick card actions"), isOn: $general.quickCardActions)
+                    .macOS26SettingsSearchAnchor("quickCardActions")
+                Toggle(localized("Keep the clipboard panel open"), isOn: $general.keepsClipboardPanelOpen)
+                    .macOS26SettingsSearchAnchor("keepsClipboardPanelOpen")
+            }
             interactionPicker(
                 localized("Single click"), key: \.singleClick, bindings: bindings, privacyMode: privacyMode
             )
@@ -493,6 +499,7 @@ extension MacOS26SettingsView {
                         "Click to copy or paste. When you turn on privacy protection, use the card menu to show the full card or hover to see a small area. Protection triggered by detection keeps cards hidden."
                     ))
             } else {
+                Text(localized("Select or hover over a card to show Copy, Paste, and Actions on its right."))
                 Text(localized("Pasting needs Accessibility permission. Without it, use Command-V after copying."))
                 Text(localized("Pause over a card to preview it without clicking."))
             }

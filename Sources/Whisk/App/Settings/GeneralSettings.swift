@@ -85,6 +85,14 @@ final class GeneralSettingsStore: ObservableObject {
         }
     }
 
+    @Published var quickCardActions: Bool {
+        didSet { defaults.set(quickCardActions, forKey: "quickCardActions") }
+    }
+
+    @Published var keepsClipboardPanelOpen: Bool {
+        didSet { defaults.set(keepsClipboardPanelOpen, forKey: "keepsClipboardPanelOpen") }
+    }
+
     @Published var interactions: InteractionBindings {
         didSet {
             if let data = try? JSONEncoder().encode(interactions) { defaults.set(data, forKey: "cardInteractions") }
@@ -212,6 +220,8 @@ final class GeneralSettingsStore: ObservableObject {
             (defaults.data(forKey: "cardInteractions").flatMap {
                 try? JSONDecoder().decode(InteractionBindings.self, from: $0)
             }) ?? InteractionBindings()
+        quickCardActions = defaults.bool(forKey: "quickCardActions")
+        keepsClipboardPanelOpen = defaults.bool(forKey: "keepsClipboardPanelOpen")
         interactions = normalInteractions
         let legacyPrivacy = InteractionBindings(
             singleClick: .none, doubleClick: .none, rightClick: .menu,

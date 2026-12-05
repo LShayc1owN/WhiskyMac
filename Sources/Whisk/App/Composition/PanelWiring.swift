@@ -30,11 +30,16 @@ enum PanelWiring {
         hidePanel: @escaping () -> Void,
         paste: @escaping () -> Void,
         dragBegan: @escaping () -> Void,
-        system: SystemActions
+        system: SystemActions,
+        keepOpenAfterClipboardAction: @escaping () -> Bool = { false }
     ) -> PanelActions {
+        func finishCopy() {
+            if !keepOpenAfterClipboardAction() { hidePanel() }
+        }
+
         func consume(_ landed: Bool) {
             guard landed else { return }
-            hidePanel()
+            finishCopy()
             paste()
         }
         return PanelActions(
@@ -51,11 +56,11 @@ enum PanelWiring {
             },
             copy: { id in
                 searchDebounce.flush()
-                clipboard.select(id, onCommitted: hidePanel)
+                clipboard.select(id, onCommitted: finishCopy)
             },
             copySelected: {
                 searchDebounce.flush()
-                _ = clipboard.activateSelected(onCommitted: hidePanel)
+                _ = clipboard.activateSelected(onCommitted: finishCopy)
             },
             transform: { id, transform in
                 searchDebounce.flush()

@@ -136,6 +136,7 @@ struct MacOS15PinnedItemEditor: View {
 /// policy with the history rail, never another store or database connection.
 struct MacOS15PinnedListView: View {
     @Environment(\.interfaceTypography) private var typography
+    @SettingsAccessibility private var accessibility
 
     @ObservedObject var store: HistoryViewStateStore
     let actions: PanelActions
@@ -145,9 +146,17 @@ struct MacOS15PinnedListView: View {
     @State private var actionCard: CardViewState?
     @State private var hoverTask: Task<Void, Never>?
     @State private var hoveredID: UUID?
+    @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
+    private var quickActionsEnabled: Bool { store.quickCardActions || switchControl }
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(localized("Pinned items")).font(typography.font(.headline))
+            HStack {
+                Text(localized("Pinned items")).font(typography.font(.headline))
+                Spacer()
+                if quickActionsEnabled || store.keepsClipboardPanelOpen {
+                    MacOS15CloseClipboardPanelButton(close: store.closePanel)
+                }
+            }
             if store.isProtected {
                 MacOS15PrivacySpotlightView(store: store)
             } else if let card = store.editing {
@@ -170,15 +179,22 @@ struct MacOS15PinnedListView: View {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 8) {
                         if store.state.cards.isEmpty { Text(localized("No pinned items")) }
-                        ForEach(store.state.cards) { card in
-                            row(card)
+                        IndexedForEach(store.state.cards, id: \.id) { index, card in
+                            row(card, number: index + 1)
                         }
                     }
                 }
             }
         }
         .padding(16)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+        .background {
+            let shape = RoundedRectangle(cornerRadius: 14)
+            if accessibility.reduceTransparency {
+                shape.fill(Color(nsColor: .windowBackgroundColor))
+            } else {
+                shape.fill(.regularMaterial)
+            }
+        }
         .onChange(of: editing) { _, value in actions.metadataEditorChanged(value != nil) }
         .onChange(of: store.cardMenuOpen) { _, _ in scheduleHoverPreview() }
         .onReceive(store.$state) { state in
@@ -234,7 +250,18 @@ struct MacOS15PinnedListView: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 6)
                 .background(.background, in: RoundedRectangle(cornerRadius: 6))
-                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.quaternary))
+                .overlay {
+                    let shape = RoundedRectangle(cornerRadius: 6)
+                    Group {
+                        if accessibility.increasedContrast {
+                            shape.strokeBorder(.primary.opacity(0.70))
+                        } else {
+                            shape.strokeBorder(.quaternary)
+                        }
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
         }
         .onChange(of: query) { _, value in actions.search(value) }
     }
@@ -262,19 +289,19 @@ struct MacOS15PinnedListView: View {
         if action == .menu { actionCard = card } else { store.interact(card, action: action, actions: actions) }
     }
 
-    private func row(_ card: CardViewState) -> some View {
+    private func row(_ card: CardViewState, number: Int) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             if typography.usesLargeLayout {
                 ViewThatFits(in: .horizontal) {
-                    inlineHeading(for: card)
+                    inlineHeading(for: card, number: number)
                     VStack(alignment: .leading, spacing: 5) {
-                        rowActions(for: card)
+                        rowActions(for: card, number: number)
                             .frame(maxWidth: .infinity, alignment: .trailing)
                         heading(for: card)
                     }
                 }
             } else {
-                inlineHeading(for: card)
+                inlineHeading(for: card, number: number)
             }
             MacOS15PinTagDots(tags: card.pinnedMetadata.tags)
             if card.contentHidden {
@@ -294,6 +321,14 @@ struct MacOS15PinnedListView: View {
             card.isSelected ? Color.macOS15Matcha.opacity(0.15) : Color.primary.opacity(0.04),
             in: RoundedRectangle(cornerRadius: 8)
         )
+        .overlay {
+            if accessibility.increasedContrast {
+                RoundedRectangle(cornerRadius: 8)
+                    .strokeBorder(.primary.opacity(card.isSelected ? 1 : 0.70), lineWidth: card.isSelected ? 2 : 1)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
         .background {
             if card.isSplitGroup { MacOS15CardGroupBackdrop(cornerRadius: 8) }
         }
@@ -311,13 +346,19 @@ struct MacOS15PinnedListView: View {
             scheduleHoverPreview()
         }
         .gesture(store.interactions.cardClicks(on: card).onEnded { perform(card, $0) })
+        .accessibilityElement(children: .contain)
+        .accessibilityInputLabels([Text(localized("Clipboard card \(number)"))])
+        .accessibilityRespondsToUserInteraction(true)
+        .accessibilityAction(.default) {
+            if !store.isProtected { actions.highlight(card.id) }
+        }
     }
 
-    private func inlineHeading(for card: CardViewState) -> some View {
+    private func inlineHeading(for card: CardViewState, number: Int) -> some View {
         HStack(alignment: .top, spacing: 8) {
             heading(for: card)
             Spacer(minLength: 0)
-            rowActions(for: card)
+            rowActions(for: card, number: number)
         }
     }
 
@@ -327,12 +368,22 @@ struct MacOS15PinnedListView: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func rowActions(for card: CardViewState) -> some View {
+    private func rowActions(for card: CardViewState, number: Int) -> some View {
         HStack(spacing: 8) {
             if card.isSplitGroup { MacOS15CardGroupIndicator(count: card.splitCount) }
-            Image(systemName: "ellipsis.circle")
-                .beButton { actionCard = card }
-                .buttonStyle(.plain)
+            if quickActionsEnabled {
+                let visible = hoveredID == card.id || card.isSelected || switchControl
+                MacOS15ClipboardQuickActions(cardNumber: number, perform: { perform(card, $0) }, horizontal: true)
+                    .opacity(visible ? 1 : 0)
+                    .disabled(!visible)
+                    .allowsHitTesting(visible)
+                    .accessibilityHidden(!visible)
+            } else {
+                Image(systemName: "ellipsis.circle")
+                    .beButton { perform(card, .menu) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(localized("Actions"))
+            }
         }
         .fixedSize()
     }

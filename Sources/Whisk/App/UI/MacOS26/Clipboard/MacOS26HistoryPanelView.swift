@@ -18,6 +18,7 @@ struct MacOS26HistoryPanelView: View {
     @FocusState private var searchFocused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
 
     private var accent: Color { .macOS26ReadableAccent(in: scheme) }
 
@@ -69,6 +70,13 @@ struct MacOS26HistoryPanelView: View {
                 .padding(.leading, 20)
                 .padding(.top, 15)
                 .allowsHitTesting(false)
+        }
+        .overlay(alignment: .topTrailing) {
+            if store.quickCardActions || store.keepsClipboardPanelOpen || switchControl {
+                MacOS26CloseClipboardPanelButton(close: store.closePanel)
+                    .padding(.trailing, 16)
+                    .padding(.top, 10)
+            }
         }
         .tint(accent)
         .environment(\.cardPopoverCoordinator, popoverCoordinator)
@@ -170,14 +178,20 @@ struct MacOS26HistoryPanelView: View {
             Group {
                 if store.vimEnabled && !store.searchActive {
                     // NORMAL mode leaves the persisted query readable while the field is inactive.
-                    Text(
-                        searchText.isEmpty
-                            ? String(format: localized("Press %@ to search"), store.vimSearchKey)
-                            : searchText
-                    )
-                    .foregroundStyle(.secondary)
-                    .lineLimit(searchText.isEmpty ? nil : 1)
-                    .fixedSize(horizontal: false, vertical: true)
+                    Button {
+                        store.setSearchActive(true)
+                    } label: {
+                        Text(
+                            searchText.isEmpty
+                                ? String(format: localized("Press %@ to search"), store.vimSearchKey)
+                                : searchText
+                        )
+                        .foregroundStyle(.secondary)
+                        .lineLimit(searchText.isEmpty ? nil : 1)
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(localized("Search clipboard history"))
                     .macOS26LinkPointer()
                 } else {
                     TextField(

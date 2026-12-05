@@ -17,7 +17,7 @@ import Testing
         let controller: ClipboardController<ScriptedPasteboard, FakeClock, InMemoryHistoryStore, RecordingLogger>
         private(set) var actions: PanelActions?
 
-        init(_ items: [ClipboardItem]) {
+        init(_ items: [ClipboardItem], keepOpen: Bool = false) {
             store.stored = items
             controller = ClipboardController(
                 pasteboard: pasteboard, store: store, clock: FakeClock(), present: spy.record)
@@ -34,7 +34,7 @@ import Testing
                     excludeSource: { [unowned self] bundleID, name in system.append("exclude:\(bundleID):\(name)") },
                     beginEditing: { [unowned self] _ in editorOpenings += 1 },
                     openPasteboardSettings: {}
-                ))
+                ), keepOpenAfterClipboardAction: { keepOpen })
         }
 
         convenience init(_ payloads: [Payload]) {
@@ -138,6 +138,22 @@ import Testing
         #expect(fixture.pasteboard.written == [.text("alpha"), .text("alpha"), .text("alpha")])
         #expect(fixture.hides == 3)
         #expect(fixture.pastes == 1)
+    }
+
+    @Test func keeping_the_panel_open_still_routes_copy_and_paste_separately() throws {
+        let item = anItem(.text("sample"))
+        let fixture = Fixture([item], keepOpen: true)
+        let actions = try fixture.wired
+
+        actions.copy(item.id)
+        #expect(fixture.pastes == 0)
+        actions.select(item.id)
+        #expect(fixture.pasteboard.written == [.text("sample"), .text("sample")])
+        #expect(fixture.pastes == 1)
+        #expect(fixture.hides == 0)
+
+        actions.openLink(URL(fileURLWithPath: "/example"))
+        #expect(fixture.hides == 1)
     }
 
     @Test func a_committed_copy_can_hide_before_redisplay_but_a_failed_save_keeps_the_panel_open() {

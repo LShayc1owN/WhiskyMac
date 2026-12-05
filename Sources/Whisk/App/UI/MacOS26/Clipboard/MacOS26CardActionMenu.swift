@@ -23,7 +23,9 @@ struct MacOS26CardActionMenu: View {
     @State private var focusedID: String?
     @State private var keyboardRegistration = UUID()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.cardPopoverCoordinator) private var popoverCoordinator
     @Environment(\.cardPopoverKeyboard) private var keyboard
 
@@ -87,6 +89,11 @@ struct MacOS26CardActionMenu: View {
                     }
                 }
                 .padding(typography.room(3))
+                .background {
+                    if reduceTransparency {
+                        Color(nsColor: .windowBackgroundColor)
+                    }
+                }
             }
             .frame(width: min(typography.room(304), (NSScreen.main?.visibleFrame.width ?? 720) - 32))
             .frame(
@@ -162,6 +169,13 @@ struct MacOS26CardActionMenu: View {
             focusedID == id ? Color.accentColor.opacity(0.16) : Color.clear,
             in: RoundedRectangle(cornerRadius: 7, style: .continuous)
         )
+        .overlay {
+            if focusedID == id, contrast == .increased {
+                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                    .strokeBorder(.primary, lineWidth: 2)
+                    .allowsHitTesting(false)
+            }
+        }
         .contentShape(Rectangle())
         .beButton(action)
         .buttonStyle(.plain)

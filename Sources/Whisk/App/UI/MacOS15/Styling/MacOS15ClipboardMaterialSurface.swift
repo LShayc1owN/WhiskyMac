@@ -14,25 +14,33 @@ struct MacOS15ClipboardMaterialSurface<Surface: InsettableShape>: View {
     var tint: Color = .clear
     var castsCompactShadowInDarkMode = false
     @Environment(\.colorScheme) private var scheme
-    @Environment(\.colorSchemeContrast) private var contrast
+    @SettingsAccessibility private var accessibility
 
     var body: some View {
-        MacOS15NativeMaterialBackground(material: material, cornerRadius: cornerRadius)
-            .overlay {
-                if scheme == .light {
-                    shape.fill(.white.opacity(cornerRadius == nil ? 0.62 : 0.72))
-                }
-                shape.fill(tint)
-                if scheme == .light, cornerRadius != nil {
-                    shape.strokeBorder(.primary.opacity(contrast == .increased ? 0.24 : 0.11), lineWidth: 0.5)
-                }
+        Group {
+            if accessibility.reduceTransparency {
+                shape.fill(Color(nsColor: .windowBackgroundColor))
+            } else {
+                MacOS15NativeMaterialBackground(material: material, cornerRadius: cornerRadius)
             }
-            .background {
-                if cornerRadius == nil, scheme == .light || castsCompactShadowInDarkMode {
-                    Color.clear.macOS15ClipboardShadow(in: shape, compact: true)
-                }
+        }
+        .overlay {
+            if !accessibility.reduceTransparency, scheme == .light {
+                shape.fill(.white.opacity(cornerRadius == nil ? 0.62 : 0.72))
             }
-            .allowsHitTesting(false)
+            shape.fill(tint)
+            if accessibility.increasedContrast {
+                shape.strokeBorder(.primary.opacity(0.70), lineWidth: 1)
+            } else if scheme == .light, cornerRadius != nil {
+                shape.strokeBorder(.primary.opacity(0.11), lineWidth: 0.5)
+            }
+        }
+        .background {
+            if cornerRadius == nil, scheme == .light || castsCompactShadowInDarkMode {
+                Color.clear.macOS15ClipboardShadow(in: shape, compact: true)
+            }
+        }
+        .allowsHitTesting(false)
     }
 }
 
