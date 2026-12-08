@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 <p align="center"><strong>WhiskyMac</strong></p>
-<p align="center">コピーした内容を、必要なときにすぐ見つける。<br>macOS 15 以降に対応したクリップボード履歴アプリです。</p>
+<p align="center">WhiskyMac は macOS 15 以降向けのローカルファーストのクリップボードマネージャーです。<br>コピーしたテキスト、画像、リンク、ファイル、色を検索・絞り込み・ピン留め・分割して再利用でき、プライバシー保護も備えています。</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
 

@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 <p align="center"><strong>WhiskyMac</strong></p>
-<p align="center">隨時找回複製過的內容。<br>適用於 macOS 15 及更新版本的剪貼簿管理工具。</p>
+<p align="center">WhiskyMac 是一款本地優先、適用於 macOS 15 及更新版本的剪貼簿管理工具。<br>可搜尋、篩選、釘選、拆分並重複使用複製過的文字、圖片、連結、檔案與顏色，內建隱私保護。</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
 
