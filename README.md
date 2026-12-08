@@ -1,9 +1,8 @@
-<p align="center"><img src="Assets/icon.png" width="112" alt="WhiskyMac app icon"></p>
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 <h1 align="center">WhiskyMac</h1>
 <p align="center">Keep what you copy close at hand.<br>Clipboard history for macOS 15 and later.</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 
 > [!NOTE]
 > WhiskyMac is an independent project based on [Whisk](https://github.com/nathan-poncet/whisk).
@@ -40,6 +39,12 @@ Clipboard statistics are available in the Beta source. A public Beta installer i
 - **Clipboard statistics.** Opt in to see copy counts and content sizes by source app. Totals stay on your Mac.
 - **Menu bar controls.** Configure one mouse button to open the menu and the other to open statistics.
 - **VoiceOver.** Local Beta builds are testing clearer filter selection announcements and more card actions on macOS 15 and 26.
+
+## Planned
+
+- **Public Beta installer.** Package the current Beta with statistics and the latest accessibility work as a downloadable build.
+- **Independent macOS 15 and 26 interfaces.** Maintain each system generation in its own UI tree so fixes stay focused and regressions stay local.
+- **Broader real-system acceptance.** Continue manual checks for sharing detection, Handoff attribution and VoiceOver across supported macOS versions.
 
 ## Privacy and data
 

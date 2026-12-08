@@ -1,9 +1,8 @@
-<p align="center"><img src="Assets/icon.png" width="112" alt="Icona di WhiskyMac"></p>
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 <h1 align="center">WhiskyMac</h1>
 <p align="center">Ritrova subito ciò che hai copiato.<br>Cronologia degli appunti per macOS 15 e successivi.</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 
 > [!NOTE]
 > WhiskyMac è un progetto indipendente basato su [Whisk](https://github.com/nathan-poncet/whisk).
@@ -40,6 +39,12 @@ Le statistiche degli appunti sono nel codice del ramo Beta. Il pacchetto pubblic
 - **Statistiche degli appunti.** Attiva la funzione per vedere il numero di copie e le dimensioni dei contenuti per app di origine. I totali restano sul Mac.
 - **Accesso dalla barra dei menu.** Puoi assegnare a un tasto del mouse il menu e all’altro le statistiche.
 - **VoiceOver.** Le build Beta locali provano annunci più chiari dei filtri selezionati e più azioni sulle schede in macOS 15 e 26.
+
+## In programma
+
+- **Build Beta pubblica.** Preparare la Beta attuale, con le statistiche e gli ultimi miglioramenti per l’accessibilità, come pacchetto scaricabile.
+- **Interfacce indipendenti per macOS 15 e 26.** Mantenere l’interfaccia di ogni generazione in un albero separato, così le correzioni restano mirate e le regressioni locali.
+- **Verifiche reali più ampie.** Continuare ad ampliare i collaudi manuali di rilevamento condivisione, attribuzione Handoff e VoiceOver sulle versioni supportate di macOS.
 
 ## Privacy e dati
 
