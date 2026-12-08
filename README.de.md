@@ -3,6 +3,8 @@
 <p align="center">Kopierte Inhalte schnell wiederfinden.<br>Zwischenablagenverlauf für macOS 15 und neuer.</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
+
 > [!NOTE]
 > WhiskyMac ist ein eigenständiges Projekt auf Basis von [Whisk](https://github.com/nathan-poncet/whisk).
 
