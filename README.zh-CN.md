@@ -1,9 +1,8 @@
-<p align="center"><img src="Assets/icon.png" width="112" alt="WhiskyMac 应用图标"></p>
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 <h1 align="center">WhiskyMac</h1>
 <p align="center">随时找回复制过的内容。<br>适用于 macOS 15 及以上版本的剪贴板管理器。</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 
 > [!NOTE]
 > WhiskyMac 是基于 [Whisk](https://github.com/nathan-poncet/whisk) 开发的独立项目。
@@ -40,6 +39,12 @@
 - **剪贴板统计。** 可自行开启，按来源应用查看复制次数和内容大小。汇总数据保存在本机。
 - **菜单栏统计入口。** 可设置一个鼠标键打开菜单，另一个打开统计图表。
 - **VoiceOver。** 本地 Beta 正在验证 macOS 15 和 26 上更清晰的筛选选中状态播报，以及更多可用的卡片操作。
+
+## 未来计划
+
+- **公开 Beta 安装包。** 将当前 Beta（含统计功能与最新无障碍改进）打包为可下载的安装包。
+- **macOS 15 / 26 界面独立维护。** 两代系统界面分开维护，让修复更聚焦、回归更局部。
+- **更完整的真机验收。** 在受支持的 macOS 版本上继续扩大共享检测、Handoff 与 VoiceOver 的人工验收范围。
 
 ## 隐私与数据
 

@@ -1,9 +1,8 @@
-<p align="center"><img src="Assets/icon.png" width="112" alt="Icône de WhiskyMac"></p>
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 <h1 align="center">WhiskyMac</h1>
 <p align="center">Retrouvez facilement ce que vous avez copié.<br>Un gestionnaire de presse-papiers pour macOS 15 et versions ultérieures.</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 
 > [!NOTE]
 > WhiskyMac est un projet indépendant dérivé de [Whisk](https://github.com/nathan-poncet/whisk).
@@ -40,6 +39,12 @@ Les statistiques du presse-papiers figurent dans le code de la branche Beta. Le 
 - **Statistiques du presse-papiers.** Activez cette option pour voir le nombre de copies et la taille des contenus par application source. Les totaux restent sur votre Mac.
 - **Accès depuis la barre des menus.** Vous pouvez attribuer le menu à un bouton de la souris et les statistiques à l’autre.
 - **VoiceOver.** Les versions Beta locales testent une annonce plus claire des filtres sélectionnés et davantage d’actions sur les cartes sous macOS 15 et 26.
+
+## À venir
+
+- **Build Beta publique.** Empaqueter la Beta actuelle, avec les statistiques et les derniers travaux d’accessibilité, dans un programme d’installation téléchargeable.
+- **Interfaces macOS 15 et 26 indépendantes.** Maintenir l’interface de chaque génération dans son propre arbre pour que les correctifs restent ciblés et les régressions locales.
+- **Vérifications réelles élargies.** Poursuivre les tests manuels de détection de partage, d’attribution Handoff et de VoiceOver sur les versions prises en charge de macOS.
 
 ## Confidentialité et données
 

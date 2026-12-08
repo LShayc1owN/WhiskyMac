@@ -1,9 +1,8 @@
-<p align="center"><img src="Assets/icon.png" width="112" alt="WhiskyMac 應用程式圖示"></p>
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 <h1 align="center">WhiskyMac</h1>
 <p align="center">隨時找回複製過的內容。<br>適用於 macOS 15 及更新版本的剪貼簿管理工具。</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
 
 > [!NOTE]
 > WhiskyMac 是以 [Whisk](https://github.com/nathan-poncet/whisk) 為基礎的獨立專案。
@@ -40,6 +39,12 @@
 - **剪貼簿統計。** 可自行開啟，依來源應用程式檢視複製次數與內容大小。彙整資料儲存在本機。
 - **從選單列開啟統計。** 可設定一個滑鼠按鍵開啟選單，另一個按鍵開啟統計圖表。
 - **VoiceOver。** 本機 Beta 正在驗證 macOS 15 與 26 上更清楚的篩選選取狀態朗讀，以及更多可用的卡片操作。
+
+## 未來計畫
+
+- **公開 Beta 安裝套件。** 將目前的 Beta（含統計功能與最新無障礙改進）打包為可下載的安裝套件。
+- **macOS 15 / 26 介面獨立維護。** 兩代系統介面分開維護，讓修復更聚焦、迴歸更局部。
+- **更完整的實機驗收。** 在受支援的 macOS 版本上持續擴大共享偵測、Handoff 與 VoiceOver 的人工驗收範圍。
 
 ## 隱私與資料
 
