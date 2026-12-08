@@ -3,6 +3,8 @@
 <p align="center">随时找回复制过的内容。<br>适用于 macOS 15 及以上版本的剪贴板管理器。</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
+
 > [!NOTE]
 > WhiskyMac 是基于 [Whisk](https://github.com/nathan-poncet/whisk) 开发的独立项目。
 
