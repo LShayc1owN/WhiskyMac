@@ -1,5 +1,5 @@
 <p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
-<h1 align="center">WhiskyMac</h1>
+<p align="center"><strong>WhiskyMac</strong></p>
 <p align="center">コピーした内容を、必要なときにすぐ見つける。<br>macOS 15 以降に対応したクリップボード履歴アプリです。</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
@@ -40,7 +40,7 @@
 - **メニューバーから統計を表示。** 一方のマウスボタンにメニュー、もう一方に統計グラフを割り当てられます。
 - **VoiceOver。** ローカルの Beta では、macOS 15 と 26 でフィルターの選択状態の読み上げやカード操作の追加を検証しています。
 
-## 今後の計画
+## 今後の予定
 
 - **公開 Beta ビルド。** 統計機能と最新のアクセシビリティ改善を含む現在の Beta を、ダウンロード可能なインストーラーとして提供します。
 - **macOS 15 / 26 インターフェイスの独立管理。** 世代ごとに UI を分けて管理し、修正の影響範囲を小さく保ちます。
