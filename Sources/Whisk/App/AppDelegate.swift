@@ -22,6 +22,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let logger: ConsoleLogger
     private let defaults: UserDefaults
     private let developerMode: DeveloperModeStore
+    private let consent: PrivacyConsentStore
+    private let usage: ClipboardUsageStore
+    private let smartPins: SmartPinSuggestionStore
+    private let templates: TemplateStore
+    private let templateUsage: TemplateUsageStore
+    private let smartGroups: SmartGroupSuggestionStore
+    private let smartTemplates: SmartTemplateSuggestionStore
+    private let aiProviders: AIProviderRegistry
+    private let aiCredentials: AIProviderCredentialStore
+    private var intelligence: IntelligenceController?
     private let keyBindings: KeyBindingsStore
     private let generalSettings: GeneralSettingsStore
     private let copySoundPlayer = CopySoundPlayer()
@@ -60,6 +70,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     init(
         uiFactory: any AppUIFactory, defaults: UserDefaults = AppIdentity.defaults,
+        aiCredentials: AIProviderCredentialStore = AIProviderCredentialStore(),
         diagnosticDirectory: @escaping @Sendable () throws -> URL = {
             try AppIdentity.dataDirectory().appendingPathComponent("Logs", isDirectory: true)
         }
@@ -72,7 +83,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         logger.log(.appStarted)
         self.defaults = defaults
         privacy = PrivacyController(defaults: defaults, startInDefaultMode: true)
-        statistics = ClipboardStatisticsStore(defaults: defaults)
+        let consentStore = PrivacyConsentStore(defaults: defaults, credentials: aiCredentials)
+        consent = consentStore
+        usage = ClipboardUsageStore(defaults: defaults)
+        smartPins = SmartPinSuggestionStore(defaults: defaults)
+        templates = TemplateStore(defaults: defaults)
+        templateUsage = TemplateUsageStore(defaults: defaults)
+        smartGroups = SmartGroupSuggestionStore(defaults: defaults)
+        smartTemplates = SmartTemplateSuggestionStore(defaults: defaults)
+        self.aiCredentials = aiCredentials
+        aiProviders = AIProviderRegistry(defaults: defaults, credentials: aiCredentials)
+        intelligence = IntelligenceController(
+            consent: consentStore, privacy: privacy, usage: usage, pinStore: smartPins,
+            groupStore: smartGroups, templateStore: smartTemplates, savedTemplates: templates,
+            templateUsage: templateUsage, providers: aiProviders)
+        statistics = ClipboardStatisticsStore(defaults: defaults, consent: consentStore)
         appearance = AppearanceSettingsStore(defaults: defaults)
         vimKeymap = VimBindingsStore(defaults: defaults)
         self.diagnostics = diagnostics
@@ -89,6 +114,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         appearance.updateSystemTone(AppearanceMode.systemColorScheme == .dark ? .dark : .light)
         AppAccent.color = appearance.nsAccent
         statistics.setProtected(privacy.isProtected)
+        consent.changed = { [weak self] consent in
+            self?.statistics.applyConsent(consent.localStatistics)
+            if !consent.localUsage { self?.usage.revoke() }
+            if !consent.localIntelligence {
+                self?.smartPins.clear()
+                self?.templates.clear()
+                self?.templateUsage.clear()
+                self?.smartGroups.clear()
+                self?.smartTemplates.clear()
+            }
+            if !consent.externalAI { self?.aiProviders.removeAll() }
+            self?.stateStore?.closeIntelligenceSessions()
+            self?.refreshIntelligence()
+        }
         appearance.changed = { [weak self] in self?.applyAppearance() }
         applicationIcon.apply(appearance.resolvedApplicationIcon())
         windowObserver = MainRunLoop.observe(NSWindow.willCloseNotification) { [weak self] note in
@@ -138,6 +177,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         stateStore.privacyInteractions = generalSettings.privacyInteractions
         stateStore.appFilterTrigger = generalSettings.appFilterTrigger
         stateStore.secretRecognition = generalSettings.secretRecognition
+        intelligence?.capabilitiesChanged = { [weak stateStore] capabilities in
+            stateStore?.setCardMenuCapabilities(capabilities)
+        }
+        stateStore.setCardMenuCapabilities(intelligence?.cardMenuCapabilities ?? CardMenuCapabilities())
         let clipboard = ClipboardController(
             pasteboard: AppKitPasteboard(didWrite: { [weak self] in
                 guard let self else { return }
@@ -180,6 +223,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         memoryPressure = pressure
         clipboard.hiddenLinksChanged = { LinkPreviewStore.shared.setHiddenAddresses($0) }
         clipboard.statisticsTicket = { [weak self] in self?.statistics.ticket }
+        clipboard.usageTicket = { [weak self] in
+            guard let self, self.consent.localUsage, !self.privacy.isProtected else { return nil }
+            return self.usage.ticket()
+        }
+        clipboard.didCaptureUsage = { [weak self] ticket, item in
+            guard let self, self.consent.localUsage, !self.privacy.isProtected else { return }
+            self.usage.recordCapture(item, ticket: ticket)
+            self.refreshIntelligence()
+        }
+        clipboard.didExportUsage = { [weak self] ticket, item, action in
+            guard let self, self.consent.localUsage, !self.privacy.isProtected else { return }
+            self.usage.recordExport(item, action: action, ticket: ticket)
+            self.refreshIntelligence()
+        }
         clipboard.didMeasureCapture = { [weak self] ticket, measurement in
             self?.statistics.record(measurement, ticket: ticket)
         }
@@ -310,6 +367,45 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         var guardedActions = actions
         guardedActions.revealSecret = { [weak stateStore] in stateStore?.revealSecret($0) }
+        guardedActions.redact = { [weak stateStore, weak clipboard] id in
+            guard let stateStore, let clipboard, !stateStore.isProtected, stateStore.panelVisible,
+                let item = clipboard.item(for: id), item.splitGroup == nil,
+                !item.pinnedMetadata.hidesContent, item.secretMatch == nil,
+                let text = item.payload.transformableText, !text.isEmpty
+            else { return }
+            do {
+                let result = try RedactionEngine().redact(text)
+                stateStore.beginRedaction(
+                    RedactionSession(sourceID: item.id, originalText: text, result: result))
+            } catch {
+                stateStore.failRedaction(localized("This item is too large to redact safely."))
+            }
+        }
+        guardedActions.processWithAI = { [weak self, weak stateStore, weak clipboard] id in
+            guard let self, let stateStore, let clipboard, !stateStore.isProtected, stateStore.panelVisible,
+                let item = clipboard.item(for: id), item.splitGroup == nil,
+                !item.pinnedMetadata.hidesContent, item.secretMatch == nil,
+                item.payload.transformableText?.isEmpty == false,
+                let intelligence = self.intelligence
+            else { return }
+            let recipes = intelligence.recipes
+            let providers = intelligence.providerSettings
+            guard let recipe = recipes.first, let provider = providers.first else { return }
+            stateStore.beginExternalAIComposer(
+                ExternalAIComposerSession(
+                    sourceID: item.id, recipes: recipes, providers: providers,
+                    selectedRecipeID: recipe.id, selectedProviderID: provider.id, scope: .currentCard))
+        }
+        guardedActions.exportText = { [weak self, weak stateStore, weak clipboard] text, forPaste in
+            guard let self, let stateStore, let clipboard, !stateStore.isProtected,
+                clipboard.exportText(text, forPaste: forPaste)
+            else { return false }
+            if forPaste {
+                self.panelController?.hide()
+                self.panelController?.pasteToPreviousApplication()
+            }
+            return true
+        }
         guardedActions.split = { [weak stateStore, weak clipboard] id in
             guard let stateStore, let clipboard, !stateStore.isProtected else { return }
             guard let card = stateStore.state.cards.first(where: { $0.id == id }), !card.contentHidden else { return }
@@ -326,6 +422,44 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             stateStore.pinMetadataEditing = editing
         }
         guardedActions.cardMenuChanged = { [weak stateStore] in stateStore?.cardMenuOpen = $0 }
+        stateStore.prepareExternalAI = { [weak self, weak stateStore, weak clipboard] composer in
+            guard let self, let stateStore, let clipboard, let intelligence = self.intelligence,
+                let recipe = composer.selectedRecipe, let item = clipboard.item(for: composer.sourceID)
+            else { return }
+            do {
+                let preview = try intelligence.prepareExternalAI(
+                    recipe: recipe, item: item, providerID: composer.selectedProviderID)
+                stateStore.beginExternalAI(preview)
+            } catch {
+                stateStore.failExternalAIComposer(
+                    localized("The AI request could not be prepared. Review the settings and try again."))
+            }
+        }
+        stateStore.externalAIRequest = { [weak self, weak clipboard] session in
+            guard let self, let intelligence = self.intelligence else {
+                throw IntelligenceController.Failure.unavailable
+            }
+            return try await intelligence.performExternalAI(
+                session, currentItem: clipboard?.item(for: session.sourceID)
+            ).text
+        }
+        stateStore.cancelExternalAI = { [weak self] token in
+            self?.intelligence?.cancelExternalAI(token)
+        }
+        stateStore.retryExternalAIRequest = { [weak self, weak stateStore, weak clipboard] preview in
+            guard let self, let stateStore, let clipboard, let intelligence = self.intelligence,
+                let item = clipboard.item(for: preview.sourceID)
+            else { return }
+            intelligence.cancelExternalAI(preview.confirmationToken)
+            do {
+                let fresh = try intelligence.prepareExternalAI(
+                    recipe: preview.recipe, item: item, providerID: preview.preview.providerID)
+                stateStore.beginExternalAI(fresh)
+            } catch {
+                stateStore.failExternalAI(
+                    localized("The AI request could not be prepared. Review the settings and try again."))
+            }
+        }
         guardedActions = guardedActions.guarded { [weak stateStore] in stateStore?.isProtected != false }
         let panelController = PanelController(
             uiFactory: uiFactory,
@@ -356,6 +490,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self?.statisticsUI?.release()
                 self?.statisticsUI = nil
                 self?.copySoundPlayer.stop()
+                self?.usage.invalidatePending()
+                self?.intelligence?.invalidateExternalAI()
             }
             self?.thumbnailPreparation?.setPrivacy(protected)
             stateStore?.setPrivacy(protected)
@@ -510,6 +646,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             NSApp.terminate(nil)
         }
+    }
+
+    private func refreshIntelligence() {
+        intelligence?.refresh(items: clipboard?.recommendationItems() ?? [])
     }
 
     /// Uses only the isolated smoke preferences/history. No clipboard polling,
@@ -831,7 +971,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let handle = uiFactory.makeOnboardingWindow(
             context: OnboardingUIContext(
                 state: state, bindings: keyBindings, general: generalSettings, appearance: appearance,
-                loginItem: loginItem,
+                loginItem: loginItem, consent: consent,
                 actions: OnboardingActions(
                     allowClipboard: { [weak self] in
                         self?.clipboard?.requestClipboardAccess()
@@ -910,6 +1050,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func makeSettingsWindow(initialPage: SettingsPage) -> AppWindowHandle {
+        refreshIntelligence()
         let clearHistory: () -> Void = { [weak self] in self?.clipboard?.clear() }
         let showWelcomeGuide = { [weak self] in
             guard let self, self.developerMode.showsTools else { return }
@@ -921,15 +1062,38 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         let cancelClipboardPreview: () -> Void = { [weak self] in self?.panelController?.cancelSizePreview() }
         let canFocusSearch = { [weak self] in self?.keyBindings.recordingAction == nil }
+        let recommendationPreview: (LocalRecommendationKind, String) -> [String] = { [weak self] kind, id in
+            guard let self, let clipboard = self.clipboard else { return [] }
+            return self.intelligence?.recommendationPreview(kind, id: id, in: clipboard.recommendationItems()) ?? []
+        }
+        let approvePinSuggestion: (String) -> Bool = { [weak self] id in
+            guard let self, let clipboard = self.clipboard, let intelligence = self.intelligence else { return false }
+            return intelligence.approvePinSuggestion(id, in: clipboard.recommendationItems()) { item in
+                clipboard.togglePin(item.id)
+                return clipboard.item(for: item.id)?.isPinned == true
+            }
+        }
+        let exportText: (String, Bool) -> Bool = { [weak self] text, forPaste in
+            guard let self, let clipboard = self.clipboard, !self.privacy.isProtected else { return false }
+            guard clipboard.exportText(text, forPaste: forPaste) else { return false }
+            if forPaste {
+                self.panelController?.hide()
+                self.panelController?.pasteToPreviousApplication()
+            }
+            return true
+        }
 
         return uiFactory.makeSettingsWindow(
             context: SettingsUIContext(
                 bindings: keyBindings, general: generalSettings, loginItem: loginItem, vimBindings: vimKeymap,
                 privacy: privacy, appearance: appearance, updateChecker: updateChecker, search: settingsSearch,
-                developerMode: developerMode, clearHistory: clearHistory, showWelcomeGuide: showWelcomeGuide,
+                developerMode: developerMode, consent: consent, clearHistory: clearHistory,
+                showWelcomeGuide: showWelcomeGuide,
                 exportDiagnostics: exportDiagnostics, previewClipboard: previewClipboard,
                 cancelClipboardPreview: cancelClipboardPreview, canFocusSearch: canFocusSearch,
-                statistics: statistics, showStatistics: { [weak self] in self?.showStatistics() }),
+                statistics: statistics, showStatistics: { [weak self] in self?.showStatistics() },
+                intelligence: intelligence, recommendationPreview: recommendationPreview,
+                approvePinSuggestion: approvePinSuggestion, exportText: exportText),
             initialPage: initialPage)
     }
 

@@ -54,6 +54,11 @@ extension MacOS26SettingsView {
             if let statistics {
                 MacOS26ClipboardStatisticsSettings(store: statistics, openStatistics: showStatistics)
             }
+        case .privacyData:
+            // The macOS 26 surface is handed off separately. Until it adopts
+            // the shared consent model, the shared section must not pretend
+            // to provide controls that this renderer cannot display.
+            EmptyView()
         case .secretRecognition:
             secretRecognitionSection
         case .network:

@@ -217,6 +217,7 @@ struct MacOS15PinnedListView: View {
         .macOS15CardActionPopover(item: $actionCard) { card in
             MacOS15CardActionMenu(
                 card: card, actions: actions, keyBindings: keyBindings, pinnedWorkspace: true,
+                capabilities: store.cardMenuCapabilities,
                 perform: { perform(card, $0) },
                 editPinnedItem: {
                     actionCard = nil; editing = card

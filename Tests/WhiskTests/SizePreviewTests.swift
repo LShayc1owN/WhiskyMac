@@ -88,7 +88,8 @@ import Testing
                 rootView: MacOS15SettingsView(
                     store: KeyBindingsStore(defaults: sandbox.defaults), general: general,
                     loginItem: LoginItemManager(), vimBindings: VimBindingsStore(defaults: sandbox.defaults),
-                    appearance: appearance, search: search
+                    appearance: appearance, search: search,
+                    consent: PrivacyConsentStore(defaults: sandbox.defaults)
                 ).environment(\.settingsAccessibilityOverride, SettingsAccessibilityValues(reduceMotion: true)))
             let window = NSWindow(contentViewController: hosting)
             window.isReleasedWhenClosed = false

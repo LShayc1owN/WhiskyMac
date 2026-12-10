@@ -28,7 +28,8 @@ import Testing
             loginItem: LoginItemManager(), vimBindings: VimBindingsStore(defaults: defaults),
             privacy: PrivacyController(defaults: defaults), appearance: appearance,
             updateChecker: UpdateChecker(defaults: defaults),
-            search: search, developerMode: DeveloperModeStore(defaults: defaults, channel: .debug))
+            search: search, developerMode: DeveloperModeStore(defaults: defaults, channel: .debug),
+            consent: PrivacyConsentStore(defaults: defaults))
         let handle = AppUISelector.make().makeSettingsWindow(context: context, initialPage: .appearance)
         let surface = try #require(handle.window.contentView as? TestHostingSurface)
         let root = surface.renderedRoot

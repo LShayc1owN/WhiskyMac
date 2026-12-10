@@ -15,6 +15,7 @@ enum OnboardingPage: Int, CaseIterable, Identifiable {
     case practice = 2
     case tools = 3
     case privacy = 4
+    case privacyData = 9
     case preferences = 5
     case guide = 6
     case ready = 7
@@ -39,6 +40,7 @@ enum OnboardingPage: Int, CaseIterable, Identifiable {
         case .practice: localized("Try it out")
         case .tools: localized("Everyday tools")
         case .privacy: localized("Privacy")
+        case .privacyData: localized("Privacy & Data")
         case .preferences: localized("More settings and configuration")
         case .guide: localized("Quick reference")
         case .ready: localized("All set")

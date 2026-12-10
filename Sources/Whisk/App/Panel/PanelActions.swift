@@ -56,7 +56,15 @@ struct PanelActions {
     var cardMenuChanged: (Bool) -> Void = { _ in }
     var revealSecret: (UUID) -> Void = { _ in }
     var split: (UUID) -> Void = { _ in }
+    /// Opens the local-only redaction session for one current card.
+    var redact: (UUID) -> Void = { _ in }
+    /// Opens the external-AI composer without making a request.
+    var processWithAI: (UUID) -> Void = { _ in }
+    /// Writes an explicit auxiliary-session result to the pasteboard.
+    var exportText: (String, Bool) -> Bool = { _, _ in false }
     var preparePinned: (Bool) -> Void = { _ in }
+    /// Adds an explicit, user-approved result as a new history card.
+    var addResult: (Payload, SourceApp?, Data?) -> Bool = { _, _, _ in false }
 }
 
 extension PanelActions {
@@ -108,7 +116,13 @@ extension PanelActions {
             cardMenuChanged: { self.cardMenuChanged($0) },
             revealSecret: { if !isProtected() { self.revealSecret($0) } },
             split: { if !isProtected() { self.split($0) } },
-            preparePinned: { self.preparePinned($0) }
+            redact: { if !isProtected() { self.redact($0) } },
+            processWithAI: { if !isProtected() { self.processWithAI($0) } },
+            exportText: { text, paste in !isProtected() && self.exportText(text, paste) },
+            preparePinned: { self.preparePinned($0) },
+            addResult: { payload, source, rtf in
+                !isProtected() && self.addResult(payload, source, rtf)
+            }
         )
     }
 }

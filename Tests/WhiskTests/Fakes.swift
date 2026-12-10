@@ -93,6 +93,7 @@ final class ScriptedPasteboard: Pasteboard {
     var access: PasteboardAccess = .granted
     private(set) var written: [Payload] = []
     private(set) var writtenRTF: [Data?] = []
+    private(set) var writtenForPaste: [Payload] = []
     private(set) var accessRequests = 0
 
     private var paused = false
@@ -115,6 +116,12 @@ final class ScriptedPasteboard: Pasteboard {
     func write(_ payload: Payload, rtf: Data?) {
         written.append(payload)
         writtenRTF.append(rtf)
+    }
+
+    func writeForPaste(_ payload: Payload, rtf: Data?) {
+        written.append(payload)
+        writtenRTF.append(rtf)
+        writtenForPaste.append(payload)
     }
 }
 

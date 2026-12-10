@@ -29,8 +29,13 @@ struct MacOS15SettingsView: View {
     @ObservedObject var updateChecker = UpdateChecker()
     @ObservedObject var search = SettingsSearchModel()
     @ObservedObject var developerMode = DeveloperModeStore()
+    @ObservedObject var consent: PrivacyConsentStore
     var statistics: ClipboardStatisticsStore?
     var showStatistics: () -> Void = {}
+    var intelligence: IntelligenceController?
+    var recommendationPreview: (LocalRecommendationKind, String) -> [String] = { _, _ in [] }
+    var approvePinSuggestion: (String) -> Bool = { _ in false }
+    var exportText: (String, Bool) -> Bool = { _, _ in false }
     @State private var exportingDiagnostics = false
     @State private var showingDiagnosticsFailure = false
     @State private var copySoundPlayer = CopySoundPlayer()
@@ -46,6 +51,7 @@ struct MacOS15SettingsView: View {
     @State private var sidebarDragStart: CGFloat?
     @State private var detectionCoverageExpanded = false
     @State private var temporarySessionsExpanded = false
+    @State private var confirmingOptionalDataDeletion = false
     @State var selectedPage = SettingsPage.general
     @SettingsAccessibility private var accessibility
     @Environment(\.colorScheme) private var scheme
@@ -86,7 +92,8 @@ struct MacOS15SettingsView: View {
             automaticProtection: privacy.automaticEnabled, vimEnabled: general.vimNavigation,
             showsDeveloperTools: developerMode.showsTools,
             recognizesSecrets: general.secretRecognition.enabled, showsQuickCardActions: true,
-            statisticsClickMode: appearance.statisticsStatusClick.enabled)
+            statisticsClickMode: appearance.statisticsStatusClick.enabled,
+            showsIntelligence: intelligence != nil && !privacy.isProtected)
     }
 
     var body: some View {
@@ -681,6 +688,19 @@ struct MacOS15SettingsView: View {
             case .screenSharingProtection: screenSharingProtectionSection
             case .sensitiveAccess: sensitiveAccessSection
             case .secretRecognition: secretRecognitionSection
+            case .clipboardStatistics:
+                if let statistics {
+                    MacOS15ClipboardStatisticsSettings(
+                        store: statistics, consent: consent, openStatistics: showStatistics)
+                }
+            case .privacyData:
+                privacyDataSection
+                if let intelligence, !privacy.isProtected {
+                    MacOS15IntelligenceSettingsView(
+                        controller: intelligence, consent: consent,
+                        recommendationPreview: recommendationPreview,
+                        approvePinSuggestion: approvePinSuggestion, exportText: exportText)
+                }
             case .network: networkSection
             default: EmptyView()
             }
@@ -1424,6 +1444,79 @@ struct MacOS15SettingsView: View {
                 .font(typography.font(.caption)).foregroundStyle(.secondary)
         } header: {
             Text(localized("Secret Recognition"))
+        }
+    }
+
+    private var privacyDataSection: some View {
+        Section {
+            Toggle(
+                localized("Record clipboard usage frequency"),
+                isOn: Binding(get: { consent.localUsage }, set: consent.setLocalUsage)
+            )
+            .macOS15SettingsSearchAnchor("localUsageConsent")
+            Text(
+                localized(
+                    "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
+                )
+            )
+            .font(typography.font(.caption))
+            .foregroundStyle(.secondary)
+
+            Toggle(
+                localized("Local intelligent organization"),
+                isOn: Binding(get: { consent.localIntelligence }, set: consent.setLocalIntelligence)
+            )
+            .macOS15SettingsSearchAnchor("localIntelligenceConsent")
+            Text(
+                localized(
+                    "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
+                )
+            )
+            .font(typography.font(.caption))
+            .foregroundStyle(.secondary)
+
+            Toggle(
+                localized("External AI processing"),
+                isOn: Binding(get: { consent.externalAI }, set: consent.setExternalAI)
+            )
+            .macOS15SettingsSearchAnchor("externalAIConsent")
+            Text(
+                localized(
+                    "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
+                )
+            )
+            .font(typography.font(.caption))
+            .foregroundStyle(.secondary)
+
+            Button(localized("Delete optional data…"), systemImage: "trash", role: .destructive) {
+                confirmingOptionalDataDeletion = true
+            }
+            .macOS15SettingsAction()
+            .disabled(
+                !consent.localStatistics && !consent.localUsage && !consent.localIntelligence
+                    && !consent.externalAI
+            )
+            .confirmationDialog(
+                localized("Revoke optional data consent and delete its data?"),
+                isPresented: $confirmingOptionalDataDeletion
+            ) {
+                Button(localized("Revoke and delete"), role: .destructive) { consent.revokeAllOptionalData() }
+                Button(localized("Cancel"), role: .cancel) {}
+            } message: {
+                Text(
+                    localized(
+                        "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed."
+                    )
+                )
+            }
+        } header: {
+            Text(localized("Privacy and Data"))
+        } footer: {
+            Text(
+                localized(
+                    "Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste."
+                )
+            )
         }
     }
 

@@ -25,6 +25,7 @@ struct MacOS15ItemCardView: View, Equatable {
     var hoverEnabled = true
     var cardNumber: Int? = nil
     var quickActionsEnabled = false
+    var menuCapabilities = CardMenuCapabilities()
     @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
     var canExport: () -> Bool = { true }
     var onInteraction: ((CardAction) -> Void)? = nil
@@ -56,6 +57,7 @@ struct MacOS15ItemCardView: View, Equatable {
             && lhs.isPanelVisible == rhs.isPanelVisible
             && lhs.hoverEnabled == rhs.hoverEnabled
             && lhs.cardNumber == rhs.cardNumber && lhs.quickActionsEnabled == rhs.quickActionsEnabled
+            && lhs.menuCapabilities == rhs.menuCapabilities
     }
 
     @Environment(\.colorScheme) private var scheme
@@ -180,6 +182,7 @@ struct MacOS15ItemCardView: View, Equatable {
                 } else {
                     MacOS15CardActionMenu(
                         card: card, actions: actions, keyBindings: keyBindings,
+                        capabilities: menuCapabilities,
                         perform: perform, editPinnedItem: { setEditingPin(true) },
                         dismiss: { showingMenu = false }
                     )

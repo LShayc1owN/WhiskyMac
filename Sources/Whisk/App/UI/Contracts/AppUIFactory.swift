@@ -11,6 +11,7 @@ struct SettingsUIContext {
     let updateChecker: UpdateChecker
     let search: SettingsSearchModel
     let developerMode: DeveloperModeStore
+    let consent: PrivacyConsentStore
     var clearHistory: () -> Void = {}
     var showWelcomeGuide: () -> Void = {}
     var exportDiagnostics: () async throws -> Void = {}
@@ -19,6 +20,17 @@ struct SettingsUIContext {
     var canFocusSearch: () -> Bool = { true }
     var statistics: ClipboardStatisticsStore?
     var showStatistics: () -> Void = {}
+    /// Optional local recommendations, templates and external providers.
+    /// The macOS 15 settings surface owns their presentation; macOS 26 can
+    /// adopt the same controller without changing its factory contract.
+    var intelligence: IntelligenceController?
+    var recommendationPreview: (LocalRecommendationKind, String) -> [String] = { _, _ in [] }
+    /// Resolves and pins one current recommendation. Returning false keeps
+    /// the suggestion available when the history mutation fails.
+    var approvePinSuggestion: (String) -> Bool = { _ in false }
+    /// Writes an explicitly expanded template result without reading the
+    /// pasteboard. The composition root performs the write.
+    var exportText: (String, Bool) -> Bool = { _, _ in false }
 }
 
 struct StatisticsUIContext {
@@ -33,6 +45,7 @@ struct OnboardingUIContext {
     let general: GeneralSettingsStore
     let appearance: AppearanceSettingsStore
     let loginItem: LoginItemManager
+    let consent: PrivacyConsentStore
     let actions: OnboardingActions
 }
 

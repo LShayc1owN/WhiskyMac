@@ -105,7 +105,8 @@ struct MacOS15HistoryCardRail: View {
             card: card, actions: actions, keyBindings: keyBindings,
             showsSelection: !store.cursorOnSearch, side: store.cardSide, interactions: store.interactions,
             isPanelVisible: store.panelVisible, hoverEnabled: !store.cardMenuOpen && !store.pinMetadataEditing,
-            cardNumber: number, quickActionsEnabled: store.quickCardActions, canExport: canExport,
+            cardNumber: number, quickActionsEnabled: store.quickCardActions,
+            menuCapabilities: store.cardMenuCapabilities, canExport: canExport,
             onInteraction: { action in store.interact(card, action: action, actions: actions) },
             onHoverPreview: { store.hoverPreview(card, actions: actions) },
             onHoverChanged: { inside in store.cardHoverChanged(card.id, inside: inside) }

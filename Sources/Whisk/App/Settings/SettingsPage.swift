@@ -72,7 +72,7 @@ enum SettingsSectionID: String, CaseIterable, Identifiable {
     case statusIcons, navigation, colors, cards, filterTags
     case retention, clearHistory
     case filters, normalInteractions, privacyInteractions, pinnedItems
-    case screenSharingProtection, sensitiveAccess, secretRecognition, clipboardStatistics, network
+    case screenSharingProtection, sensitiveAccess, secretRecognition, clipboardStatistics, privacyData, network
     case globalShortcuts, panelShortcuts, vim, resetShortcuts
     case aboutApp, aboutDeveloper, licenses
     case debugging
@@ -86,7 +86,9 @@ enum SettingsSectionID: String, CaseIterable, Identifiable {
         case .statusIcons, .navigation, .colors, .cards, .filterTags: .appearance
         case .retention, .clearHistory: .history
         case .filters, .normalInteractions, .privacyInteractions, .pinnedItems: .interactions
-        case .screenSharingProtection, .sensitiveAccess, .secretRecognition, .clipboardStatistics, .network: .privacy
+        case .screenSharingProtection, .sensitiveAccess, .secretRecognition, .clipboardStatistics, .privacyData,
+            .network:
+            .privacy
         case .globalShortcuts, .panelShortcuts, .vim, .resetShortcuts: .shortcuts
         case .aboutApp, .aboutDeveloper, .licenses: .about
         }
@@ -114,6 +116,7 @@ enum SettingsSectionID: String, CaseIterable, Identifiable {
         case .sensitiveAccess: settingsSearchText("Sensitive access")
         case .secretRecognition: settingsSearchText("Secret Recognition")
         case .clipboardStatistics: settingsSearchText("Clipboard statistics")
+        case .privacyData: settingsSearchText("Privacy and Data")
         case .network: settingsSearchText("Online content")
         case .globalShortcuts: settingsSearchText("Global shortcuts")
         case .panelShortcuts: settingsSearchText("Inside the clipboard panel")

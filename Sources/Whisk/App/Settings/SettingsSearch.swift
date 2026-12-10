@@ -29,6 +29,7 @@ struct SettingsSearchContext: Equatable {
     var recognizesSecrets = true
     var showsQuickCardActions = false
     var statisticsClickMode = false
+    var showsIntelligence = false
 }
 
 struct SettingsSearchEntry: Identifiable {
@@ -56,6 +57,7 @@ struct SettingsSearchEntry: Identifiable {
         case .screenSharingProtection, .sensitiveAccess: "hand.raised.fill"
         case .secretRecognition: ContentCategory.secret.symbolName
         case .clipboardStatistics: "chart.bar.xaxis"
+        case .privacyData: "hand.raised.circle"
         case .network: "network"
         case .resetShortcuts: "arrow.counterclockwise"
         case .licenses: "doc.text"
@@ -243,6 +245,20 @@ struct SettingsSearchIndex {
             add("classifySecrets", .secretRecognition, settingsSearchText("Categorize secrets"))
         }
         add("statisticsConsent", .clipboardStatistics, settingsSearchText("Record clipboard statistics"))
+        add(
+            "privacyData", .privacyData, settingsSearchText("Privacy and Data"),
+            keywords: settingsSearchText("consent authorization data processing"))
+        add("localUsageConsent", .privacyData, settingsSearchText("Record clipboard usage frequency"))
+        add("localIntelligenceConsent", .privacyData, settingsSearchText("Local intelligent organization"))
+        add("externalAIConsent", .privacyData, settingsSearchText("External AI processing"))
+        if context.showsIntelligence {
+            add("usageSummary", .privacyData, settingsSearchText("Usage summary"))
+            add("smartPinSuggestions", .privacyData, settingsSearchText("Smart Pins"))
+            add("smartGroupSuggestions", .privacyData, settingsSearchText("Smart Groups"))
+            add("smartTemplateSuggestions", .privacyData, settingsSearchText("Smart Templates"))
+            add("templateCards", .privacyData, settingsSearchText("Template cards"))
+            add("aiProviders", .privacyData, settingsSearchText("AI providers"))
+        }
         add("linkPreviews", .network, settingsSearchText("Fetch link previews"))
         for action in KeyAction.allCases {
             add("shortcut.\(action.rawValue)", action.isGlobal ? .globalShortcuts : .panelShortcuts, action.searchTitle)

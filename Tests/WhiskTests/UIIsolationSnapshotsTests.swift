@@ -33,13 +33,15 @@ import Testing
                 MacOS15SettingsView(
                     store: bindings, general: general, loginItem: login,
                     vimBindings: VimBindingsStore(defaults: defaults.defaults), privacy: privacy,
-                    appearance: appearance, search: search
+                    appearance: appearance, search: search,
+                    consent: PrivacyConsentStore(defaults: defaults.defaults)
                 )
                 .environment(\.colorScheme, scheme),
                 size: CGSize(width: 840, height: 720), name: "settings-\(suffix)", destination: destination)
             try save(
                 MacOS15OnboardingView(
-                    state: onboarding, bindings: bindings, general: general, appearance: appearance, loginItem: login
+                    state: onboarding, bindings: bindings, general: general, appearance: appearance, loginItem: login,
+                    consent: PrivacyConsentStore(defaults: defaults.defaults)
                 )
                 .environment(\.colorScheme, scheme),
                 size: CGSize(width: 980, height: 700), name: "onboarding-\(suffix)", destination: destination)

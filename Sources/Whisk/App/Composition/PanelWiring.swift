@@ -167,6 +167,10 @@ enum PanelWiring {
 
             preparePinned: { locked in
                 searchDebounce.cancel(); clipboard.openPinnedWorkspace(locked: locked)
+            },
+            addResult: { payload, source, rtf in
+                searchDebounce.flush()
+                return clipboard.addResult(payload: payload, source: source, rtf: rtf)
             }
         )
     }

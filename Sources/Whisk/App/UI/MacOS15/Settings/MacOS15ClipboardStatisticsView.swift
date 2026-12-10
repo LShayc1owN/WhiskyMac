@@ -4,6 +4,7 @@ import SwiftUI
 
 struct MacOS15ClipboardStatisticsSettings: View {
     @ObservedObject var store: ClipboardStatisticsStore
+    @ObservedObject var consent: PrivacyConsentStore
     let openStatistics: () -> Void
     @State private var confirmsClear = false
 
@@ -27,7 +28,7 @@ struct MacOS15ClipboardStatisticsSettings: View {
         } footer: {
             Text(
                 localized(
-                    "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals."
+                    "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals."
                 ))
         }
     }

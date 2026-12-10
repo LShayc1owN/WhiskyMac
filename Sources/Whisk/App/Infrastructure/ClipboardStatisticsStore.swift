@@ -8,26 +8,43 @@ import Foundation
 /// The preference contains aggregate counters only, never individual events.
 @MainActor
 final class ClipboardStatisticsStore: ObservableObject {
-    static let storageKey = "clipboardStatistics.v1"
+    nonisolated static let storageKey = "clipboardStatistics.v1"
 
     @Published private(set) var totals: [String: ClipboardAppTotal]?
     @Published private(set) var isProtected = false
     private let defaults: UserDefaults
+    private let consent: PrivacyConsentStore?
     private let fileSize: @Sendable (String) -> UInt64?
     private let queue = OperationQueue()
     private var generation: UInt64 = 0
 
-    var isEnabled: Bool { totals != nil }
+    /// The consent store is the only user-facing source of truth. A store
+    /// created without one keeps the legacy standalone behaviour for tests.
+    var isEnabled: Bool { consent.map(\.localStatistics) ?? (totals != nil) }
     var ticket: UInt64? { isEnabled && !isProtected ? generation : nil }
 
     init(
         defaults: UserDefaults,
+        consent: PrivacyConsentStore? = nil,
         fileSize: @escaping @Sendable (String) -> UInt64? = ClipboardFileSize.regularFileBytes
     ) {
         self.defaults = defaults
+        self.consent = consent
         self.fileSize = fileSize
-        totals = defaults.data(forKey: Self.storageKey).flatMap {
-            try? JSONDecoder().decode([String: ClipboardAppTotal].self, from: $0)
+        if let consent {
+            if consent.localStatistics {
+                totals =
+                    defaults.data(forKey: Self.storageKey).flatMap {
+                        try? JSONDecoder().decode([String: ClipboardAppTotal].self, from: $0)
+                    } ?? [:]
+            } else {
+                defaults.removeObject(forKey: Self.storageKey)
+                totals = nil
+            }
+        } else {
+            totals = defaults.data(forKey: Self.storageKey).flatMap {
+                try? JSONDecoder().decode([String: ClipboardAppTotal].self, from: $0)
+            }
         }
         queue.maxConcurrentOperationCount = 1
         queue.qualityOfService = .utility
@@ -35,8 +52,21 @@ final class ClipboardStatisticsStore: ObservableObject {
 
     func setEnabled(_ enabled: Bool) {
         guard enabled != isEnabled else { return }
+        if let consent {
+            consent.setLocalStatistics(enabled)
+            applyConsent(enabled)
+        } else {
+            invalidatePending()
+            replaceTotals(enabled ? [:] : nil)
+        }
+    }
+
+    /// Reconciles the aggregate with the consent store without writing the
+    /// consent back. Revocation invalidates pending file-size work first.
+    func applyConsent(_ enabled: Bool) {
+        guard enabled != (totals != nil) || (enabled && totals?.isEmpty == true) else { return }
         invalidatePending()
-        replaceTotals(enabled ? [:] : nil)
+        replaceTotals(enabled ? (totals ?? [:]) : nil)
     }
 
     func clear() {

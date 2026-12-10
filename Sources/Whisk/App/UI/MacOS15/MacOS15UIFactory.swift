@@ -13,9 +13,12 @@ final class MacOS15UIFactory: AppUIFactory {
                 exportDiagnostics: context.exportDiagnostics, previewClipboard: context.previewClipboard,
                 cancelClipboardPreview: context.cancelClipboardPreview, appearance: context.appearance,
                 updateChecker: context.updateChecker, search: context.search,
-                developerMode: context.developerMode, statistics: context.statistics,
-                showStatistics: context.showStatistics, selectedSection: context.search.lastViewedSection,
-                selectedPage: initialPage))
+                developerMode: context.developerMode, consent: context.consent,
+                statistics: context.statistics,
+                showStatistics: context.showStatistics, intelligence: context.intelligence,
+                recommendationPreview: context.recommendationPreview,
+                approvePinSuggestion: context.approvePinSuggestion, exportText: context.exportText,
+                selectedSection: context.search.lastViewedSection, selectedPage: initialPage))
         let window = NSWindow(contentViewController: hosting)
         window.setContentSize(hosting.view.fittingSize)
         window.styleMask.remove([.resizable, .miniaturizable])
@@ -63,7 +66,8 @@ final class MacOS15UIFactory: AppUIFactory {
         let hosting = NSHostingController(
             rootView: MacOS15OnboardingView(
                 state: context.state, bindings: context.bindings, general: context.general,
-                appearance: context.appearance, loginItem: context.loginItem, actions: context.actions))
+                appearance: context.appearance, loginItem: context.loginItem, consent: context.consent,
+                actions: context.actions))
         let window = NSWindow(contentViewController: hosting)
         MacOS15OnboardingWindowConfiguration.apply(to: window)
         window.appearance = context.appearance.settingsAppearance.nsAppearance
@@ -107,6 +111,19 @@ final class MacOS15UIFactory: AppUIFactory {
 
     func makeSplitContent(context: HistoryUIContext, dismiss: @escaping () -> Void) -> SplitUIContent? {
         let store = context.store
+        if store.redactionSession != nil || store.redactionFailure != nil {
+            return auxiliaryContent(
+                MacOS15RedactionView(store: store, actions: context.actions, dismiss: dismiss), store: store,
+                preferredSize: NSSize(width: 640, height: 640))
+        }
+        if store.externalAIComposer != nil || store.externalAIComposerFailure != nil
+            || store.externalAIPreview != nil || store.externalAIResult != nil
+            || store.externalAIFailure != nil
+        {
+            return auxiliaryContent(
+                MacOS15ExternalAIView(store: store, actions: context.actions, dismiss: dismiss), store: store,
+                preferredSize: NSSize(width: 680, height: 700))
+        }
         if store.revealedSecret != nil {
             return auxiliaryContent(
                 MacOS15SecretRevealView(store: store, dismiss: dismiss), store: store,

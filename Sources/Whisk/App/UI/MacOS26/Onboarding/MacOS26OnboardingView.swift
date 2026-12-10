@@ -306,6 +306,7 @@ struct MacOS26OnboardingView: View {
         case .practice: practice
         case .tools: tools
         case .privacy: privacy
+        case .privacyData: EmptyView()
         case .preferences: preferences
         case .guide: guide
         case .ready: ready

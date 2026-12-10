@@ -90,7 +90,8 @@ struct AppUIFactoryTests {
                 bindings: bindings, general: general, loginItem: loginItem,
                 vimBindings: VimBindingsStore(defaults: defaults), privacy: PrivacyController(defaults: defaults),
                 appearance: appearance, updateChecker: UpdateChecker(defaults: defaults),
-                search: search, developerMode: DeveloperModeStore(defaults: defaults)),
+                search: search, developerMode: DeveloperModeStore(defaults: defaults),
+                consent: PrivacyConsentStore(defaults: defaults)),
             initialPage: .history)
         defer { settings.release() }
         settings.prepareForPresentation()
@@ -109,6 +110,7 @@ struct AppUIFactoryTests {
         let guide = factory.makeOnboardingWindow(
             context: OnboardingUIContext(
                 state: state, bindings: bindings, general: general, appearance: appearance, loginItem: loginItem,
+                consent: PrivacyConsentStore(defaults: defaults),
                 actions: OnboardingActions()))
         defer { guide.release() }
         #expect(guide.window.contentView != nil)

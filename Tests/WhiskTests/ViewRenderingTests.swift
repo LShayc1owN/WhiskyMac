@@ -825,7 +825,9 @@ private func firstScrollView(in view: NSView) -> NSScrollView? {
         let general = GeneralSettingsStore(defaults: sandbox.defaults)
         let vim = VimBindingsStore(defaults: sandbox.defaults)
         let login = LoginItemManager()
-        let view = MacOS15SettingsView(store: bindings, general: general, loginItem: login, vimBindings: vim)
+        let consent = PrivacyConsentStore(defaults: sandbox.defaults)
+        let view = MacOS15SettingsView(
+            store: bindings, general: general, loginItem: login, vimBindings: vim, consent: consent)
 
         #expect(hostOffscreen(view, 560, 720).contentView != nil)
 
@@ -841,7 +843,8 @@ private func firstScrollView(in view: NSView) -> NSScrollView? {
         #expect(hostOffscreen(view, 560, MacOS15SettingsWindowSize.minimumHeight).contentView != nil)
 
         let storeBuild = MacOS15SettingsView(
-            store: bindings, general: general, loginItem: login, vimBindings: vim, distribution: .appStore)
+            store: bindings, general: general, loginItem: login, vimBindings: vim, distribution: .appStore,
+            consent: consent)
         #expect(render(storeBuild, 560, 720) != nil)
     }
 

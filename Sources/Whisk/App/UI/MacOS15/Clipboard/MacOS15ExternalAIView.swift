@@ -1,0 +1,180 @@
+// WhiskyMac: added 2026-12-09 by LinShay (琳曦).
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Upstream attribution: NOTICE. Additional permissions:
+// LICENSE-EXCEPTION-APP-STORE.md and LICENSE-EXCEPTION-WHISKYMAC.md.
+
+import SwiftUI
+
+/// The external-AI boundary: compose locally, review the exact request,
+/// confirm once, then export the returned result. Preparing or closing this
+/// view never performs a request.
+struct MacOS15ExternalAIView: View {
+    @Environment(\.interfaceTypography) private var typography
+
+    @ObservedObject var store: HistoryViewStateStore
+    let actions: PanelActions
+    let dismiss: () -> Void
+    @State private var exportFailure: String?
+
+    var body: some View {
+        MacOS15AuxiliaryDialog {
+            Text(localized("Process with AI…"))
+                .font(typography.font(.headline))
+                .accessibilityAddTraits(.isHeader)
+            if let composer = store.externalAIComposer {
+                composerContent(composer)
+            } else if let result = store.externalAIResult {
+                resultContent(result)
+            } else if let preview = store.externalAIPreview {
+                previewContent(preview)
+            } else {
+                Text(localized("The AI request failed. Review the payload and try again."))
+                    .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let failure = store.externalAIComposerFailure ?? store.externalAIFailure ?? exportFailure {
+                Text(failure)
+                    .foregroundStyle(.red)
+                    .font(typography.font(.caption))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        } footer: {
+            MacOS15DialogActions(close: dismiss) {
+                footerActions
+            }
+        }
+    }
+
+    @ViewBuilder private func composerContent(_ composer: ExternalAIComposerSession) -> some View {
+        Text(localized("Choose an action and provider. The next page shows the exact text before anything is sent."))
+            .font(typography.font(.caption))
+            .foregroundStyle(.secondary)
+        MacOS15SettingsPicker(
+            localized("Action"), selection: recipeBinding(composer), display: { recipeName($0, composer) }
+        ) {
+            ForEach(composer.recipes) { recipe in Text(recipe.name).tag(recipe.id) }
+        }
+        MacOS15SettingsPicker(
+            localized("Provider"), selection: providerBinding(composer), display: { providerName($0, composer) }
+        ) {
+            ForEach(composer.providers) { provider in Text(provider.name).tag(provider.id) }
+        }
+        Text(composer.scope.label)
+            .font(typography.font(.caption))
+            .foregroundStyle(.secondary)
+    }
+
+    private func previewContent(_ preview: ExternalAIPreviewSession) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(localized("Review the exact request before it leaves this Mac."))
+                .font(typography.font(.caption))
+                .foregroundStyle(.secondary)
+            labeled(localized("Provider"), preview.preview.providerName + " · " + preview.preview.model)
+            labeled(localized("HTTPS endpoint"), preview.endpoint.absoluteString)
+            labeled(localized("Redacted text"), preview.preview.redactedText)
+            labeled(localized("Exact request"), preview.preview.requestText)
+            Text(findingsText(preview.preview.findings.count))
+                .font(typography.font(.caption))
+                .foregroundStyle(.secondary)
+            if store.externalAIInFlight {
+                ProgressView()
+                    .controlSize(.small)
+                    .accessibilityLabel(localized("Sending"))
+            }
+        }
+    }
+
+    private func resultContent(_ result: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(localized("AI result"))
+                .font(typography.font(.headline))
+                .accessibilityAddTraits(.isHeader)
+            labeled(localized("Result"), result)
+            Text(localized("Nothing was added to clipboard history."))
+                .font(typography.font(.caption))
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private var footerActions: some View {
+        if store.externalAIComposer != nil {
+            Button(localized("Review request")) { store.continueExternalAI() }
+                .buttonStyle(MacOS15DialogActionStyle(prominent: true))
+                .keyboardShortcut(.defaultAction)
+        } else if let result = store.externalAIResult {
+            HStack(spacing: 8) {
+                Button(localized("Save as new card")) { export(result, save: true) }
+                    .buttonStyle(MacOS15DialogActionStyle())
+                Button(localized("Copy")) { export(result, save: false) }
+                    .buttonStyle(MacOS15DialogActionStyle())
+                Button(localized("Paste")) { export(result, paste: true) }
+                    .buttonStyle(MacOS15DialogActionStyle(prominent: true))
+                    .keyboardShortcut(.defaultAction)
+            }
+        } else if store.externalAIPreview != nil {
+            if store.externalAIFailure == nil {
+                Button(localized("Send reviewed request")) { store.confirmExternalAI() }
+                    .buttonStyle(MacOS15DialogActionStyle(prominent: true))
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(store.externalAIInFlight)
+            } else {
+                Button(localized("Try again")) { store.retryExternalAI() }
+                    .buttonStyle(MacOS15DialogActionStyle(prominent: true))
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(store.externalAIInFlight)
+            }
+        } else {
+            EmptyView()
+        }
+    }
+
+    private func export(_ text: String, save: Bool = false, paste: Bool = false) {
+        let succeeded = save ? actions.addResult(.text(text), nil, nil) : actions.exportText(text, paste)
+        guard succeeded else {
+            exportFailure = localized("The result could not be exported. Try again.")
+            return
+        }
+        dismiss()
+    }
+
+    private func labeled(_ title: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(typography.font(.caption))
+                .foregroundStyle(.secondary)
+            Text(value)
+                .font(typography.plainText.font(.callout, design: .monospaced))
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(10)
+                .background(.background, in: RoundedRectangle(cornerRadius: 6))
+                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.quaternary))
+        }
+    }
+
+    private func recipeBinding(_ composer: ExternalAIComposerSession) -> Binding<String> {
+        Binding(
+            get: { composer.selectedRecipeID },
+            set: { store.selectExternalAIRecipe($0) })
+    }
+
+    private func providerBinding(_ composer: ExternalAIComposerSession) -> Binding<String> {
+        Binding(
+            get: { composer.selectedProviderID },
+            set: { store.selectExternalAIProvider($0) })
+    }
+
+    private func recipeName(_ id: String, _ composer: ExternalAIComposerSession) -> String {
+        composer.recipes.first(where: { $0.id == id })?.name ?? id
+    }
+
+    private func providerName(_ id: String, _ composer: ExternalAIComposerSession) -> String {
+        composer.providers.first(where: { $0.id == id })?.name ?? id
+    }
+
+    private func findingsText(_ count: Int) -> String {
+        let value = count
+        return localized("\(value) values were replaced.")
+    }
+}

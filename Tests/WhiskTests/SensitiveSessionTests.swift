@@ -270,7 +270,7 @@ import Vision
                     store: KeyBindingsStore(defaults: sandbox.defaults), general: general,
                     loginItem: LoginItemManager(),
                     vimBindings: VimBindingsStore(defaults: sandbox.defaults), privacy: privacy, appearance: appearance,
-                    selectedPage: .privacy))
+                    consent: PrivacyConsentStore(defaults: sandbox.defaults), selectedPage: .privacy))
             let window = NSWindow(
                 contentRect: NSRect(x: 0, y: 0, width: 960, height: 820),
                 styleMask: .borderless, backing: .buffered, defer: false)

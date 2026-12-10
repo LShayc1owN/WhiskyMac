@@ -4,12 +4,20 @@
 <dict>
 	<key>%@ is a clipboard history app based on %@.</key>
 	<string>%@是一款基于%@开发的尽可能做到全能的剪贴板 App，让你的 Mac 输入更轻松简单。</string>
+	<key>%@ related cards</key>
+	<string>%@ related cards</string>
+	<key>%@ uses</key>
+	<string>%@ uses</string>
 	<key>%@, application filter</key>
 	<string>%@，应用筛选</string>
 	<key>%@, kind filter</key>
 	<string>%@，类型筛选</string>
 	<key>%lld pt</key>
 	<string>%lld 点</string>
+	<key>%lld values were replaced.</key>
+	<string>%lld values were replaced.</string>
+	<key>%lld variables</key>
+	<string>%lld variables</string>
 	<key>+ %lld more</key>
 	<string>另有 %lld 项</string>
 	<key>24 hours</key>
@@ -28,8 +36,16 @@
 	<string>一个好点子</string>
 	<key>A little inspiration</key>
 	<string>一点灵感</string>
+	<key>A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically.</key>
+	<string>A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically.</string>
 	<key>AI assistance</key>
 	<string>AI 辅助翻译</string>
+	<key>AI providers</key>
+	<string>AI providers</string>
+	<key>AI result</key>
+	<string>AI result</string>
+	<key>API credential</key>
+	<string>API credential</string>
 	<key>About</key>
 	<string>关于</string>
 	<key>About the developer</key>
@@ -44,14 +60,20 @@
 	<string>辅助功能</string>
 	<key>Accessibility access is needed to check sharing toolbars. Content is hidden as a precaution.</key>
 	<string>检测共享工具栏需要辅助功能权限。当前已预防性遮盖内容。</string>
+	<key>Action</key>
+	<string>Action</string>
 	<key>Actions</key>
 	<string>操作</string>
 	<key>Actions for card %lld</key>
 	<string>卡片 %lld 的操作</string>
 	<key>Add App…</key>
 	<string>添加应用…</string>
+	<key>Add a credential before testing this provider.</key>
+	<string>Add a credential before testing this provider.</string>
 	<key>Add cards to the paste stack and enable its shortcut to paste them in order.</key>
 	<string>把卡片加入粘贴队列，启用队列快捷键即可依次粘贴。</string>
+	<key>Add provider</key>
+	<string>Add provider</string>
 	<key>Add sensitive app…</key>
 	<string>添加敏感应用…</string>
 	<key>Add to Paste Stack</key>
@@ -82,6 +104,8 @@
 	<string>隐私模式下允许搜索</string>
 	<key>Allow type and tag filtering in Privacy Mode</key>
 	<string>隐私模式下允许类型与标签筛选</string>
+	<key>Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically.</key>
+	<string>Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically.</string>
 	<key>Always hide content</key>
 	<string>始终隐藏内容</string>
 	<key>Always show</key>
@@ -94,6 +118,8 @@
 	<string>App 图标样式</string>
 	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</key>
 	<string>App 名称、次数和体积只保存在这台 Mac 上。开启后开始记录，关闭会清空统计。</string>
+	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals.</key>
+	<string>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals.</string>
 	<key>Appearance</key>
 	<string>外观</string>
 	<key>Appearance and card size</key>
@@ -174,6 +200,8 @@
 	<string>选择要拆分的格式</string>
 	<key>Choose a writable location and try exporting again.</key>
 	<string>请选择可写入的位置，然后重试。</string>
+	<key>Choose an action and provider. The next page shows the exact text before anything is sent.</key>
+	<string>Choose an action and provider. The next page shows the exact text before anything is sent.</string>
 	<key>Choose hiding time</key>
 	<string>选择隐藏时间</string>
 	<key>Choose how WhiskyMac starts and where you open it.</key>
@@ -234,6 +262,8 @@
 	<string>彩色标签</string>
 	<key>Comma (, / ，)</key>
 	<string>逗号（, / ，）</string>
+	<key>Complete every variable before exporting.</key>
+	<string>Complete every variable before exporting.</string>
 	<key>Complete original</key>
 	<string>完整原文</string>
 	<key>Completed</key>
@@ -254,6 +284,8 @@
 	<string>下一步</string>
 	<key>Control what is recorded, displayed and fetched online.</key>
 	<string>管理记录范围、屏幕保护与联网预览。</string>
+	<key>Copies</key>
+	<string>Copies</string>
 	<key>Copies are kept temporarily, then deleted from WhiskyMac without undo.</key>
 	<string>拷贝仅临时保留，到期从 WhiskyMac 删除，无法撤销找回。</string>
 	<key>Copies from excluded apps are never recorded.</key>
@@ -278,6 +310,12 @@
 	<string>无法检查更新，请重试或访问 GitHub。</string>
 	<key>Could not export logs</key>
 	<string>无法导出日志</string>
+	<key>Counts and known sizes stay on this Mac. No clipboard text is stored in the totals.</key>
+	<string>Counts and known sizes stay on this Mac. No clipboard text is stored in the totals.</string>
+	<key>Create template</key>
+	<string>Create template</string>
+	<key>Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation.</key>
+	<string>Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation.</string>
 	<key>Current appearance</key>
 	<string>当前外观</string>
 	<key>Current card</key>
@@ -304,6 +342,8 @@
 	<string>删除来自 %@ 的所有项目</string>
 	<key>Delete everything from the selection's application</key>
 	<string>删除来自所选项目来源应用的所有内容</string>
+	<key>Delete optional data…</key>
+	<string>Delete optional data…</string>
 	<key>Delete the selection</key>
 	<string>删除所选项目</string>
 	<key>Dependencies and credits</key>
@@ -338,6 +378,8 @@
 	<string>拖拽调整顺序</string>
 	<key>Edge blur radius</key>
 	<string>边缘模糊半径</string>
+	<key>Edit</key>
+	<string>Edit</string>
 	<key>Edit and split text</key>
 	<string>编辑与拆分文本</string>
 	<key>Edit the selection</key>
@@ -360,22 +402,34 @@
 	<string>为结尾</string>
 	<key>Enter 1–1440 minutes. Shortening the limit also applies to existing sensitive copies; increasing it only affects new copies.</key>
 	<string>可输入 1–1440 分钟。缩短时限也会应用于已有敏感拷贝；延长时限仅影响新拷贝。</string>
+	<key>Enter a provider name, endpoint and model.</key>
+	<string>Enter a provider name, endpoint and model.</string>
+	<key>Enter a valid HTTPS endpoint.</key>
+	<string>Enter a valid HTTPS endpoint.</string>
 	<key>Enumeration comma (、)</key>
 	<string>顿号（、）</string>
+	<key>Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste.</key>
+	<string>Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste.</string>
 	<key>Everyday tools</key>
 	<string>常用工具</string>
+	<key>Exact request</key>
+	<string>Exact request</string>
 	<key>Exclude %@</key>
 	<string>排除 %@</string>
 	<key>Exclude the selection's application</key>
 	<string>排除所选项目的来源应用</string>
 	<key>Excluded apps</key>
 	<string>已排除的应用</string>
+	<key>Expand template</key>
+	<string>Expand template</string>
 	<key>Expanded</key>
 	<string>已展开</string>
 	<key>Explicit no-record markers and excluded apps always win. Existing normal history is not reclassified. An app can belong to only one list; adding it moves it from the other list. Source attribution is best effort.</key>
 	<string>明确的不可记录标记和排除规则始终优先。已有普通历史不会被重新归类。一个应用只能属于一个列表，添加时会从另一列表移出。来源应用的识别可能存在偏差。</string>
 	<key>Export logs…</key>
 	<string>导出日志…</string>
+	<key>External AI processing</key>
+	<string>External AI processing</string>
 	<key>Extract action items</key>
 	<string>Extract action items</string>
 	<key>Extract concrete action items from the following text.</key>
@@ -396,6 +450,10 @@
 	<string>筛选器</string>
 	<key>Find and reuse anything you copy.</key>
 	<string>随时找回并使用拷贝过的内容。</string>
+	<key>Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them.</key>
+	<string>Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them.</string>
+	<key>Finds pin, template and group suggestions locally. Nothing changes until you approve it.</key>
+	<string>Finds pin, template and group suggestions locally. Nothing changes until you approve it.</string>
 	<key>Fine-tune what stays visible</key>
 	<string>进一步调整可见内容</string>
 	<key>First card</key>
@@ -438,6 +496,8 @@
 	<string>灰色标签</string>
 	<key>Green tag</key>
 	<string>绿色标签</string>
+	<key>HTTPS endpoint</key>
+	<string>HTTPS endpoint</string>
 	<key>Handoff</key>
 	<string>跨设备接力</string>
 	<key>Handoff labels use a system pasteboard marker. Missing markers do not prove a local copy; existing history cannot be reclassified.</key>
@@ -484,6 +544,8 @@
 	<string>人工翻译</string>
 	<key>Icon light and dark variants</key>
 	<string>图标深浅色</string>
+	<key>Ignore</key>
+	<string>Ignore</string>
 	<key>Illustration: pin useful cards and arrange a paste stack.</key>
 	<string>示意图：固定常用卡片，并按顺序加入粘贴队列。</string>
 	<key>Illustration: the menu bar opens a searchable row of clipboard cards.</key>
@@ -562,6 +624,10 @@
 	<string>链接</string>
 	<key>Local history</key>
 	<string>本机历史记录</string>
+	<key>Local intelligent organization</key>
+	<string>Local intelligent organization</string>
+	<key>Local recommendations</key>
+	<string>Local recommendations</string>
 	<key>Lower limits can remove unpinned history immediately.</key>
 	<string>调低限制可能立即删除未固定的历史。</string>
 	<key>Lowercase</key>
@@ -584,6 +650,8 @@
 	<string>单击菜单栏图标</string>
 	<key>Menu bar icons</key>
 	<string>状态栏图标</string>
+	<key>Model</key>
+	<string>Model</string>
 	<key>More apps</key>
 	<string>更多应用</string>
 	<key>More settings and configuration</key>
@@ -620,6 +688,8 @@
 	<string>暂无记录。</string>
 	<key>No excluded apps added.</key>
 	<string>尚未添加排除应用。</string>
+	<key>No group suggestions yet.</key>
+	<string>No group suggestions yet.</string>
 	<key>No known content size yet.</key>
 	<string>暂无已知的内容体积。</string>
 	<key>No matches</key>
@@ -628,6 +698,8 @@
 	<string>没有匹配的设置</string>
 	<key>No matching symbols</key>
 	<string>没有匹配的符号</string>
+	<key>No pin suggestions yet.</key>
+	<string>No pin suggestions yet.</string>
 	<key>No pinned items</key>
 	<string>暂无置顶项目</string>
 	<key>No releases are available in this update channel.</key>
@@ -638,6 +710,8 @@
 	<string>没有有效拆分结果，请尝试其他规则。</string>
 	<key>No supported toolbar detected. Other sharing or recording may still be active.</key>
 	<string>未检测到支持的共享工具栏。其他共享或录屏仍可能正在进行。</string>
+	<key>No template suggestions yet.</key>
+	<string>No template suggestions yet.</string>
 	<key>Normal mode</key>
 	<string>普通模式</string>
 	<key>Not enabled</key>
@@ -648,6 +722,8 @@
 	<string>历史记录里没有新内容</string>
 	<key>Nothing selected</key>
 	<string>未选择任何项目</string>
+	<key>Nothing was added to clipboard history.</key>
+	<string>Nothing was added to clipboard history.</string>
 	<key>Now</key>
 	<string>现在</string>
 	<key>OK</key>
@@ -686,6 +762,8 @@
 	<string>橙色标签</string>
 	<key>Orchard</key>
 	<string>苹果梨</string>
+	<key>Original</key>
+	<string>Original</string>
 	<key>Original Whisk on GitHub</key>
 	<string>原项目 Whisk GitHub 仓库</string>
 	<key>Original text</key>
@@ -720,6 +798,8 @@
 	<string>粘贴所选项目</string>
 	<key>Paste to previous app</key>
 	<string>粘贴到上一个应用</string>
+	<key>Pastes</key>
+	<string>Pastes</string>
 	<key>Pasting needs Accessibility permission. Without it, use Command-V after copying.</key>
 	<string>粘贴需要辅助功能权限。未授权时，可先拷贝，再按 Command-V 粘贴。</string>
 	<key>Pause Capture</key>
@@ -776,8 +856,12 @@
 	<string>上一张卡片或筛选项</string>
 	<key>Privacy</key>
 	<string>隐私</string>
+	<key>Privacy &amp; Data</key>
+	<string>Privacy &amp; Data</string>
 	<key>Privacy Mode is on</key>
 	<string>隐私模式已开启</string>
+	<key>Privacy and Data</key>
+	<string>Privacy and Data</string>
 	<key>Privacy mode</key>
 	<string>隐私模式</string>
 	<key>Privacy mode icon</key>
@@ -786,12 +870,20 @@
 	<string>隐私保护</string>
 	<key>Privacy protection is on</key>
 	<string>隐私保护已开启</string>
+	<key>Process with AI…</key>
+	<string>Process with AI…</string>
 	<key>Project notice</key>
 	<string>项目声明</string>
 	<key>Protected clipboard item</key>
 	<string>已遮盖的剪贴板记录</string>
 	<key>Protection mode options</key>
 	<string>保护模式选项</string>
+	<key>Provider</key>
+	<string>Provider</string>
+	<key>Provider endpoints must use HTTPS.</key>
+	<string>Provider endpoints must use HTTPS.</string>
+	<key>Provider name</key>
+	<string>Provider name</string>
 	<key>Purple tag</key>
 	<string>紫色标签</string>
 	<key>Quick card actions</key>
@@ -808,14 +900,24 @@
 	<string>已就绪</string>
 	<key>Recognition runs on this Mac and looks for common key, cookie, hash, and token formats.</key>
 	<string>识别在本机进行，支持常见的密钥、Cookie、哈希和令牌格式。</string>
+	<key>Recommendations never change history automatically. Groups are shown for review and are not created.</key>
+	<string>Recommendations never change history automatically. Groups are shown for review and are not created.</string>
 	<key>Record clipboard statistics</key>
 	<string>记录剪贴板统计</string>
+	<key>Record clipboard usage frequency</key>
+	<string>Record clipboard usage frequency</string>
 	<key>Recorded copies</key>
 	<string>记录次数</string>
 	<key>Recording settings</key>
 	<string>记录设置</string>
 	<key>Red tag</key>
 	<string>红色标签</string>
+	<key>Redacted result</key>
+	<string>Redacted result</string>
+	<key>Redacted text</key>
+	<string>Redacted text</string>
+	<key>Redact…</key>
+	<string>Redact…</string>
 	<key>Regular apps</key>
 	<string>普通应用</string>
 	<key>Release only</key>
@@ -860,6 +962,8 @@
 	<string>恢复全局快捷键并关闭其启用开关。</string>
 	<key>Restores panel shortcuts.</key>
 	<string>恢复面板内快捷键。</string>
+	<key>Result</key>
+	<string>Result</string>
 	<key>Results</key>
 	<string>结果</string>
 	<key>Resume Capture</key>
@@ -876,6 +980,14 @@
 	<string>在访达中显示所选文件</string>
 	<key>Review permissions</key>
 	<string>检查权限</string>
+	<key>Review request</key>
+	<string>Review request</string>
+	<key>Review the exact request before it leaves this Mac.</key>
+	<string>Review the exact request before it leaves this Mac.</string>
+	<key>Revoke and delete</key>
+	<string>Revoke and delete</string>
+	<key>Revoke optional data consent and delete its data?</key>
+	<string>Revoke optional data consent and delete its data?</string>
 	<key>Rewrite clearly</key>
 	<string>Rewrite clearly</string>
 	<key>Rewrite the following text clearly without adding facts.</key>
@@ -908,10 +1020,14 @@
 	<string>存储为…</string>
 	<key>Save as a card group</key>
 	<string>保存为卡片组</string>
+	<key>Save as new card</key>
+	<string>Save as new card</string>
 	<key>Save current setting</key>
 	<string>保存当前设定</string>
 	<key>Save new copies to your history. If prompted, choose Allow Paste, then set WhiskyMac to Allow in Paste from Other Apps.</key>
 	<string>把新拷贝的内容存入历史。若系统询问，请允许粘贴，再在「从其他 App 粘贴」中将 WhiskyMac 设为「允许」。</string>
+	<key>Save provider</key>
+	<string>Save provider</string>
 	<key>Save results</key>
 	<string>保存方式</string>
 	<key>Save the selection as a file</key>
@@ -962,6 +1078,10 @@
 	<string>多选子项按原文顺序用换行合并。</string>
 	<key>Semicolon (; / ；)</key>
 	<string>分号（; / ；）</string>
+	<key>Send reviewed request</key>
+	<string>Send reviewed request</string>
+	<key>Sending</key>
+	<string>Sending</string>
 	<key>Sensitive access</key>
 	<string>敏感访问</string>
 	<key>Sensitive apps</key>
@@ -1038,6 +1158,12 @@
 	<string>合并为单行</string>
 	<key>Small bubble</key>
 	<string>小气泡</string>
+	<key>Smart Groups</key>
+	<string>Smart Groups</string>
+	<key>Smart Pins</key>
+	<string>Smart Pins</string>
+	<key>Smart Templates</key>
+	<string>Smart Templates</string>
 	<key>Soft button</key>
 	<string>柔和按键</string>
 	<key>Soft snap</key>
@@ -1074,10 +1200,16 @@
 	<string>启动与加载</string>
 	<key>Statistics click mode</key>
 	<string>统计点击模式</string>
+	<key>Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed.</key>
+	<string>Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed.</string>
 	<key>Step %lld of %lld: %@</key>
 	<string>第 %lld 步，共 %lld 步：%@</string>
 	<key>Storage management</key>
 	<string>储存管理</string>
+	<key>Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary.</key>
+	<string>Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary.</string>
+	<key>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</key>
+	<string>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</string>
 	<key>Suggested template</key>
 	<string>Suggested template</string>
 	<key>Summarize</key>
@@ -1094,12 +1226,26 @@
 	<string>Tab 制表符</string>
 	<key>Tag size</key>
 	<string>标签尺寸</string>
+	<key>Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs.</key>
+	<string>Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs.</string>
+	<key>Template body</key>
+	<string>Template body</string>
+	<key>Template cards</key>
+	<string>Template cards</string>
+	<key>Template name</key>
+	<string>Template name</string>
 	<key>Temporary session</key>
 	<string>临时会话</string>
+	<key>Test</key>
+	<string>Test</string>
 	<key>Text</key>
 	<string>文本</string>
 	<key>Thanks for opening this page &gt;&lt; I hope you enjoy my work! Wishing you happiness and success every day!</key>
 	<string>感谢你愿意打开此页面&gt;&lt;希望你喜欢我的创作！祝你天天开心，一切顺利！</string>
+	<key>The AI request could not be prepared. Review the settings and try again.</key>
+	<string>The AI request could not be prepared. Review the settings and try again.</string>
+	<key>The AI request failed. Review the payload and try again.</key>
+	<string>The AI request failed. Review the payload and try again.</string>
 	<key>The Whisk author grants additional App Store and TestFlight distribution permission.</key>
 	<string>Whisk 原版权持有人针对通过 App Store 和 TestFlight 分发授予额外许可，具体条件见原文。</string>
 	<key>The WhiskyMac author grants additional App Store and TestFlight permission for their work.</key>
@@ -1114,6 +1260,20 @@
 	<string>导览仅供快速了解。完整条款请以原文为准。</string>
 	<key>The panel opens with letters as commands: %@ to search, %@ to move, %@ to paste, %@ to preview, %@ to close.</key>
 	<string>面板打开后，字母键用于执行命令：%@ 搜索，%@ 移动，%@ 粘贴，%@ 预览，%@ 关闭。</string>
+	<key>The provider rejected the test request (status %lld).</key>
+	<string>The provider rejected the test request (status %lld).</string>
+	<key>The provider test failed. Check its settings and try again.</key>
+	<string>The provider test failed. Check its settings and try again.</string>
+	<key>The provider test succeeded.</key>
+	<string>The provider test succeeded.</string>
+	<key>The result could not be copied. Try again.</key>
+	<string>The result could not be copied. Try again.</string>
+	<key>The result could not be exported. Try again.</key>
+	<string>The result could not be exported. Try again.</string>
+	<key>The result could not be pasted. Try again.</key>
+	<string>The result could not be pasted. Try again.</string>
+	<key>The result could not be saved. Try again.</key>
+	<string>The result could not be saved. Try again.</string>
 	<key>The results could not be saved. Your history and draft were kept.</key>
 	<string>保存失败，历史记录与拆分草稿已保留。</string>
 	<key>The rich text could not be saved.</key>
@@ -1126,10 +1286,18 @@
 	<string>原项目已修改或移除，请重新打开拆分。</string>
 	<key>The source exceeds the split size limit.</key>
 	<string>内容超过拆分大小上限。</string>
+	<key>The suggestion could not be applied. Try again.</key>
+	<string>The suggestion could not be applied. Try again.</string>
+	<key>The suggestion could not be saved. Try again.</key>
+	<string>The suggestion could not be saved. Try again.</string>
+	<key>The summary contains counts and salted identifiers only. It never contains clipboard text.</key>
+	<string>The summary contains counts and salted identifiers only. It never contains clipboard text.</string>
 	<key>Theme color</key>
 	<string>主题色</string>
 	<key>Theme preview</key>
 	<string>主题预览</string>
+	<key>These optional features start off. Clipboard history, search, pinning and paste work without them.</key>
+	<string>These optional features start off. Clipboard history, search, pinning and paste work without them.</string>
 	<key>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</key>
 	<string>保护开启时，这些选项都会生效。搜索词和允许显示的应用名称会出现在屏幕上，也可通过辅助功能读取。剪贴板内容保持隐藏。自动识别触发保护时，悬停也不会显示内容。</string>
 	<key>Third-party notices</key>
@@ -1140,8 +1308,12 @@
 	<string>本文记录随附 Kenney UI 音效的来源和格式转换信息。</string>
 	<key>This document records the source and selected files for the bundled SFX Kit sounds.</key>
 	<string>本文记录随附 SFX Kit 音效的来源和所选文件。</string>
+	<key>This draft stays on this Mac. Nothing is sent or saved until you choose an action.</key>
+	<string>This draft stays on this Mac. Nothing is sent or saved until you choose an action.</string>
 	<key>This global shortcut could not be registered. Choose another binding.</key>
 	<string>无法注册此全局快捷键，请更换按键组合。</string>
+	<key>This item is too large to redact safely.</key>
+	<string>This item is too large to redact safely.</string>
 	<key>This notice names the original authors, WhiskyMac modifications and third-party materials.</key>
 	<string>WhiskyMac 基于 Whisk。本声明列出原作者、WhiskyMac 的修改，以及随附的第三方素材。</string>
 	<key>This shortcut is unavailable or duplicated. Choose another combination.</key>
@@ -1156,20 +1328,38 @@
 	<string>用于测试 WhiskyMac 的调试工具。</string>
 	<key>Top tabs</key>
 	<string>顶部标签栏</string>
+	<key>Tracked reusable items</key>
+	<string>Tracked reusable items</string>
 	<key>Translation contributors</key>
 	<string>翻译贡献者</string>
 	<key>Trim surrounding whitespace</key>
 	<string>去除片段首尾空白</string>
 	<key>Trimmed</key>
 	<string>移除首尾空白</string>
+	<key>Try again</key>
+	<string>Try again</string>
 	<key>Try it out</key>
 	<string>上手练习</string>
 	<key>Try it with your own clipboard</key>
 	<string>用自己的剪贴板试一试</string>
 	<key>Turn off privacy protection</key>
 	<string>关闭隐私保护</string>
+	<key>Turn on External AI processing before adding a provider.</key>
+	<string>Turn on External AI processing before adding a provider.</string>
+	<key>Turn on External AI processing before testing a provider.</key>
+	<string>Turn on External AI processing before testing a provider.</string>
+	<key>Turn on External AI processing to configure a provider.</key>
+	<string>Turn on External AI processing to configure a provider.</string>
 	<key>Turn on Privacy Mode before sharing. Revealed or pasted content can still appear on screen.</key>
 	<string>共享前打开隐私模式。主动显示或粘贴的内容仍可能出现在屏幕上。</string>
+	<key>Turn on clipboard usage frequency to see this summary.</key>
+	<string>Turn on clipboard usage frequency to see this summary.</string>
+	<key>Turn on local intelligent organization to expand templates.</key>
+	<string>Turn on local intelligent organization to expand templates.</string>
+	<key>Turn on local intelligent organization to manage templates.</key>
+	<string>Turn on local intelligent organization to manage templates.</string>
+	<key>Turn on local intelligent organization to see recommendations.</key>
+	<string>Turn on local intelligent organization to see recommendations.</string>
 	<key>Turn on privacy protection</key>
 	<string>开启隐私保护</string>
 	<key>Turn on protection when screen sharing is detected</key>
@@ -1210,6 +1400,8 @@
 	<string>从 GitHub 下载更新。</string>
 	<key>Uppercase</key>
 	<string>大写</string>
+	<key>Usage summary</key>
+	<string>Usage summary</string>
 	<key>Use Card size to resize clipboard cards.</key>
 	<string>剪贴板卡片的大小可在「卡片大小」中调整。</string>
 	<key>Use a text card’s menu to edit or split its contents.</key>
@@ -1224,6 +1416,8 @@
 	<string>召唤出剪贴板后，上方的标签可供筛选。</string>
 	<key>Use top navigation</key>
 	<string>使用顶部标签栏</string>
+	<key>Use {{Name}} to create a variable.</key>
+	<string>Use {{Name}} to create a variable.</string>
 	<key>Used repeatedly and may be worth pinning.</key>
 	<string>Used repeatedly and may be worth pinning.</string>
 	<key>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</key>
@@ -1276,6 +1470,8 @@
 	<string>可以先继续，稍后再授权。</string>
 	<key>You can paste directly into the active app.</key>
 	<string>可以直接粘贴到当前应用。</string>
+	<key>You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data.</key>
+	<string>You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data.</string>
 	<key>Your Beta is newer than the latest Release. Waiting for a newer Release.</key>
 	<string>当前 Beta 比最新的 Release 更新，等下一次正式发布后再升级。</string>
 	<key>Your everyday snippet</key>
@@ -1290,6 +1486,8 @@
 	<string>代码</string>
 	<key>color</key>
 	<string>颜色</string>
+	<key>consent authorization data processing</key>
+	<string>consent authorization data processing</string>
 	<key>dark light theme system appearance</key>
 	<string>深色 浅色 主题 系统 外观</string>
 	<key>files</key>

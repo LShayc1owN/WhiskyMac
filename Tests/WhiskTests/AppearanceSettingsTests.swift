@@ -138,6 +138,7 @@ import Testing
         let general = GeneralSettingsStore(defaults: sandbox.defaults)
         let privacy = PrivacyController(defaults: sandbox.defaults)
         let vim = VimBindingsStore(defaults: sandbox.defaults)
+        let consent = PrivacyConsentStore(defaults: sandbox.defaults)
         general.vimNavigation = true
         bindings.setGlobalEnabled(true, for: .togglePanel)
         bindings.registrationFailures = [.togglePanel]
@@ -151,7 +152,7 @@ import Testing
                     let view = MacOS15SettingsView(
                         store: bindings, general: general, loginItem: LoginItemManager(),
                         vimBindings: vim, privacy: privacy, buildInfo: AppBuildInfo(version: "0.1.14", isDebug: false),
-                        appearance: appearance, selectedPage: page
+                        appearance: appearance, consent: consent, selectedPage: page
                     )
                     .environment(\.colorScheme, scheme)
                     let host = NSHostingView(rootView: view)
@@ -184,7 +185,8 @@ import Testing
         let image = ImageRenderer(
             content: MacOS15SettingsView(
                 store: bindings, general: general, loginItem: LoginItemManager(),
-                vimBindings: vim, privacy: privacy, appearance: appearance, selectedPage: .privacy))
+                vimBindings: vim, privacy: privacy, appearance: appearance, consent: consent,
+                selectedPage: .privacy))
         #expect(image.nsImage != nil)
     }
 
@@ -192,6 +194,7 @@ import Testing
         _ = NSApplication.shared
         let sandbox = try IsolatedDefaults()
         let appearance = AppearanceSettingsStore(defaults: sandbox.defaults)
+        let consent = PrivacyConsentStore(defaults: sandbox.defaults)
         let previousLanguage = AppLocalization.language
         AppLocalization.language = "zh-Hans"
         defer { AppLocalization.language = previousLanguage }
@@ -212,7 +215,7 @@ import Testing
                             general: GeneralSettingsStore(defaults: sandbox.defaults), loginItem: LoginItemManager(),
                             vimBindings: VimBindingsStore(defaults: sandbox.defaults),
                             privacy: PrivacyController(defaults: sandbox.defaults), appearance: appearance,
-                            selectedPage: .shortcuts))
+                            consent: consent, selectedPage: .shortcuts))
                     // Match AppDelegate's real window construction, including full-size content and its title bar.
                     let window = NSWindow(contentViewController: hosting)
                     window.isReleasedWhenClosed = false
@@ -241,6 +244,7 @@ import Testing
         _ = NSApplication.shared
         let sandbox = try IsolatedDefaults()
         let appearance = AppearanceSettingsStore(defaults: sandbox.defaults)
+        let consent = PrivacyConsentStore(defaults: sandbox.defaults)
         let narrowWidth = AppearanceSettingsStore.sidebarWidthRange.lowerBound
         appearance.sidebarWidth = narrowWidth
 
@@ -250,7 +254,8 @@ import Testing
                     store: KeyBindingsStore(defaults: sandbox.defaults),
                     general: GeneralSettingsStore(defaults: sandbox.defaults), loginItem: LoginItemManager(),
                     vimBindings: VimBindingsStore(defaults: sandbox.defaults),
-                    buildInfo: AppBuildInfo(version: version, isDebug: false), appearance: appearance))
+                    buildInfo: AppBuildInfo(version: version, isDebug: false), appearance: appearance,
+                    consent: consent))
             let window = NSWindow(contentViewController: hosting)
             window.isReleasedWhenClosed = false
             defer { window.close() }
@@ -301,6 +306,7 @@ import Testing
         _ = NSApplication.shared
         let sandbox = try IsolatedDefaults()
         let appearance = AppearanceSettingsStore(defaults: sandbox.defaults)
+        let consent = PrivacyConsentStore(defaults: sandbox.defaults)
         let bindings = KeyBindingsStore(defaults: sandbox.defaults)
         let general = GeneralSettingsStore(defaults: sandbox.defaults)
         let vim = VimBindingsStore(defaults: sandbox.defaults)
@@ -314,7 +320,8 @@ import Testing
                 appearance.navigation = navigation
                 let view = MacOS15SettingsView(
                     store: bindings, general: general, loginItem: LoginItemManager(),
-                    vimBindings: vim, privacy: privacy, appearance: appearance, selectedPage: .shortcuts
+                    vimBindings: vim, privacy: privacy, appearance: appearance, consent: consent,
+                    selectedPage: .shortcuts
                 )
                 .environment(\.colorScheme, scheme)
                 .environment(

@@ -14,8 +14,22 @@ final class HistoryViewStateStore: ObservableObject {
     @Published var interfaceTypography = InterfaceTypography.standard
     @Published private(set) var revealedSecret: String?
     private var revealedSecretID: UUID?
+    @Published private(set) var redactionSession: RedactionSession?
+    @Published private(set) var redactionFailure: String?
+    @Published private(set) var externalAIComposer: ExternalAIComposerSession?
+    @Published private(set) var externalAIComposerFailure: String?
+    @Published private(set) var externalAIPreview: ExternalAIPreviewSession?
+    @Published private(set) var externalAIResult: String?
+    @Published private(set) var externalAIFailure: String?
+    @Published private(set) var externalAIInFlight = false
+    /// Optional card actions stay hidden until the composition root confirms
+    /// that the matching local or external service can fulfil them.
+    @Published private(set) var cardMenuCapabilities = CardMenuCapabilities()
     var hasAuxiliaryContent: Bool {
-        revealedSecret != nil || splitSession != nil || splitGroupSession != nil || !splitVersions.isEmpty
+        revealedSecret != nil || redactionSession != nil || redactionFailure != nil
+            || externalAIComposer != nil || externalAIComposerFailure != nil
+            || externalAIPreview != nil || externalAIResult != nil || splitSession != nil
+            || splitGroupSession != nil || !splitVersions.isEmpty
     }
     var secretRecognition = SecretRecognition() {
         didSet {
@@ -52,11 +66,43 @@ final class HistoryViewStateStore: ObservableObject {
     }
     var beginSplit: (UUID) -> Void = { _ in }
     var auxiliaryDidChange: () -> Void = {}
+    /// Sends one reviewed preview. The composition root rechecks consent,
+    /// the current source and the one-use token before any request.
+    var externalAIRequest: ((ExternalAIPreviewSession) async throws -> String)?
+    var cancelExternalAI: (UUID) -> Void = { _ in }
+    /// Turns the selected composer options into a reviewed payload. This
+    /// closure performs no network request.
+    var prepareExternalAI: ((ExternalAIComposerSession) -> Void)?
+    /// Reopens the composer after a failed request. The consumed token is
+    /// never reused; the composition root prepares a fresh preview.
+    var retryExternalAIRequest: ((ExternalAIPreviewSession) -> Void)?
+
+    func setCardMenuCapabilities(_ capabilities: CardMenuCapabilities) {
+        guard cardMenuCapabilities != capabilities else { return }
+        cardMenuCapabilities = capabilities
+        var closed = false
+        if !capabilities.redaction, redactionSession != nil || redactionFailure != nil {
+            redactionSession = nil
+            redactionFailure = nil
+            closed = true
+        }
+        if !capabilities.externalAI,
+            externalAIComposer != nil || externalAIComposerFailure != nil || externalAIPreview != nil
+                || externalAIResult != nil || externalAIFailure != nil || externalAIInFlight
+        {
+            closeIntelligenceSessions(notify: false)
+            closed = true
+        }
+        if closed { auxiliaryDidChange() }
+    }
 
     func closeSplitSessions() {
         guard hasAuxiliaryContent else { return }
         revealedSecretID = nil
         if revealedSecret != nil { revealedSecret = nil }
+        closeIntelligenceSessions()
+        redactionSession = nil
+        redactionFailure = nil
         splitSession?.invalidate(); splitGroupSession?.invalidate()
         splitSession = nil; splitGroupSession = nil; splitVersions = []
         auxiliaryDidChange()
@@ -67,6 +113,87 @@ final class HistoryViewStateStore: ObservableObject {
         if !splitVersions.isEmpty, splitVersions.contains(where: { detailSource?($0.id) != $0 }) {
             closeSplitSessions()
         }
+    }
+
+    /// Opens a local redaction draft. The source must still be the exact
+    /// item the draft was calculated from.
+    func beginRedaction(_ session: RedactionSession) {
+        guard !isProtected, panelVisible, let item = detailSource?(session.sourceID), item.splitGroup == nil,
+            !item.pinnedMetadata.hidesContent, item.secretMatch == nil,
+            item.payload.transformableText == session.originalText
+        else { return }
+        dismissPreview()
+        endEditing()
+        closeSplitSessions()
+        redactionSession = session
+        redactionFailure = nil
+        auxiliaryDidChange()
+    }
+
+    func failRedaction(_ message: String) {
+        guard !isProtected, panelVisible else { return }
+        dismissPreview()
+        endEditing()
+        closeSplitSessions()
+        redactionFailure = message
+        auxiliaryDidChange()
+    }
+
+    func beginExternalAIComposer(_ session: ExternalAIComposerSession) {
+        guard !isProtected, panelVisible, let item = detailSource?(session.sourceID),
+            isExternalAIEligible(item), !session.recipes.isEmpty, !session.providers.isEmpty
+        else { return }
+        dismissPreview()
+        endEditing()
+        closeSplitSessions()
+        externalAIComposer = session
+        externalAIComposerFailure = nil
+        auxiliaryDidChange()
+    }
+
+    func continueExternalAI() {
+        guard let session = externalAIComposer, let prepare = prepareExternalAI else { return }
+        externalAIComposerFailure = nil
+        prepare(session)
+    }
+
+    func failExternalAIComposer(_ message: String) {
+        guard externalAIComposer != nil, !isProtected else { return }
+        externalAIComposerFailure = message
+        auxiliaryDidChange()
+    }
+
+    func retryExternalAI() {
+        guard let preview = externalAIPreview, let retry = retryExternalAIRequest else { return }
+        externalAIFailure = nil
+        retry(preview)
+    }
+
+    /// A retry prepares a fresh one-use token. If that preparation fails,
+    /// the reviewed draft stays visible with an actionable error instead of
+    /// silently returning to a composer that no longer exists.
+    func failExternalAI(_ message: String) {
+        guard externalAIPreview != nil, !isProtected else { return }
+        externalAIInFlight = false
+        externalAIFailure = message
+        auxiliaryDidChange()
+    }
+
+    func selectExternalAIRecipe(_ id: String) {
+        guard var session = externalAIComposer, session.recipes.contains(where: { $0.id == id }) else { return }
+        session.selectedRecipeID = id
+        externalAIComposer = session
+    }
+
+    func selectExternalAIProvider(_ id: String) {
+        guard var session = externalAIComposer, session.providers.contains(where: { $0.id == id }) else { return }
+        session.selectedProviderID = id
+        externalAIComposer = session
+    }
+
+    private func isExternalAIEligible(_ item: ClipboardItem) -> Bool {
+        !item.pinnedMetadata.hidesContent && item.secretMatch == nil && item.splitGroup == nil
+            && item.payload.transformableText?.isEmpty == false
     }
     @Published var isPinnedWorkspace = false
     @Published var isPinnedList = false
@@ -568,6 +695,21 @@ final class HistoryViewStateStore: ObservableObject {
         {
             closeSplitSessions()
         }
+        if let session = redactionSession,
+            detailSource?(session.sourceID)?.payload.transformableText
+                != session.originalText
+        {
+            closeSplitSessions()
+        }
+        if let session = externalAIComposer, detailSource?(session.sourceID).map(isExternalAIEligible) != true {
+            closeIntelligenceSessions()
+        }
+        if let session = externalAIPreview,
+            detailSource?(session.sourceID).map(isExternalAIEligible) != true
+                || detailSource?(session.sourceID)?.payload.transformableText != session.originalText
+        {
+            closeIntelligenceSessions()
+        }
         validateSplitSessions()
         if let id = editingID, newState.cards.first(where: { $0.id == id })?.contentHidden != false { endEditing() }
         state = isProtected ? .empty : newState
@@ -664,6 +806,73 @@ final class HistoryViewStateStore: ObservableObject {
         closeSplitSessions()
         pendingAction = nil
         expandedVersions = false
+    }
+
+    /// Opens the consent-checked, redacted payload the user must review.
+    /// The original text exists only in this session and is discarded on
+    /// close, protection, source change or consent withdrawal.
+    func beginExternalAI(_ session: ExternalAIPreviewSession) {
+        guard !isProtected, panelVisible, let item = detailSource?(session.sourceID), isExternalAIEligible(item),
+            item.payload.transformableText == session.originalText
+        else { return }
+        dismissPreview()
+        endEditing()
+        closeSplitSessions()
+        externalAIPreview = session
+        externalAIComposer = nil
+        externalAIComposerFailure = nil
+        externalAIResult = nil
+        externalAIFailure = nil
+        externalAIInFlight = false
+        auxiliaryDidChange()
+    }
+
+    func finishExternalAI(_ result: String) {
+        guard externalAIPreview != nil, !isProtected else { return }
+        externalAIResult = result
+        externalAIFailure = nil
+        externalAIInFlight = false
+        auxiliaryDidChange()
+    }
+
+    /// The only path that may start a request. It captures the reviewed
+    /// session, then rejects a result that belongs to an older draft.
+    func confirmExternalAI() {
+        guard let session = externalAIPreview, !externalAIInFlight, externalAIResult == nil,
+            externalAIFailure == nil, let request = externalAIRequest
+        else { return }
+        externalAIInFlight = true
+        externalAIFailure = nil
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            do {
+                let result = try await request(session)
+                guard self.externalAIPreview?.confirmationToken == session.confirmationToken,
+                    !self.isProtected, self.panelVisible,
+                    self.detailSource?(session.sourceID)?.payload.transformableText == session.originalText
+                else { return }
+                self.finishExternalAI(result)
+            } catch {
+                guard self.externalAIPreview?.confirmationToken == session.confirmationToken else { return }
+                self.externalAIInFlight = false
+                self.externalAIFailure = localized("The AI request failed. Review the payload and try again.")
+            }
+        }
+    }
+
+    func closeIntelligenceSessions(notify: Bool = true) {
+        guard
+            externalAIComposer != nil || externalAIPreview != nil || externalAIResult != nil
+                || externalAIFailure != nil || externalAIInFlight || externalAIComposerFailure != nil
+        else { return }
+        if let token = externalAIPreview?.confirmationToken { cancelExternalAI(token) }
+        externalAIComposer = nil
+        externalAIComposerFailure = nil
+        externalAIPreview = nil
+        externalAIResult = nil
+        externalAIFailure = nil
+        externalAIInFlight = false
+        if notify { auxiliaryDidChange() }
     }
 
     /// The panel just went away: the rail rewinds to its leading edge

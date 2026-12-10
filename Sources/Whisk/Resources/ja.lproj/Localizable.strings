@@ -4,12 +4,20 @@
 <dict>
 	<key>%@ is a clipboard history app based on %@.</key>
 	<string>%1$@は%2$@をベースにしたクリップボード履歴アプリです。</string>
+	<key>%@ related cards</key>
+	<string>%@ related cards</string>
+	<key>%@ uses</key>
+	<string>%@ uses</string>
 	<key>%@, application filter</key>
 	<string>%@、アプリフィルタ</string>
 	<key>%@, kind filter</key>
 	<string>%@、種類フィルタ</string>
 	<key>%lld pt</key>
 	<string>%lld pt</string>
+	<key>%lld values were replaced.</key>
+	<string>%lld values were replaced.</string>
+	<key>%lld variables</key>
+	<string>%lld variables</string>
 	<key>+ %lld more</key>
 	<string>ほか%lld件</string>
 	<key>24 hours</key>
@@ -28,8 +36,16 @@
 	<string>いいアイデア</string>
 	<key>A little inspiration</key>
 	<string>ひらめきのメモ</string>
+	<key>A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically.</key>
+	<string>A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically.</string>
 	<key>AI assistance</key>
 	<string>AIによる翻訳支援</string>
+	<key>AI providers</key>
+	<string>AI providers</string>
+	<key>AI result</key>
+	<string>AI result</string>
+	<key>API credential</key>
+	<string>API credential</string>
 	<key>About</key>
 	<string>このアプリについて</string>
 	<key>About the developer</key>
@@ -44,14 +60,20 @@
 	<string>アクセシビリティ</string>
 	<key>Accessibility access is needed to check sharing toolbars. Content is hidden as a precaution.</key>
 	<string>画面共有の検出にはアクセシビリティの許可が必要です。念のため、内容を非表示にしています。</string>
+	<key>Action</key>
+	<string>Action</string>
 	<key>Actions</key>
 	<string>操作</string>
 	<key>Actions for card %lld</key>
 	<string>カード %lld の操作</string>
 	<key>Add App…</key>
 	<string>アプリを追加…</string>
+	<key>Add a credential before testing this provider.</key>
+	<string>Add a credential before testing this provider.</string>
 	<key>Add cards to the paste stack and enable its shortcut to paste them in order.</key>
 	<string>カードを連続ペーストに追加し、ショートカットをオンにすると、順番にペーストできます。</string>
+	<key>Add provider</key>
+	<string>Add provider</string>
 	<key>Add sensitive app…</key>
 	<string>機密扱いのアプリを追加…</string>
 	<key>Add to Paste Stack</key>
@@ -82,6 +104,8 @@
 	<string>プライバシーモード中に検索を許可</string>
 	<key>Allow type and tag filtering in Privacy Mode</key>
 	<string>プライバシーモード中に種類とタグでの絞り込みを許可</string>
+	<key>Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically.</key>
+	<string>Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically.</string>
 	<key>Always hide content</key>
 	<string>内容を常に非表示にする</string>
 	<key>Always show</key>
@@ -94,6 +118,8 @@
 	<string>Appアイコンのデザイン</string>
 	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</key>
 	<string>アプリ名、回数、データ量はこのMacに保存されます。有効にすると記録が始まり、無効にすると集計が消去されます。</string>
+	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals.</key>
+	<string>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals.</string>
 	<key>Appearance</key>
 	<string>外観</string>
 	<key>Appearance and card size</key>
@@ -174,6 +200,8 @@
 	<string>分割する形式を選択</string>
 	<key>Choose a writable location and try exporting again.</key>
 	<string>書き込み可能な場所を選んで、もう一度書き出してください。</string>
+	<key>Choose an action and provider. The next page shows the exact text before anything is sent.</key>
+	<string>Choose an action and provider. The next page shows the exact text before anything is sent.</string>
 	<key>Choose hiding time</key>
 	<string>非表示にする基準日時を選択</string>
 	<key>Choose how WhiskyMac starts and where you open it.</key>
@@ -234,6 +262,8 @@
 	<string>カラータグ</string>
 	<key>Comma (, / ，)</key>
 	<string>カンマ（, / ，）</string>
+	<key>Complete every variable before exporting.</key>
+	<string>Complete every variable before exporting.</string>
 	<key>Complete original</key>
 	<string>元の内容全体</string>
 	<key>Completed</key>
@@ -254,6 +284,8 @@
 	<string>続ける</string>
 	<key>Control what is recorded, displayed and fetched online.</key>
 	<string>記録する項目、画面に表示する情報、オンラインで取得する内容を設定します。</string>
+	<key>Copies</key>
+	<string>Copies</string>
 	<key>Copies are kept temporarily, then deleted from WhiskyMac without undo.</key>
 	<string>保存期間が過ぎた機密項目はWhiskyMacから削除され、元に戻せません。</string>
 	<key>Copies from excluded apps are never recorded.</key>
@@ -278,6 +310,12 @@
 	<string>アップデートを確認できませんでした。もう一度試すか、GitHubで確認してください。</string>
 	<key>Could not export logs</key>
 	<string>ログを書き出せませんでした</string>
+	<key>Counts and known sizes stay on this Mac. No clipboard text is stored in the totals.</key>
+	<string>Counts and known sizes stay on this Mac. No clipboard text is stored in the totals.</string>
+	<key>Create template</key>
+	<string>Create template</string>
+	<key>Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation.</key>
+	<string>Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation.</string>
 	<key>Current appearance</key>
 	<string>現在</string>
 	<key>Current card</key>
@@ -304,6 +342,8 @@
 	<string>%@からコピーした項目をすべて削除</string>
 	<key>Delete everything from the selection's application</key>
 	<string>同じアプリからコピーした項目をすべて削除</string>
+	<key>Delete optional data…</key>
+	<string>Delete optional data…</string>
 	<key>Delete the selection</key>
 	<string>選択項目を削除</string>
 	<key>Dependencies and credits</key>
@@ -338,6 +378,8 @@
 	<string>ドラッグして並べ替え</string>
 	<key>Edge blur radius</key>
 	<string>境界のぼかし半径</string>
+	<key>Edit</key>
+	<string>Edit</string>
 	<key>Edit and split text</key>
 	<string>テキストを編集・分割</string>
 	<key>Edit the selection</key>
@@ -360,22 +402,34 @@
 	<string>末尾に一致</string>
 	<key>Enter 1–1440 minutes. Shortening the limit also applies to existing sensitive copies; increasing it only affects new copies.</key>
 	<string>1〜1440分で指定してください。期間を短くすると保存済みの項目にも適用されます。長くした場合は新しい項目にのみ適用されます。</string>
+	<key>Enter a provider name, endpoint and model.</key>
+	<string>Enter a provider name, endpoint and model.</string>
+	<key>Enter a valid HTTPS endpoint.</key>
+	<string>Enter a valid HTTPS endpoint.</string>
 	<key>Enumeration comma (、)</key>
 	<string>読点（、）</string>
+	<key>Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste.</key>
+	<string>Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste.</string>
 	<key>Everyday tools</key>
 	<string>便利な機能</string>
+	<key>Exact request</key>
+	<string>Exact request</string>
 	<key>Exclude %@</key>
 	<string>%@を除外</string>
 	<key>Exclude the selection's application</key>
 	<string>コピー元のアプリを除外</string>
 	<key>Excluded apps</key>
 	<string>除外するアプリ</string>
+	<key>Expand template</key>
+	<string>Expand template</string>
 	<key>Expanded</key>
 	<string>展開済み</string>
 	<key>Explicit no-record markers and excluded apps always win. Existing normal history is not reclassified. An app can belong to only one list; adding it moves it from the other list. Source attribution is best effort.</key>
 	<string>記録禁止マーカーや除外設定が優先されます。記録済みの履歴はそのままです。アプリを片方のリストに追加すると、もう一方のリストから取り除かれます。コピー元のアプリを正しく特定できないことがあります。</string>
 	<key>Export logs…</key>
 	<string>ログを書き出す…</string>
+	<key>External AI processing</key>
+	<string>External AI processing</string>
 	<key>Extract action items</key>
 	<string>Extract action items</string>
 	<key>Extract concrete action items from the following text.</key>
@@ -396,6 +450,10 @@
 	<string>フィルタ</string>
 	<key>Find and reuse anything you copy.</key>
 	<string>コピーした内容を、いつでも見つけて再利用できます。</string>
+	<key>Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them.</key>
+	<string>Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them.</string>
+	<key>Finds pin, template and group suggestions locally. Nothing changes until you approve it.</key>
+	<string>Finds pin, template and group suggestions locally. Nothing changes until you approve it.</string>
 	<key>Fine-tune what stays visible</key>
 	<string>表示する情報を調整</string>
 	<key>First card</key>
@@ -438,6 +496,8 @@
 	<string>グレイのタグ</string>
 	<key>Green tag</key>
 	<string>緑のタグ</string>
+	<key>HTTPS endpoint</key>
+	<string>HTTPS endpoint</string>
 	<key>Handoff</key>
 	<string>Handoff</string>
 	<key>Handoff labels use a system pasteboard marker. Missing markers do not prove a local copy; existing history cannot be reclassified.</key>
@@ -484,6 +544,8 @@
 	<string>人による翻訳協力</string>
 	<key>Icon light and dark variants</key>
 	<string>アイコンのライト・ダーク切替</string>
+	<key>Ignore</key>
+	<string>Ignore</string>
 	<key>Illustration: pin useful cards and arrange a paste stack.</key>
 	<string>ピン留めしたカードと連続ペーストの順序を示すイラスト。</string>
 	<key>Illustration: the menu bar opens a searchable row of clipboard cards.</key>
@@ -562,6 +624,10 @@
 	<string>リンク</string>
 	<key>Local history</key>
 	<string>このMacの履歴</string>
+	<key>Local intelligent organization</key>
+	<string>Local intelligent organization</string>
+	<key>Local recommendations</key>
+	<string>Local recommendations</string>
 	<key>Lower limits can remove unpinned history immediately.</key>
 	<string>上限を下げると、ピン留めしていない履歴がすぐに削除されることがあります。</string>
 	<key>Lowercase</key>
@@ -584,6 +650,8 @@
 	<string>メニューバーアイコンをクリックしたとき</string>
 	<key>Menu bar icons</key>
 	<string>メニューバーアイコン</string>
+	<key>Model</key>
+	<string>Model</string>
 	<key>More apps</key>
 	<string>さらにアプリを表示</string>
 	<key>More settings and configuration</key>
@@ -620,6 +688,8 @@
 	<string>まだコピーは記録されていません。</string>
 	<key>No excluded apps added.</key>
 	<string>除外するアプリはありません</string>
+	<key>No group suggestions yet.</key>
+	<string>No group suggestions yet.</string>
 	<key>No known content size yet.</key>
 	<string>確認できたデータ量はまだありません。</string>
 	<key>No matches</key>
@@ -628,6 +698,8 @@
 	<string>一致する設定がありません</string>
 	<key>No matching symbols</key>
 	<string>一致するシンボルがありません</string>
+	<key>No pin suggestions yet.</key>
+	<string>No pin suggestions yet.</string>
 	<key>No pinned items</key>
 	<string>ピン留めした項目はありません</string>
 	<key>No releases are available in this update channel.</key>
@@ -638,6 +710,8 @@
 	<string>分割結果がありません。別の分割方法を試してください。</string>
 	<key>No supported toolbar detected. Other sharing or recording may still be active.</key>
 	<string>対応する共有ツールバーは検出されませんでした。別の方法で共有や収録が行われている可能性があります。</string>
+	<key>No template suggestions yet.</key>
+	<string>No template suggestions yet.</string>
 	<key>Normal mode</key>
 	<string>通常モード</string>
 	<key>Not enabled</key>
@@ -648,6 +722,8 @@
 	<string>新しい項目が履歴に表示されないのはなぜですか？</string>
 	<key>Nothing selected</key>
 	<string>項目が選択されていません</string>
+	<key>Nothing was added to clipboard history.</key>
+	<string>Nothing was added to clipboard history.</string>
 	<key>Now</key>
 	<string>現在</string>
 	<key>OK</key>
@@ -686,6 +762,8 @@
 	<string>オレンジのタグ</string>
 	<key>Orchard</key>
 	<string>リンゴと洋ナシ</string>
+	<key>Original</key>
+	<string>Original</string>
 	<key>Original Whisk on GitHub</key>
 	<string>GitHubで元のWhiskを見る</string>
 	<key>Original text</key>
@@ -720,6 +798,8 @@
 	<string>選択項目をペースト</string>
 	<key>Paste to previous app</key>
 	<string>直前のアプリにペースト</string>
+	<key>Pastes</key>
+	<string>Pastes</string>
 	<key>Pasting needs Accessibility permission. Without it, use Command-V after copying.</key>
 	<string>直接ペーストするにはアクセシビリティの許可が必要です。項目をコピーして、ペースト先のアプリで⌘Vを押すこともできます。</string>
 	<key>Pause Capture</key>
@@ -776,8 +856,12 @@
 	<string>前のカードまたはフィルタ</string>
 	<key>Privacy</key>
 	<string>プライバシー</string>
+	<key>Privacy &amp; Data</key>
+	<string>Privacy &amp; Data</string>
 	<key>Privacy Mode is on</key>
 	<string>プライバシーモードはオンです</string>
+	<key>Privacy and Data</key>
+	<string>Privacy and Data</string>
 	<key>Privacy mode</key>
 	<string>プライバシーモード</string>
 	<key>Privacy mode icon</key>
@@ -786,12 +870,20 @@
 	<string>プライバシー保護</string>
 	<key>Privacy protection is on</key>
 	<string>プライバシー保護はオンです</string>
+	<key>Process with AI…</key>
+	<string>Process with AI…</string>
 	<key>Project notice</key>
 	<string>プロジェクトに関する通知</string>
 	<key>Protected clipboard item</key>
 	<string>保護されているクリップボード項目</string>
 	<key>Protection mode options</key>
 	<string>保護モードのオプション</string>
+	<key>Provider</key>
+	<string>Provider</string>
+	<key>Provider endpoints must use HTTPS.</key>
+	<string>Provider endpoints must use HTTPS.</string>
+	<key>Provider name</key>
+	<string>Provider name</string>
 	<key>Purple tag</key>
 	<string>紫のタグ</string>
 	<key>Quick card actions</key>
@@ -808,14 +900,24 @@
 	<string>準備完了</string>
 	<key>Recognition runs on this Mac and looks for common key, cookie, hash, and token formats.</key>
 	<string>この Mac 上で一般的なキー、Cookie、ハッシュ、トークンの形式を検出します。</string>
+	<key>Recommendations never change history automatically. Groups are shown for review and are not created.</key>
+	<string>Recommendations never change history automatically. Groups are shown for review and are not created.</string>
 	<key>Record clipboard statistics</key>
 	<string>クリップボード統計を記録</string>
+	<key>Record clipboard usage frequency</key>
+	<string>Record clipboard usage frequency</string>
 	<key>Recorded copies</key>
 	<string>記録回数</string>
 	<key>Recording settings</key>
 	<string>履歴の記録</string>
 	<key>Red tag</key>
 	<string>赤のタグ</string>
+	<key>Redacted result</key>
+	<string>Redacted result</string>
+	<key>Redacted text</key>
+	<string>Redacted text</string>
+	<key>Redact…</key>
+	<string>Redact…</string>
 	<key>Regular apps</key>
 	<string>通常のアプリ</string>
 	<key>Release only</key>
@@ -860,6 +962,8 @@
 	<string>グローバルショートカットをデフォルトに戻し、無効にします。</string>
 	<key>Restores panel shortcuts.</key>
 	<string>パネルのショートカットをデフォルトに戻します。</string>
+	<key>Result</key>
+	<string>Result</string>
 	<key>Results</key>
 	<string>結果</string>
 	<key>Resume Capture</key>
@@ -876,6 +980,14 @@
 	<string>選択したファイルをFinderに表示</string>
 	<key>Review permissions</key>
 	<string>許可を確認</string>
+	<key>Review request</key>
+	<string>Review request</string>
+	<key>Review the exact request before it leaves this Mac.</key>
+	<string>Review the exact request before it leaves this Mac.</string>
+	<key>Revoke and delete</key>
+	<string>Revoke and delete</string>
+	<key>Revoke optional data consent and delete its data?</key>
+	<string>Revoke optional data consent and delete its data?</string>
 	<key>Rewrite clearly</key>
 	<string>Rewrite clearly</string>
 	<key>Rewrite the following text clearly without adding facts.</key>
@@ -908,10 +1020,14 @@
 	<string>別名で保存…</string>
 	<key>Save as a card group</key>
 	<string>カードグループとして保存</string>
+	<key>Save as new card</key>
+	<string>Save as new card</string>
 	<key>Save current setting</key>
 	<string>現在の設定を保存</string>
 	<key>Save new copies to your history. If prompted, choose Allow Paste, then set WhiskyMac to Allow in Paste from Other Apps.</key>
 	<string>新しくコピーした内容を履歴に記録します。確認画面が出たら「ペーストを許可」を選び、「ほかのアプリからペースト」でWhiskyMacを「許可」に設定してください。</string>
+	<key>Save provider</key>
+	<string>Save provider</string>
 	<key>Save results</key>
 	<string>保存方法</string>
 	<key>Save the selection as a file</key>
@@ -962,6 +1078,10 @@
 	<string>選択した部分は元の順序のまま、1行ずつ連結されます。</string>
 	<key>Semicolon (; / ；)</key>
 	<string>セミコロン（; / ；）</string>
+	<key>Send reviewed request</key>
+	<string>Send reviewed request</string>
+	<key>Sending</key>
+	<string>Sending</string>
 	<key>Sensitive access</key>
 	<string>機密情報の取り扱い</string>
 	<key>Sensitive apps</key>
@@ -1038,6 +1158,12 @@
 	<string>1行</string>
 	<key>Small bubble</key>
 	<string>小さな泡の音</string>
+	<key>Smart Groups</key>
+	<string>Smart Groups</string>
+	<key>Smart Pins</key>
+	<string>Smart Pins</string>
+	<key>Smart Templates</key>
+	<string>Smart Templates</string>
 	<key>Soft button</key>
 	<string>やわらかいボタン音</string>
 	<key>Soft snap</key>
@@ -1074,10 +1200,16 @@
 	<string>起動と読み込み</string>
 	<key>Statistics click mode</key>
 	<string>統計クリックモード</string>
+	<key>Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed.</key>
+	<string>Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed.</string>
 	<key>Step %lld of %lld: %@</key>
 	<string>%lld／%lldステップ：%@</string>
 	<key>Storage management</key>
 	<string>ストレージ管理</string>
+	<key>Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary.</key>
+	<string>Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary.</string>
+	<key>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</key>
+	<string>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</string>
 	<key>Suggested template</key>
 	<string>Suggested template</string>
 	<key>Summarize</key>
@@ -1094,12 +1226,26 @@
 	<string>タブ</string>
 	<key>Tag size</key>
 	<string>タグサイズ</string>
+	<key>Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs.</key>
+	<string>Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs.</string>
+	<key>Template body</key>
+	<string>Template body</string>
+	<key>Template cards</key>
+	<string>Template cards</string>
+	<key>Template name</key>
+	<string>Template name</string>
 	<key>Temporary session</key>
 	<string>一時セッション</string>
+	<key>Test</key>
+	<string>Test</string>
 	<key>Text</key>
 	<string>テキスト</string>
 	<key>Thanks for opening this page &gt;&lt; I hope you enjoy my work! Wishing you happiness and success every day!</key>
 	<string>ご覧いただきありがとうございます。WhiskyMacを気に入っていただけたら嬉しいです。</string>
+	<key>The AI request could not be prepared. Review the settings and try again.</key>
+	<string>The AI request could not be prepared. Review the settings and try again.</string>
+	<key>The AI request failed. Review the payload and try again.</key>
+	<string>The AI request failed. Review the payload and try again.</string>
 	<key>The Whisk author grants additional App Store and TestFlight distribution permission.</key>
 	<string>Whiskの作者は、App StoreとTestFlightでの配布に関する追加許諾を付与しています。</string>
 	<key>The WhiskyMac author grants additional App Store and TestFlight permission for their work.</key>
@@ -1114,6 +1260,20 @@
 	<string>条件の詳細は原文を参照してください。</string>
 	<key>The panel opens with letters as commands: %@ to search, %@ to move, %@ to paste, %@ to preview, %@ to close.</key>
 	<string>パネル内では%@で検索、%@で移動、%@でペースト、%@でプレビュー、%@で閉じます。</string>
+	<key>The provider rejected the test request (status %lld).</key>
+	<string>The provider rejected the test request (status %lld).</string>
+	<key>The provider test failed. Check its settings and try again.</key>
+	<string>The provider test failed. Check its settings and try again.</string>
+	<key>The provider test succeeded.</key>
+	<string>The provider test succeeded.</string>
+	<key>The result could not be copied. Try again.</key>
+	<string>The result could not be copied. Try again.</string>
+	<key>The result could not be exported. Try again.</key>
+	<string>The result could not be exported. Try again.</string>
+	<key>The result could not be pasted. Try again.</key>
+	<string>The result could not be pasted. Try again.</string>
+	<key>The result could not be saved. Try again.</key>
+	<string>The result could not be saved. Try again.</string>
 	<key>The results could not be saved. Your history and draft were kept.</key>
 	<string>結果を保存できませんでした。履歴と下書きは残っています。</string>
 	<key>The rich text could not be saved.</key>
@@ -1126,10 +1286,18 @@
 	<string>元の項目が変更または削除されました。続けるには「分割」を開き直してください。</string>
 	<key>The source exceeds the split size limit.</key>
 	<string>元の内容が分割できるサイズの上限を超えています。</string>
+	<key>The suggestion could not be applied. Try again.</key>
+	<string>The suggestion could not be applied. Try again.</string>
+	<key>The suggestion could not be saved. Try again.</key>
+	<string>The suggestion could not be saved. Try again.</string>
+	<key>The summary contains counts and salted identifiers only. It never contains clipboard text.</key>
+	<string>The summary contains counts and salted identifiers only. It never contains clipboard text.</string>
 	<key>Theme color</key>
 	<string>テーマカラー</string>
 	<key>Theme preview</key>
 	<string>テーマのプレビュー</string>
+	<key>These optional features start off. Clipboard history, search, pinning and paste work without them.</key>
+	<string>These optional features start off. Clipboard history, search, pinning and paste work without them.</string>
 	<key>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</key>
 	<string>これらのオプションは保護がオンの間に適用されます。検索語と表示を許可したアプリ名は画面に表示され、支援技術でも読み取れます。クリップボードの内容は非表示のままです。検出によって保護がオンになった場合は、ポインタを重ねても内容は表示されません。</string>
 	<key>Third-party notices</key>
@@ -1140,8 +1308,12 @@
 	<string>この文書には、同梱のKenney UI Audioの入手元と変換内容が記載されています。</string>
 	<key>This document records the source and selected files for the bundled SFX Kit sounds.</key>
 	<string>この文書には、同梱のSFX Kitの入手元と使用ファイルが記載されています。</string>
+	<key>This draft stays on this Mac. Nothing is sent or saved until you choose an action.</key>
+	<string>This draft stays on this Mac. Nothing is sent or saved until you choose an action.</string>
 	<key>This global shortcut could not be registered. Choose another binding.</key>
 	<string>このグローバルショートカットを登録できませんでした。別のキーの組み合わせを選んでください。</string>
+	<key>This item is too large to redact safely.</key>
+	<string>This item is too large to redact safely.</string>
 	<key>This notice names the original authors, WhiskyMac modifications and third-party materials.</key>
 	<string>元の作者、WhiskyMacでの変更、使用しているサードパーティの素材について記載しています。</string>
 	<key>This shortcut is unavailable or duplicated. Choose another combination.</key>
@@ -1156,20 +1328,38 @@
 	<string>WhiskyMacの動作確認に使うツールです。</string>
 	<key>Top tabs</key>
 	<string>上部のタブ</string>
+	<key>Tracked reusable items</key>
+	<string>Tracked reusable items</string>
 	<key>Translation contributors</key>
 	<string>翻訳協力</string>
 	<key>Trim surrounding whitespace</key>
 	<string>前後の空白を取り除く</string>
 	<key>Trimmed</key>
 	<string>前後の空白を削除</string>
+	<key>Try again</key>
+	<string>Try again</string>
 	<key>Try it out</key>
 	<string>試してみる</string>
 	<key>Try it with your own clipboard</key>
 	<string>自分のクリップボードで試す</string>
 	<key>Turn off privacy protection</key>
 	<string>プライバシー保護をオフにする</string>
+	<key>Turn on External AI processing before adding a provider.</key>
+	<string>Turn on External AI processing before adding a provider.</string>
+	<key>Turn on External AI processing before testing a provider.</key>
+	<string>Turn on External AI processing before testing a provider.</string>
+	<key>Turn on External AI processing to configure a provider.</key>
+	<string>Turn on External AI processing to configure a provider.</string>
 	<key>Turn on Privacy Mode before sharing. Revealed or pasted content can still appear on screen.</key>
 	<string>画面を共有する前にプライバシーモードをオンにしてください。表示した項目やペーストした内容は共有画面に映ることがあります。</string>
+	<key>Turn on clipboard usage frequency to see this summary.</key>
+	<string>Turn on clipboard usage frequency to see this summary.</string>
+	<key>Turn on local intelligent organization to expand templates.</key>
+	<string>Turn on local intelligent organization to expand templates.</string>
+	<key>Turn on local intelligent organization to manage templates.</key>
+	<string>Turn on local intelligent organization to manage templates.</string>
+	<key>Turn on local intelligent organization to see recommendations.</key>
+	<string>Turn on local intelligent organization to see recommendations.</string>
 	<key>Turn on privacy protection</key>
 	<string>プライバシー保護をオンにする</string>
 	<key>Turn on protection when screen sharing is detected</key>
@@ -1210,6 +1400,8 @@
 	<string>アップデートはGitHubからダウンロードされます。</string>
 	<key>Uppercase</key>
 	<string>大文字</string>
+	<key>Usage summary</key>
+	<string>Usage summary</string>
 	<key>Use Card size to resize clipboard cards.</key>
 	<string>クリップボードカードの大きさは「カードサイズ」で調整できます。</string>
 	<key>Use a text card’s menu to edit or split its contents.</key>
@@ -1224,6 +1416,8 @@
 	<string>カードの上にあるタグを使って、クリップボード履歴を絞り込めます。</string>
 	<key>Use top navigation</key>
 	<string>上部タブで移動</string>
+	<key>Use {{Name}} to create a variable.</key>
+	<string>Use {{Name}} to create a variable.</string>
 	<key>Used repeatedly and may be worth pinning.</key>
 	<string>Used repeatedly and may be worth pinning.</string>
 	<key>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</key>
@@ -1276,6 +1470,8 @@
 	<string>先に進んでから、あとで権限を許可することもできます。</string>
 	<key>You can paste directly into the active app.</key>
 	<string>使用中のアプリに直接ペーストできます。</string>
+	<key>You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data.</key>
+	<string>You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data.</string>
 	<key>Your Beta is newer than the latest Release. Waiting for a newer Release.</key>
 	<string>お使いのBetaは最新のReleaseより新しいバージョンです。次のReleaseをお待ちください。</string>
 	<key>Your everyday snippet</key>
@@ -1290,6 +1486,8 @@
 	<string>コード</string>
 	<key>color</key>
 	<string>カラー</string>
+	<key>consent authorization data processing</key>
+	<string>consent authorization data processing</string>
 	<key>dark light theme system appearance</key>
 	<string>ダーク ライト テーマ システム 外観</string>
 	<key>files</key>

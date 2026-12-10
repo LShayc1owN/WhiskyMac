@@ -54,7 +54,8 @@ import Testing
         let state = open()
         #expect(state.page == .welcome)
         #expect(Array(OnboardingPage.steps.prefix(3)) == [.basicSettings, .permissions, .practice])
-        #expect(OnboardingPage.steps.map(\.stepNumber) == Array(1...8))
+        #expect(OnboardingPage.steps.map(\.stepNumber) == Array(1...9))
+        #expect(OnboardingPage.steps.contains(.privacyData))
         state.move(1)
         #expect(state.page == .basicSettings)
         #expect(open().page == .basicSettings)
@@ -135,7 +136,9 @@ import Testing
                     let size = NSSize(
                         width: language == "zh-Hans" ? 980 : 780, height: language == "zh-Hans" ? 700 : 540)
                     let view = MacOS15OnboardingView(
-                        state: state, bindings: bindings, general: general, appearance: appearance, loginItem: loginItem
+                        state: state, bindings: bindings, general: general, appearance: appearance,
+                        loginItem: loginItem,
+                        consent: PrivacyConsentStore(defaults: sandbox.defaults)
                     )
                     .environment(\.colorScheme, dark ? .dark : .light)
                     try await snapshot(
@@ -171,7 +174,8 @@ import Testing
                 for page in OnboardingPage.allCases {
                     state.select(page)
                     let view = MacOS15OnboardingView(
-                        state: state, bindings: bindings, general: general, appearance: appearance, loginItem: login
+                        state: state, bindings: bindings, general: general, appearance: appearance, loginItem: login,
+                        consent: PrivacyConsentStore(defaults: sandbox.defaults)
                     )
                     .transaction { $0.disablesAnimations = true }
                     try await snapshot(
@@ -194,7 +198,8 @@ import Testing
         let context = OnboardingUIContext(
             state: state, bindings: KeyBindingsStore(defaults: sandbox.defaults),
             general: GeneralSettingsStore(defaults: sandbox.defaults), appearance: appearance,
-            loginItem: LoginItemManager(), actions: OnboardingActions())
+            loginItem: LoginItemManager(), consent: PrivacyConsentStore(defaults: sandbox.defaults),
+            actions: OnboardingActions())
         let viewport = NSSize(width: 780, height: 508)
 
         func scrolls(_ view: NSView) -> [NSScrollView] {
@@ -257,7 +262,8 @@ import Testing
                 bindings.setGlobalEnabled(variant == "enabled", for: .togglePanel)
                 if variant == "recording" { bindings.beginRecording(.togglePanel) }
                 let view = MacOS15OnboardingView(
-                    state: state, bindings: bindings, general: general, appearance: appearance, loginItem: login
+                    state: state, bindings: bindings, general: general, appearance: appearance, loginItem: login,
+                    consent: PrivacyConsentStore(defaults: sandbox.defaults)
                 )
                 .environment(\.colorScheme, dark ? .dark : .light)
                 try await snapshot(

@@ -75,6 +75,9 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
     private var sensitiveBundleIDs: Set<String> = []
     var retainSensitive: (PasteboardSnapshot) -> Void = { _ in }
     var didRecord: () -> Void = {}
+    var usageTicket: () -> UInt64? = { nil }
+    var didCaptureUsage: (UInt64, ClipboardItem) -> Void = { _, _ in }
+    var didExportUsage: (UInt64, ClipboardItem, ClipboardUsageAction) -> Void = { _, _, _ in }
     var statisticsTicket: () -> UInt64? = { nil }
     var didMeasureCapture: (UInt64, ClipboardCaptureMeasurement) -> Void = { _, _ in }
     private var hiddenLinksNeedRefresh = true
@@ -216,6 +219,7 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
         asyncReadInFlight = true
         let generation = captureGeneration
         let ticket = statisticsTicket()
+        let usage = usageTicket()
         pasteboard.readIfChangedAsync { [weak self] snapshot in
             guard let self else { return }
             self.asyncReadInFlight = false
@@ -230,11 +234,18 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
                 } else {
                     measure = nil
                 }
+                let captureUsage: ((ClipboardItem) -> Void)?
+                if let usage, self.usageTicket() == usage {
+                    captureUsage = { self.didCaptureUsage(usage, $0) }
+                } else {
+                    captureUsage = nil
+                }
                 self.mutate {
                     try self.capture(
                         into: $0, excluding: self.excludedBundleIDs,
                         sensitiveBundleIDs: self.sensitiveBundleIDs,
                         retainSensitive: self.retainSensitive, didRecord: self.didRecord,
+                        didCapture: captureUsage,
                         didMeasure: measure, snapshot: snapshot)
                 }
             }
@@ -485,6 +496,40 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
         return ids.compactMap { found[$0] }
     }
 
+    /// Snapshot used by optional local intelligence. Heavy content stays
+    /// lazy; callers never persist this list.
+    func recommendationItems() -> [ClipboardItem] { history.items }
+
+    /// Adds a user-approved result at the top without capture deduplication.
+    @discardableResult
+    func addResult(
+        payload: Payload, source: SourceApp?, rtf: Data? = nil,
+        pinnedMetadata: PinnedMetadata = PinnedMetadata()
+    ) -> Bool {
+        let item = ClipboardItem(
+            id: UUID(), payload: payload, source: source, copiedAt: clock.now(),
+            isPinned: !pinnedMetadata.tags.isEmpty || !pinnedMetadata.note.isEmpty,
+            rtf: rtf, pinnedMetadata: pinnedMetadata)
+        remember(contentIDs: [])
+        return mutate {
+            let next = History(items: [item] + $0.items, capacity: $0.capacity)
+            return try self.restoreHistory(next, changedContentIDs: [item.id])
+        }
+    }
+
+    /// Writes an explicit auxiliary-session result without touching history.
+    /// Paste routes use the quiet pasteboard write so copy feedback stays off.
+    @discardableResult
+    func exportText(_ text: String, forPaste: Bool) -> Bool {
+        guard !text.isEmpty else { return false }
+        if forPaste {
+            pasteboard.writeForPaste(.text(text), rtf: nil)
+        } else {
+            pasteboard.write(.text(text), rtf: nil)
+        }
+        return true
+    }
+
     func editRich(_ id: UUID, text: String, rtf: Data) {
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
             let old = item(for: id), old.splitGroup == nil
@@ -509,6 +554,7 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
             return false
         }
         let previous = history
+        let usage = usageTicket()
         do {
             history = try selectItem(id, in: history, plain: plain, forPaste: forPaste)
         } catch {
@@ -516,6 +562,9 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
             return false
         }
         let changed = history != previous
+        if let usage, usageTicket() == usage {
+            didExportUsage(usage, item, forPaste ? .pasted : .copied)
+        }
         onCommitted()
         if changed {
             presenter.prune(keeping: Set(history.items.map(\.id)))
@@ -566,6 +615,10 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
         } else {
             pasteboard.write(output.0, rtf: output.1)
         }
+        let usage = usageTicket()
+        if let usage, usageTicket() == usage {
+            didExportUsage(usage, expected, forPaste ? .pasted : .copied)
+        }
         let next = history.selecting(expected.id, at: clock.now())
         try splitStore.save(next.items, changedContentIDs: [])
         history = next
@@ -581,7 +634,10 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
             !secretRecognition.masks(item), let text = item.payload.transformableText,
             let rewritten = transform.apply(to: text)
         else { return false }
-        return mutate { try selectItem(id, in: $0, writing: .text(rewritten), forPaste: true) }
+        let usage = usageTicket()
+        let exported = mutate { try selectItem(id, in: $0, writing: .text(rewritten), forPaste: true) }
+        if exported, let usage, usageTicket() == usage { didExportUsage(usage, item, .pasted) }
+        return exported
     }
 
     /// Moves the keyboard selection through the visible cards, clamped at
@@ -764,9 +820,11 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
         while !pasteStack.isEmpty {
             let id = pasteStack.removeFirst()
             if let item = history.items.first(where: { $0.id == id && $0.splitGroup == nil }) {
+                let usage = usageTicket()
                 do {
                     pasteboard.writeForPaste(try item.payload.materialized(), rtf: try item.richText?.read())
                     refresh()
+                    if let usage, usageTicket() == usage { didExportUsage(usage, item, .pasted) }
                     return true
                 } catch {
                     pasteStack.insert(id, at: 0)

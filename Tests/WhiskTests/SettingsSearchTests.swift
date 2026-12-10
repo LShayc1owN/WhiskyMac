@@ -117,11 +117,12 @@ struct SettingsSearchTests {
         #expect(!hidden.contains { $0.id == "statisticsOtherButton" })
         #expect(
             SettingsPage.privacy.sections(isProtected: false) == [
-                .screenSharingProtection, .sensitiveAccess, .secretRecognition, .clipboardStatistics, .network,
+                .screenSharingProtection, .sensitiveAccess, .secretRecognition, .clipboardStatistics, .privacyData,
+                .network,
             ])
         #expect(
             SettingsPage.privacy.sections(isProtected: true) == [
-                .screenSharingProtection, .secretRecognition, .clipboardStatistics, .network,
+                .screenSharingProtection, .secretRecognition, .clipboardStatistics, .privacyData, .network,
             ])
         for anchor in ["manualPrivacy", "privacySearch", "privacySources"] {
             #expect(
@@ -134,6 +135,13 @@ struct SettingsSearchTests {
         context.flavorAccent = true
         context.flavorIcon = true
         let enabled = SettingsSearchIndex.entries(context: context)
+        #expect(!enabled.contains { ["usageSummary", "smartPinSuggestions", "aiProviders"].contains($0.id) })
+        context.showsIntelligence = true
+        let intelligent = SettingsSearchIndex.entries(context: context)
+        #expect(intelligent.first { $0.id == "localUsageConsent" }?.destination.section == .privacyData)
+        #expect(
+            intelligent.first { $0.id == "aiProviders" }?.destination
+                == SettingsDestination(section: .privacyData, anchor: "aiProviders"))
         #expect(enabled.first { $0.id == "statusClick" }?.destination.anchor == "statisticsStatusMode")
         #expect(
             enabled.first { $0.id == "statisticsOtherButton" }?.destination
@@ -312,7 +320,8 @@ struct SettingsSearchTests {
                 rootView: MacOS15SettingsView(
                     store: KeyBindingsStore(defaults: sandbox.defaults), general: general,
                     loginItem: LoginItemManager(), vimBindings: VimBindingsStore(defaults: sandbox.defaults),
-                    privacy: privacy, appearance: appearance, search: search
+                    privacy: privacy, appearance: appearance, search: search,
+                    consent: PrivacyConsentStore(defaults: sandbox.defaults)
                 )
                 .environment(
                     \.settingsAccessibilityOverride,
