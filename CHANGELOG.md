@@ -9,6 +9,20 @@ live in the commit history.
 ## [Unreleased]
 
 ### Added
+- Privacy & Data consent for clipboard statistics, usage frequency, local
+  intelligent organization and External AI. Every option starts disabled and
+  can be withdrawn independently; withdrawal deletes only the data it owns.
+- A local Redact… card action replaces recognized secrets, email addresses,
+  phone numbers, IPv4 addresses and URL credentials without keeping a
+  reversible map. Drafts can be copied, pasted or saved explicitly.
+- A reviewed External AI action supports user-selected HTTPS providers. It
+  shows the exact locally redacted request and sends once only after explicit
+  confirmation; results are never added to history automatically.
+- Local usage summaries, Smart Pins, Smart Groups, Smart Templates and
+  variable template cards. Suggestions are local proposals and never change
+  history without approval; persisted summaries contain no clipboard text.
+- A privacy policy, data-handling specification and External AI data
+  processing contract, available from the app and packaged with legal files.
 - Handoff has an independent source filter before app chips, with the
   `macbook.and.iphone` symbol. It supports temporary cutoff-based hiding and an
   independent permission in Privacy Mode, while preserving stored attribution.

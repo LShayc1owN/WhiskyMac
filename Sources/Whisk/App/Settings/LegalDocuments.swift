@@ -8,6 +8,7 @@ import Foundation
 enum LegalDocument: String, CaseIterable, Identifiable {
     case license, notice, thirdParty, appStoreException, whiskyMacException, kenneyLicense, kenneySource
     case sfxKitLicense, sfxKitSource
+    case privacy, dataHandling, aiDataProcessing
 
     var id: String { rawValue }
 
@@ -22,6 +23,9 @@ enum LegalDocument: String, CaseIterable, Identifiable {
         case .kenneySource: localized("Kenney UI Audio source")
         case .sfxKitLicense: localized("SFX Kit license")
         case .sfxKitSource: localized("SFX Kit source")
+        case .privacy: localized("Privacy policy")
+        case .dataHandling: localized("Data handling specification")
+        case .aiDataProcessing: localized("External AI data processing")
         }
     }
 
@@ -50,6 +54,13 @@ enum LegalDocument: String, CaseIterable, Identifiable {
             localized("SFX Kit is provided under CC0. Open the original license for its full text.")
         case .sfxKitSource:
             localized("This document records the source and selected files for the bundled SFX Kit sounds.")
+        case .privacy:
+            localized(
+                "This policy describes clipboard history, optional local processing, external AI and network use.")
+        case .dataHandling:
+            localized("This specification records what each local store contains, sends and deletes.")
+        case .aiDataProcessing:
+            localized("This document defines the reviewed-request boundary for user-selected AI providers.")
         }
     }
 
@@ -64,6 +75,9 @@ enum LegalDocument: String, CaseIterable, Identifiable {
         case .kenneySource: "docs/licenses/Kenney-UI-Audio-source.md"
         case .sfxKitLicense: "docs/licenses/SFX-Kit-CC0.txt"
         case .sfxKitSource: "docs/licenses/SFX-Kit-source.md"
+        case .privacy: "PRIVACY.md"
+        case .dataHandling: "docs/DATA_HANDLING.md"
+        case .aiDataProcessing: "docs/AI_DATA_PROCESSING.md"
         }
     }
 }

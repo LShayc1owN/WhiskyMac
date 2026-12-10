@@ -1,6 +1,6 @@
 {
   "sourceLanguage": "en",
-  "strings": {
+  "strings" : {
     "%lld copies include unknown sizes. Unknown bytes are excluded.": {
       "extractionState": "manual",
       "localizations": {
@@ -32247,6 +32247,53 @@
         }
       }
     },
+    "Data handling specification": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data handling specification"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data handling specification"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data handling specification"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data handling specification"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data handling specification"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data handling specification"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data handling specification"
+          }
+        }
+      }
+    },
     "Delete optional data…": {
       "extractionState": "manual",
       "localizations": {
@@ -32572,6 +32619,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Expand template"
+          }
+        }
+      }
+    },
+    "External AI data processing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External AI data processing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External AI data processing"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External AI data processing"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External AI data processing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External AI data processing"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External AI data processing"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External AI data processing"
           }
         }
       }
@@ -33418,6 +33512,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy and Data"
+          }
+        }
+      }
+    },
+    "Privacy policy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
           }
         }
       }
@@ -35631,6 +35772,53 @@
         }
       }
     },
+    "This document defines the reviewed-request boundary for user-selected AI providers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+          }
+        }
+      }
+    },
     "This draft stays on this Mac. Nothing is sent or saved until you choose an action.": {
       "extractionState": "manual",
       "localizations": {
@@ -35721,6 +35909,100 @@
           "stringUnit": {
             "state": "translated",
             "value": "This item is too large to redact safely."
+          }
+        }
+      }
+    },
+    "This policy describes clipboard history, optional local processing, external AI and network use.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+          }
+        }
+      }
+    },
+    "This specification records what each local store contains, sends and deletes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This specification records what each local store contains, sends and deletes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This specification records what each local store contains, sends and deletes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This specification records what each local store contains, sends and deletes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This specification records what each local store contains, sends and deletes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This specification records what each local store contains, sends and deletes."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This specification records what each local store contains, sends and deletes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This specification records what each local store contains, sends and deletes."
           }
         }
       }
@@ -36383,6 +36665,6 @@
         }
       }
     }
-  },
+},
   "version": "1.0"
 }

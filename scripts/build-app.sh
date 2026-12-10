@@ -50,6 +50,8 @@ cp Packaging/PrivacyInfo.xcprivacy "$APP/Contents/Resources/PrivacyInfo.xcprivac
 mkdir -p "$APP/Contents/Resources/Legal/docs/licenses"
 cp LICENSE LICENSE-EXCEPTION-APP-STORE.md LICENSE-EXCEPTION-WHISKYMAC.md NOTICE THIRD_PARTY_NOTICES.md release-config.json \
   "$APP/Contents/Resources/Legal/"
+cp PRIVACY.md "$APP/Contents/Resources/Legal/"
+cp docs/DATA_HANDLING.md docs/AI_DATA_PROCESSING.md "$APP/Contents/Resources/Legal/docs/"
 cp docs/licenses/* "$APP/Contents/Resources/Legal/docs/licenses/"
 
 # The SwiftPM resource bundle must ship inside the app: views resolve

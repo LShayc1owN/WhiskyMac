@@ -328,6 +328,8 @@
 	<string>ショートカットとVimのキー操作をカスタマイズ</string>
 	<key>Dark</key>
 	<string>ダーク</string>
+	<key>Data handling specification</key>
+	<string>Data handling specification</string>
 	<key>Date and time</key>
 	<string>日付と時刻</string>
 	<key>Debug tools</key>
@@ -428,6 +430,8 @@
 	<string>記録禁止マーカーや除外設定が優先されます。記録済みの履歴はそのままです。アプリを片方のリストに追加すると、もう一方のリストから取り除かれます。コピー元のアプリを正しく特定できないことがあります。</string>
 	<key>Export logs…</key>
 	<string>ログを書き出す…</string>
+	<key>External AI data processing</key>
+	<string>External AI data processing</string>
 	<key>External AI processing</key>
 	<string>External AI processing</string>
 	<key>Extract action items</key>
@@ -866,6 +870,8 @@
 	<string>プライバシーモード</string>
 	<key>Privacy mode icon</key>
 	<string>プライバシーモードのアイコン</string>
+	<key>Privacy policy</key>
+	<string>Privacy policy</string>
 	<key>Privacy protection</key>
 	<string>プライバシー保護</string>
 	<key>Privacy protection is on</key>
@@ -1302,6 +1308,8 @@
 	<string>これらのオプションは保護がオンの間に適用されます。検索語と表示を許可したアプリ名は画面に表示され、支援技術でも読み取れます。クリップボードの内容は非表示のままです。検出によって保護がオンになった場合は、ポインタを重ねても内容は表示されません。</string>
 	<key>Third-party notices</key>
 	<string>サードパーティに関する通知</string>
+	<key>This document defines the reviewed-request boundary for user-selected AI providers.</key>
+	<string>This document defines the reviewed-request boundary for user-selected AI providers.</string>
 	<key>This document lists third-party artwork and sounds, their licenses and sources.</key>
 	<string>サードパーティの画像とサウンド、そのライセンスと入手元を記載しています。</string>
 	<key>This document records the source and conversion details for the bundled Kenney UI sounds.</key>
@@ -1316,10 +1324,14 @@
 	<string>This item is too large to redact safely.</string>
 	<key>This notice names the original authors, WhiskyMac modifications and third-party materials.</key>
 	<string>元の作者、WhiskyMacでの変更、使用しているサードパーティの素材について記載しています。</string>
+	<key>This policy describes clipboard history, optional local processing, external AI and network use.</key>
+	<string>This policy describes clipboard history, optional local processing, external AI and network use.</string>
 	<key>This shortcut is unavailable or duplicated. Choose another combination.</key>
 	<string>このショートカットは使用できないか、すでに割り当てられています。別のキーの組み合わせを選んでください。</string>
 	<key>This shortcut is used by another action</key>
 	<string>このショートカットは別の操作に割り当てられています</string>
+	<key>This specification records what each local store contains, sends and deletes.</key>
+	<string>This specification records what each local store contains, sends and deletes.</string>
 	<key>Toggle privacy protection</key>
 	<string>プライバシー保護を切り替える</string>
 	<key>Toggle the selection in the paste stack</key>

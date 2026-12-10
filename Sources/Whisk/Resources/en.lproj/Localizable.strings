@@ -328,6 +328,8 @@
 	<string>Customize all shortcuts and Vim navigation</string>
 	<key>Dark</key>
 	<string>Dark</string>
+	<key>Data handling specification</key>
+	<string>Data handling specification</string>
 	<key>Date and time</key>
 	<string>Date and time</string>
 	<key>Debug tools</key>
@@ -428,6 +430,8 @@
 	<string>Exclusions and do-not-record markers take priority. Existing history stays as it is. Adding an app to one list removes it from the other. The detected source app may be inaccurate.</string>
 	<key>Export logs…</key>
 	<string>Export logs…</string>
+	<key>External AI data processing</key>
+	<string>External AI data processing</string>
 	<key>External AI processing</key>
 	<string>External AI processing</string>
 	<key>Extract action items</key>
@@ -866,6 +870,8 @@
 	<string>Privacy mode</string>
 	<key>Privacy mode icon</key>
 	<string>Privacy mode icon</string>
+	<key>Privacy policy</key>
+	<string>Privacy policy</string>
 	<key>Privacy protection</key>
 	<string>Privacy protection</string>
 	<key>Privacy protection is on</key>
@@ -1302,6 +1308,8 @@
 	<string>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</string>
 	<key>Third-party notices</key>
 	<string>Third-party notices</string>
+	<key>This document defines the reviewed-request boundary for user-selected AI providers.</key>
+	<string>This document defines the reviewed-request boundary for user-selected AI providers.</string>
 	<key>This document lists third-party artwork and sounds, their licenses and sources.</key>
 	<string>This document lists third-party artwork and sounds, their licenses and sources.</string>
 	<key>This document records the source and conversion details for the bundled Kenney UI sounds.</key>
@@ -1316,10 +1324,14 @@
 	<string>This item is too large to redact safely.</string>
 	<key>This notice names the original authors, WhiskyMac modifications and third-party materials.</key>
 	<string>This notice names the original authors, WhiskyMac modifications and third-party materials.</string>
+	<key>This policy describes clipboard history, optional local processing, external AI and network use.</key>
+	<string>This policy describes clipboard history, optional local processing, external AI and network use.</string>
 	<key>This shortcut is unavailable or duplicated. Choose another combination.</key>
 	<string>This shortcut is unavailable or already in use. Choose another combination.</string>
 	<key>This shortcut is used by another action</key>
 	<string>This shortcut is used by another action</string>
+	<key>This specification records what each local store contains, sends and deletes.</key>
+	<string>This specification records what each local store contains, sends and deletes.</string>
 	<key>Toggle privacy protection</key>
 	<string>Toggle privacy protection</string>
 	<key>Toggle the selection in the paste stack</key>

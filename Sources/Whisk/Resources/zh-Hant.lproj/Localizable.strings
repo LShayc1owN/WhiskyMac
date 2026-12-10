@@ -328,6 +328,8 @@
 	<string>自訂全部快速鍵與 Vim 導覽</string>
 	<key>Dark</key>
 	<string>深色</string>
+	<key>Data handling specification</key>
+	<string>Data handling specification</string>
 	<key>Date and time</key>
 	<string>日期和時間</string>
 	<key>Debug tools</key>
@@ -428,6 +430,8 @@
 	<string>禁止記錄標記和排除規則一律優先。既有的一般記錄不會重新分類。每個 App 只能加入一份清單，加入時會從另一份清單移除。來源 App 的辨識結果可能不完全準確。</string>
 	<key>Export logs…</key>
 	<string>匯出日誌…</string>
+	<key>External AI data processing</key>
+	<string>External AI data processing</string>
 	<key>External AI processing</key>
 	<string>External AI processing</string>
 	<key>Extract action items</key>
@@ -866,6 +870,8 @@
 	<string>隱私模式</string>
 	<key>Privacy mode icon</key>
 	<string>隱私模式圖示</string>
+	<key>Privacy policy</key>
+	<string>Privacy policy</string>
 	<key>Privacy protection</key>
 	<string>隱私保護</string>
 	<key>Privacy protection is on</key>
@@ -1302,6 +1308,8 @@
 	<string>保護開啟時，這些選項都會生效。搜尋字詞與允許顯示的 App 名稱會出現在螢幕上，也能透過輔助使用功能讀取。剪貼簿內容會保持隱藏。自動偵測觸發保護時，游標停留也不會顯示內容。</string>
 	<key>Third-party notices</key>
 	<string>第三方聲明</string>
+	<key>This document defines the reviewed-request boundary for user-selected AI providers.</key>
+	<string>This document defines the reviewed-request boundary for user-selected AI providers.</string>
 	<key>This document lists third-party artwork and sounds, their licenses and sources.</key>
 	<string>本文列出隨附的第三方圖像與音效，以及作者、授權條款和來源連結。</string>
 	<key>This document records the source and conversion details for the bundled Kenney UI sounds.</key>
@@ -1316,10 +1324,14 @@
 	<string>This item is too large to redact safely.</string>
 	<key>This notice names the original authors, WhiskyMac modifications and third-party materials.</key>
 	<string>WhiskyMac 基於 Whisk。本聲明列出原作者、WhiskyMac 的修改，以及隨附的第三方素材。</string>
+	<key>This policy describes clipboard history, optional local processing, external AI and network use.</key>
+	<string>This policy describes clipboard history, optional local processing, external AI and network use.</string>
 	<key>This shortcut is unavailable or duplicated. Choose another combination.</key>
 	<string>這個快速鍵不可用或存在重複，請換一個組合。</string>
 	<key>This shortcut is used by another action</key>
 	<string>此快速鍵已用於其他操作</string>
+	<key>This specification records what each local store contains, sends and deletes.</key>
+	<string>This specification records what each local store contains, sends and deletes.</string>
 	<key>Toggle privacy protection</key>
 	<string>切換隱私保護</string>
 	<key>Toggle the selection in the paste stack</key>

@@ -328,6 +328,8 @@
 	<string>Personalizza abbreviazioni e navigazione Vim</string>
 	<key>Dark</key>
 	<string>Scuro</string>
+	<key>Data handling specification</key>
+	<string>Data handling specification</string>
 	<key>Date and time</key>
 	<string>Data e ora</string>
 	<key>Debug tools</key>
@@ -428,6 +430,8 @@
 	<string>Le esclusioni e gli indicatori che vietano la registrazione hanno la precedenza. La cronologia esistente resta invariata. Aggiungere un’app a un elenco la rimuove dall’altro. L’app di origine rilevata potrebbe non essere quella effettiva.</string>
 	<key>Export logs…</key>
 	<string>Esporta log…</string>
+	<key>External AI data processing</key>
+	<string>External AI data processing</string>
 	<key>External AI processing</key>
 	<string>External AI processing</string>
 	<key>Extract action items</key>
@@ -866,6 +870,8 @@
 	<string>Modalità privacy</string>
 	<key>Privacy mode icon</key>
 	<string>Icona della modalità privacy</string>
+	<key>Privacy policy</key>
+	<string>Privacy policy</string>
 	<key>Privacy protection</key>
 	<string>Protezione della privacy</string>
 	<key>Privacy protection is on</key>
@@ -1302,6 +1308,8 @@
 	<string>Queste opzioni si applicano quando la protezione è attiva. I termini di ricerca e i nomi delle app consentite sono visibili sullo schermo e accessibili tramite tecnologie assistive. Il contenuto degli appunti resta nascosto. Quando il rilevamento attiva la protezione, il passaggio del puntatore non mostra alcun contenuto.</string>
 	<key>Third-party notices</key>
 	<string>Note legali di terze parti</string>
+	<key>This document defines the reviewed-request boundary for user-selected AI providers.</key>
+	<string>This document defines the reviewed-request boundary for user-selected AI providers.</string>
 	<key>This document lists third-party artwork and sounds, their licenses and sources.</key>
 	<string>Questo documento elenca le immagini e i suoni di terze parti inclusi, con autori, licenze e collegamenti alle fonti.</string>
 	<key>This document records the source and conversion details for the bundled Kenney UI sounds.</key>
@@ -1316,10 +1324,14 @@
 	<string>This item is too large to redact safely.</string>
 	<key>This notice names the original authors, WhiskyMac modifications and third-party materials.</key>
 	<string>WhiskyMac si basa su Whisk. Questa nota indica gli autori originali, le modifiche di WhiskyMac e i materiali di terze parti inclusi.</string>
+	<key>This policy describes clipboard history, optional local processing, external AI and network use.</key>
+	<string>This policy describes clipboard history, optional local processing, external AI and network use.</string>
 	<key>This shortcut is unavailable or duplicated. Choose another combination.</key>
 	<string>Questa abbreviazione non è disponibile o è duplicata. Scegli un’altra combinazione.</string>
 	<key>This shortcut is used by another action</key>
 	<string>Questa abbreviazione è già usata da un’altra azione</string>
+	<key>This specification records what each local store contains, sends and deletes.</key>
+	<string>This specification records what each local store contains, sends and deletes.</string>
 	<key>Toggle privacy protection</key>
 	<string>Attiva o disattiva la protezione della privacy</string>
 	<key>Toggle the selection in the paste stack</key>
