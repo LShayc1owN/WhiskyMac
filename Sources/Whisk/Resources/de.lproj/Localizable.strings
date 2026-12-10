@@ -1078,6 +1078,8 @@
 	<string>Schritt %lld von %lld: %@</string>
 	<key>Storage management</key>
 	<string>Speicherverwaltung</string>
+	<key>Suggested template</key>
+	<string>Suggested template</string>
 	<key>Summarize</key>
 	<string>Summarize</string>
 	<key>Summarize the following text faithfully and concisely.</key>
@@ -1222,6 +1224,8 @@
 	<string>Nutze die Tags über den Karten, um den Verlauf zu filtern.</string>
 	<key>Use top navigation</key>
 	<string>Tabs oben verwenden</string>
+	<key>Used repeatedly and may be worth pinning.</key>
+	<string>Used repeatedly and may be worth pinning.</string>
 	<key>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</key>
 	<string>Nutzt die Bedienungshilfen, um Freigabeleisten von Zoom und Teams zu erkennen. Die Erkennung hängt von App-Version und Sprache ab. Systemweite Bildschirmfreigaben, Fernzugriff, Bildschirmaufnahmen und Browser-Tabs liegen außerhalb des Erkennungsbereichs. Schalte den Privatsphärenschutz ein, bevor du vertrauliche Inhalte teilst.</string>
 	<key>Version</key>

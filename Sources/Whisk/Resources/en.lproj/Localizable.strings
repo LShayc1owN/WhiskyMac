@@ -1078,6 +1078,8 @@
 	<string>Step %lld of %lld: %@</string>
 	<key>Storage management</key>
 	<string>Storage management</string>
+	<key>Suggested template</key>
+	<string>Suggested template</string>
 	<key>Summarize</key>
 	<string>Summarize</string>
 	<key>Summarize the following text faithfully and concisely.</key>
@@ -1222,6 +1224,8 @@
 	<string>Use the tags above the cards to filter your clipboard history.</string>
 	<key>Use top navigation</key>
 	<string>Use top navigation</string>
+	<key>Used repeatedly and may be worth pinning.</key>
+	<string>Used repeatedly and may be worth pinning.</string>
 	<key>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</key>
 	<string>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</string>
 	<key>Version</key>

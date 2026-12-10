@@ -1078,6 +1078,8 @@
 	<string>Étape %lld sur %lld : %@</string>
 	<key>Storage management</key>
 	<string>Gestion du stockage</string>
+	<key>Suggested template</key>
+	<string>Suggested template</string>
 	<key>Summarize</key>
 	<string>Summarize</string>
 	<key>Summarize the following text faithfully and concisely.</key>
@@ -1222,6 +1224,8 @@
 	<string>Utilisez les étiquettes au-dessus des cartes pour filtrer l’historique.</string>
 	<key>Use top navigation</key>
 	<string>Utiliser la navigation en haut</string>
+	<key>Used repeatedly and may be worth pinning.</key>
+	<string>Used repeatedly and may be worth pinning.</string>
 	<key>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</key>
 	<string>Utilise les fonctions d’accessibilité pour détecter les barres de partage de Zoom et Teams. La détection varie selon la version et la langue de l’app. Le partage d’écran système, le bureau à distance, l’enregistrement de l’écran et les onglets de navigateur sont hors du périmètre. Activez la protection de la vie privée avant de partager du contenu sensible.</string>
 	<key>Version</key>
