@@ -280,6 +280,8 @@
 	<string>无法导出日志</string>
 	<key>Current appearance</key>
 	<string>当前外观</string>
+	<key>Current card</key>
+	<string>Current card</string>
 	<key>Custom color</key>
 	<string>自选颜色</string>
 	<key>Custom separator (literal text)</key>
@@ -374,6 +376,10 @@
 	<string>明确的不可记录标记和排除规则始终优先。已有普通历史不会被重新归类。一个应用只能属于一个列表，添加时会从另一列表移出。来源应用的识别可能存在偏差。</string>
 	<key>Export logs…</key>
 	<string>导出日志…</string>
+	<key>Extract action items</key>
+	<string>Extract action items</string>
+	<key>Extract concrete action items from the following text.</key>
+	<string>Extract concrete action items from the following text.</string>
 	<key>Extract links</key>
 	<string>提取链接</string>
 	<key>Feedback</key>
@@ -870,6 +876,10 @@
 	<string>在访达中显示所选文件</string>
 	<key>Review permissions</key>
 	<string>检查权限</string>
+	<key>Rewrite clearly</key>
+	<string>Rewrite clearly</string>
+	<key>Rewrite the following text clearly without adding facts.</key>
+	<string>Rewrite the following text clearly without adding facts.</string>
 	<key>Rich text</key>
 	<string>富文本</string>
 	<key>Rich text could not be preserved. Enable Plain text to continue.</key>
@@ -1068,6 +1078,10 @@
 	<string>第 %lld 步，共 %lld 步：%@</string>
 	<key>Storage management</key>
 	<string>储存管理</string>
+	<key>Summarize</key>
+	<string>Summarize</string>
+	<key>Summarize the following text faithfully and concisely.</key>
+	<string>Summarize the following text faithfully and concisely.</string>
 	<key>Support development</key>
 	<string>支持开发</string>
 	<key>Switch click</key>

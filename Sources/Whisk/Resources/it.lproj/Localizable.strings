@@ -280,6 +280,8 @@
 	<string>Impossibile esportare i log</string>
 	<key>Current appearance</key>
 	<string>Attuale</string>
+	<key>Current card</key>
+	<string>Current card</string>
 	<key>Custom color</key>
 	<string>Colore personalizzato</string>
 	<key>Custom separator (literal text)</key>
@@ -374,6 +376,10 @@
 	<string>Le esclusioni e gli indicatori che vietano la registrazione hanno la precedenza. La cronologia esistente resta invariata. Aggiungere un’app a un elenco la rimuove dall’altro. L’app di origine rilevata potrebbe non essere quella effettiva.</string>
 	<key>Export logs…</key>
 	<string>Esporta log…</string>
+	<key>Extract action items</key>
+	<string>Extract action items</string>
+	<key>Extract concrete action items from the following text.</key>
+	<string>Extract concrete action items from the following text.</string>
 	<key>Extract links</key>
 	<string>Estrai link</string>
 	<key>Feedback</key>
@@ -870,6 +876,10 @@
 	<string>Mostra i file selezionati nel Finder</string>
 	<key>Review permissions</key>
 	<string>Rivedi permessi</string>
+	<key>Rewrite clearly</key>
+	<string>Rewrite clearly</string>
+	<key>Rewrite the following text clearly without adding facts.</key>
+	<string>Rewrite the following text clearly without adding facts.</string>
 	<key>Rich text</key>
 	<string>Testo formattato</string>
 	<key>Rich text could not be preserved. Enable Plain text to continue.</key>
@@ -1068,6 +1078,10 @@
 	<string>Passaggio %lld di %lld: %@</string>
 	<key>Storage management</key>
 	<string>Gestione dello spazio</string>
+	<key>Summarize</key>
+	<string>Summarize</string>
+	<key>Summarize the following text faithfully and concisely.</key>
+	<string>Summarize the following text faithfully and concisely.</string>
 	<key>Support development</key>
 	<string>Sostieni lo sviluppo</string>
 	<key>Switch click</key>

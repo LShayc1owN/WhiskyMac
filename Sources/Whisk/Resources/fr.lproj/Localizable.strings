@@ -280,6 +280,8 @@
 	<string>Impossible d’exporter les journaux</string>
 	<key>Current appearance</key>
 	<string>Actuelle</string>
+	<key>Current card</key>
+	<string>Current card</string>
 	<key>Custom color</key>
 	<string>Couleur personnalisée</string>
 	<key>Custom separator (literal text)</key>
@@ -374,6 +376,10 @@
 	<string>Les exclusions et les marqueurs de non-enregistrement sont prioritaires. L’historique existant reste tel quel. Ajouter une app à une liste la retire de l’autre. L’identification de l’app d’origine peut être inexacte.</string>
 	<key>Export logs…</key>
 	<string>Exporter les journaux…</string>
+	<key>Extract action items</key>
+	<string>Extract action items</string>
+	<key>Extract concrete action items from the following text.</key>
+	<string>Extract concrete action items from the following text.</string>
 	<key>Extract links</key>
 	<string>Extraire les liens</string>
 	<key>Feedback</key>
@@ -870,6 +876,10 @@
 	<string>Afficher les fichiers sélectionnés dans le Finder</string>
 	<key>Review permissions</key>
 	<string>Revoir les autorisations</string>
+	<key>Rewrite clearly</key>
+	<string>Rewrite clearly</string>
+	<key>Rewrite the following text clearly without adding facts.</key>
+	<string>Rewrite the following text clearly without adding facts.</string>
 	<key>Rich text</key>
 	<string>Texte enrichi</string>
 	<key>Rich text could not be preserved. Enable Plain text to continue.</key>
@@ -1068,6 +1078,10 @@
 	<string>Étape %lld sur %lld : %@</string>
 	<key>Storage management</key>
 	<string>Gestion du stockage</string>
+	<key>Summarize</key>
+	<string>Summarize</string>
+	<key>Summarize the following text faithfully and concisely.</key>
+	<string>Summarize the following text faithfully and concisely.</string>
 	<key>Support development</key>
 	<string>Soutenir le développement</string>
 	<key>Switch click</key>

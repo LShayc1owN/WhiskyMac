@@ -280,6 +280,8 @@
 	<string>無法匯出日誌</string>
 	<key>Current appearance</key>
 	<string>目前外觀</string>
+	<key>Current card</key>
+	<string>Current card</string>
 	<key>Custom color</key>
 	<string>自選顏色</string>
 	<key>Custom separator (literal text)</key>
@@ -374,6 +376,10 @@
 	<string>禁止記錄標記和排除規則一律優先。既有的一般記錄不會重新分類。每個 App 只能加入一份清單，加入時會從另一份清單移除。來源 App 的辨識結果可能不完全準確。</string>
 	<key>Export logs…</key>
 	<string>匯出日誌…</string>
+	<key>Extract action items</key>
+	<string>Extract action items</string>
+	<key>Extract concrete action items from the following text.</key>
+	<string>Extract concrete action items from the following text.</string>
 	<key>Extract links</key>
 	<string>擷取連結</string>
 	<key>Feedback</key>
@@ -870,6 +876,10 @@
 	<string>在 Finder 中顯示所選檔案</string>
 	<key>Review permissions</key>
 	<string>檢查權限</string>
+	<key>Rewrite clearly</key>
+	<string>Rewrite clearly</string>
+	<key>Rewrite the following text clearly without adding facts.</key>
+	<string>Rewrite the following text clearly without adding facts.</string>
 	<key>Rich text</key>
 	<string>格式化文字</string>
 	<key>Rich text could not be preserved. Enable Plain text to continue.</key>
@@ -1068,6 +1078,10 @@
 	<string>第 %lld 步，共 %lld 步：%@</string>
 	<key>Storage management</key>
 	<string>儲存管理</string>
+	<key>Summarize</key>
+	<string>Summarize</string>
+	<key>Summarize the following text faithfully and concisely.</key>
+	<string>Summarize the following text faithfully and concisely.</string>
 	<key>Support development</key>
 	<string>支援開發</string>
 	<key>Switch click</key>
