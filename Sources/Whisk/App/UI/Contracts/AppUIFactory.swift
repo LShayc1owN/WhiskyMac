@@ -21,8 +21,6 @@ struct SettingsUIContext {
     var statistics: ClipboardStatisticsStore?
     var showStatistics: () -> Void = {}
     /// Optional local recommendations, templates and external providers.
-    /// The macOS 15 settings surface owns their presentation; macOS 26 can
-    /// adopt the same controller without changing its factory contract.
     var intelligence: IntelligenceController?
     var recommendationPreview: (LocalRecommendationKind, String) -> [String] = { _, _ in [] }
     /// Resolves and pins one current recommendation. Returning false keeps

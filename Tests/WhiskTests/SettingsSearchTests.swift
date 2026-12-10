@@ -142,6 +142,12 @@ struct SettingsSearchTests {
         #expect(
             intelligent.first { $0.id == "aiProviders" }?.destination
                 == SettingsDestination(section: .privacyData, anchor: "aiProviders"))
+        #expect(
+            intelligent.first { $0.id == "smartPinSuggestions" }?.destination.anchor == "localIntelligenceConsent")
+        context.localIntelligenceEnabled = true
+        #expect(
+            SettingsSearchIndex.entries(context: context)
+                .first { $0.id == "smartPinSuggestions" }?.destination.anchor == "smartPinSuggestions")
         #expect(enabled.first { $0.id == "statusClick" }?.destination.anchor == "statisticsStatusMode")
         #expect(
             enabled.first { $0.id == "statisticsOtherButton" }?.destination

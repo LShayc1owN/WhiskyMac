@@ -18,45 +18,73 @@ struct MacOS15IntelligenceSettingsView: View {
     let exportText: (String, Bool) -> Bool
 
     @State private var message: String?
+    @State private var providerError: String?
     @State private var providerTestSuccess: String?
+    @State private var showingProviderForm = false
     @State private var providerName = ""
     @State private var providerEndpoint = ""
     @State private var providerModel = ""
     @State private var providerCredential = ""
     @State private var editingProviderID: String?
     @State private var testingProviderID: String?
+    @State private var providerTest: Task<Void, Never>?
     @State private var templateName = ""
     @State private var templateBody = ""
 
+    private var actionLayout: AnyLayout {
+        typography.usesLargeLayout
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: typography.room(6)))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: typography.room(8)))
+    }
+
     var body: some View {
-        usageSection
-        recommendationsSection
-        templatesSection
-        providersSection
-        if let message {
-            Section {
+        Group {
+            usageSection
+            recommendationsSection
+            templatesSection
+            if let message {
                 Text(message)
                     .font(typography.font(.caption))
                     .foregroundStyle(.red)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            providersSection
+        }
+        .onChange(of: consent.localIntelligence) { _, enabled in
+            if !enabled {
+                templateName = ""
+                templateBody = ""
+                message = nil
             }
         }
     }
 
     private var usageSection: some View {
         Section {
-            if consent.localUsage {
-                let copied = controller.usageSummaries.reduce(0) { $0 + $1.copiedCount }
-                let pasted = controller.usageSummaries.reduce(0) { $0 + $1.pastedCount }
-                let tracked = controller.usageSummaries.count
-                LabeledContent(localized("Tracked reusable items")) { Text(tracked.formatted()) }
-                LabeledContent(localized("Copies")) { Text(copied.formatted()) }
-                LabeledContent(localized("Pastes")) { Text(pasted.formatted()) }
-            } else {
-                Text(localized("Turn on clipboard usage frequency to see this summary."))
-                    .font(typography.font(.caption))
-                    .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: typography.room(10)) {
+                if consent.localUsage {
+                    let copied = controller.usageSummaries.reduce(0) { $0 + $1.copiedCount }
+                    let pasted = controller.usageSummaries.reduce(0) { $0 + $1.pastedCount }
+                    let tracked = controller.usageSummaries.count
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: typography.room(8)) {
+                            usageMetric(localized("Tracked reusable items"), count: tracked)
+                            usageMetric(localized("Copies"), count: copied)
+                            usageMetric(localized("Pastes"), count: pasted)
+                        }
+                        VStack(spacing: typography.room(8)) {
+                            usageMetric(localized("Tracked reusable items"), count: tracked)
+                            usageMetric(localized("Copies"), count: copied)
+                            usageMetric(localized("Pastes"), count: pasted)
+                        }
+                    }
+                } else {
+                    Text(localized("Turn on clipboard usage frequency to see this summary."))
+                        .font(typography.font(.caption))
+                        .foregroundStyle(.secondary)
+                }
             }
+            .macOS15SettingsSearchAnchor("usageSummary")
         } header: {
             Text(localized("Usage summary"))
         } footer: {
@@ -66,7 +94,23 @@ struct MacOS15IntelligenceSettingsView: View {
                 )
             )
         }
-        .macOS15SettingsSearchAnchor("usageSummary")
+    }
+
+    private func usageMetric(_ title: String, count: Int) -> some View {
+        VStack(alignment: .leading, spacing: typography.room(4)) {
+            Text(count.formatted(.number.locale(AppLocalization.interfaceLocale)))
+                .font(typography.font(.title2).weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(.tint)
+            Text(title)
+                .font(typography.font(.caption))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(typography.room(10))
+        .frame(minWidth: typography.room(115), maxWidth: .infinity, alignment: .leading)
+        .background(Color.primary.opacity(0.055), in: .rect(cornerRadius: 10))
+        .accessibilityElement(children: .combine)
     }
 
     private var recommendationsSection: some View {
@@ -84,7 +128,7 @@ struct MacOS15IntelligenceSettingsView: View {
                 ) {
                     ForEach(controller.pins) { suggestion in
                         let previews = recommendationPreview(.pins, suggestion.id)
-                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        actionLayout {
                             VStack(alignment: .leading, spacing: 2) {
                                 excerpts(previews)
                                 Text(suggestion.reason)
@@ -92,7 +136,7 @@ struct MacOS15IntelligenceSettingsView: View {
                                     .font(typography.font(.caption))
                                     .foregroundStyle(.secondary)
                             }
-                            Spacer(minLength: 8)
+                            if !typography.usesLargeLayout { Spacer(minLength: 8) }
                             Button(localized("Pin")) {
                                 message =
                                     approvePinSuggestion(suggestion.id)
@@ -112,13 +156,13 @@ struct MacOS15IntelligenceSettingsView: View {
                     anchor: "smartGroupSuggestions"
                 ) {
                     ForEach(controller.groups) { suggestion in
-                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        actionLayout {
                             let members = suggestion.memberIDs.count
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(localized("\(members) related cards"))
                                 excerpts(recommendationPreview(.groups, suggestion.id))
                             }
-                            Spacer(minLength: 8)
+                            if !typography.usesLargeLayout { Spacer(minLength: 8) }
                             Text(percent(suggestion.score))
                                 .font(typography.font(.caption))
                                 .foregroundStyle(.secondary)
@@ -135,13 +179,13 @@ struct MacOS15IntelligenceSettingsView: View {
                 ) {
                     ForEach(controller.templates) { suggestion in
                         let previews = recommendationPreview(.templates, suggestion.id)
-                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        actionLayout {
                             let variables = suggestion.variableCount
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(localized("\(variables) variables"))
                                 excerpts(previews)
                             }
-                            Spacer(minLength: 8)
+                            if !typography.usesLargeLayout { Spacer(minLength: 8) }
                             Text(percent(suggestion.score))
                                 .font(typography.font(.caption))
                                 .foregroundStyle(.secondary)
@@ -174,7 +218,7 @@ struct MacOS15IntelligenceSettingsView: View {
         @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title)
+            Label(title, systemImage: recommendationSymbol(kind))
                 .font(typography.font(.headline))
                 .accessibilityAddTraits(.isHeader)
             if recommendationIsEmpty(kind) {
@@ -184,6 +228,14 @@ struct MacOS15IntelligenceSettingsView: View {
             }
         }
         .macOS15SettingsSearchAnchor(anchor)
+    }
+
+    private func recommendationSymbol(_ kind: LocalRecommendationKind) -> String {
+        switch kind {
+        case .pins: "pin"
+        case .groups: "rectangle.3.group"
+        case .templates: "text.badge.plus"
+        }
     }
 
     private func recommendationIsEmpty(_ kind: LocalRecommendationKind) -> Bool {
@@ -203,31 +255,38 @@ struct MacOS15IntelligenceSettingsView: View {
 
     private var templatesSection: some View {
         Section {
-            if consent.localIntelligence {
-                VStack(alignment: .leading, spacing: 8) {
-                    TextField(localized("Template name"), text: $templateName)
-                    TextField(localized("Template body"), text: $templateBody, axis: .vertical)
-                        .lineLimit(3...8)
-                    Text(localized("Use {{Name}} to create a variable."))
+            VStack(alignment: .leading, spacing: typography.room(10)) {
+                if consent.localIntelligence {
+                    VStack(alignment: .leading, spacing: 8) {
+                        formField(localized("Template name")) {
+                            TextField(localized("Template name"), text: $templateName)
+                        }
+                        formField(localized("Template body")) {
+                            TextField(localized("Template body"), text: $templateBody, axis: .vertical)
+                                .lineLimit(3...8)
+                        }
+                        Text(localized("Use {{Name}} to create a variable."))
+                            .font(typography.font(.caption))
+                            .foregroundStyle(.secondary)
+                        Button(localized("Create template"), systemImage: "plus") { createTemplate() }
+                            .macOS15SettingsAction()
+                            .disabled(
+                                templateName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                                    || templateBody.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }
+                    ForEach(controller.templateCards) { card in
+                        MacOS15TemplateCardRow(
+                            card: card, controller: controller, exportText: exportText,
+                            message: $message
+                        )
+                    }
+                } else {
+                    Text(localized("Turn on local intelligent organization to manage templates."))
                         .font(typography.font(.caption))
                         .foregroundStyle(.secondary)
-                    Button(localized("Create template"), systemImage: "plus") { createTemplate() }
-                        .macOS15SettingsAction()
-                        .disabled(
-                            templateName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                                || templateBody.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
-                ForEach(controller.templateCards) { card in
-                    MacOS15TemplateCardRow(
-                        card: card, controller: controller, exportText: exportText,
-                        message: $message
-                    )
-                }
-            } else {
-                Text(localized("Turn on local intelligent organization to manage templates."))
-                    .font(typography.font(.caption))
-                    .foregroundStyle(.secondary)
             }
+            .macOS15SettingsSearchAnchor("templateCards")
         } header: {
             Text(localized("Template cards"))
         } footer: {
@@ -237,61 +296,85 @@ struct MacOS15IntelligenceSettingsView: View {
                 )
             )
         }
-        .macOS15SettingsSearchAnchor("templateCards")
     }
 
     private var providersSection: some View {
         Section {
-            if consent.externalAI {
-                VStack(alignment: .leading, spacing: 8) {
-                    TextField(localized("Provider name"), text: $providerName)
-                    TextField(localized("HTTPS endpoint"), text: $providerEndpoint)
-                        .textContentType(.URL)
-                    TextField(localized("Model"), text: $providerModel)
-                    SecureField(localized("API credential"), text: $providerCredential)
-                    HStack(spacing: 8) {
-                        Button(editingProviderID == nil ? localized("Add provider") : localized("Save provider")) {
-                            saveProvider()
-                        }
-                        .macOS15SettingsAction(prominent: true)
-                        if editingProviderID != nil {
-                            Button(localized("Cancel")) { clearProviderDraft() }
-                                .macOS15SettingsAction()
-                        }
-                    }
-                }
-                ForEach(controller.providerSettings) { provider in
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(provider.name).font(typography.font(.headline))
-                        Text(provider.model)
-                            .font(typography.font(.caption))
-                            .foregroundStyle(.secondary)
-                        HStack(spacing: 8) {
-                            Button(localized("Edit")) { editProvider(provider) }
-                                .macOS15SettingsAction()
-                            Button(localized("Test")) { testProvider(provider.id) }
-                                .macOS15SettingsAction()
-                                .disabled(testingProviderID != nil)
-                            Button(localized("Delete"), role: .destructive) {
-                                controller.removeProvider(provider.id)
-                                if editingProviderID == provider.id { clearProviderDraft() }
+            VStack(alignment: .leading, spacing: typography.room(10)) {
+                if consent.externalAI {
+                    DisclosureGroup(isExpanded: $showingProviderForm) {
+                        VStack(alignment: .leading, spacing: typography.room(8)) {
+                            formField(localized("Provider name")) {
+                                TextField(localized("Provider name"), text: $providerName)
                             }
-                            .macOS15SettingsAction()
+                            formField(localized("HTTPS endpoint")) {
+                                TextField(localized("HTTPS endpoint"), text: $providerEndpoint)
+                                    .textContentType(.URL)
+                            }
+                            formField(localized("Model")) {
+                                TextField(localized("Model"), text: $providerModel)
+                            }
+                            formField(localized("API credential")) {
+                                SecureField(localized("API credential"), text: $providerCredential)
+                            }
+                            actionLayout {
+                                Button(localized("Save provider")) { saveProvider() }
+                                    .macOS15SettingsAction(prominent: true)
+                                Button(localized("Cancel")) { clearProviderDraft() }
+                                    .macOS15SettingsAction()
+                            }
                         }
-                        if testingProviderID == provider.id { ProgressView().controlSize(.small) }
+                    } label: {
+                        Label(
+                            editingProviderID == nil ? localized("Add provider") : localized("Edit"),
+                            systemImage: editingProviderID == nil ? "plus.circle" : "pencil.circle"
+                        )
                     }
-                }
-                if let providerTestSuccess {
-                    Text(providerTestSuccess)
+                    ForEach(controller.providerSettings) { provider in
+                        VStack(alignment: .leading, spacing: 6) {
+                            Label(provider.name, systemImage: "server.rack").font(typography.font(.headline))
+                            Text(verbatim: provider.model + " · " + provider.endpoint.absoluteString)
+                                .textSelection(.enabled)
+                                .font(typography.font(.caption))
+                                .foregroundStyle(.secondary)
+                            actionLayout {
+                                Button(localized("Edit")) { editProvider(provider) }
+                                    .macOS15SettingsAction()
+                                Button(localized("Test")) { testProvider(provider.id) }
+                                    .macOS15SettingsAction()
+                                    .disabled(testingProviderID != nil)
+                                Button(localized("Delete"), role: .destructive) {
+                                    controller.removeProvider(provider.id)
+                                    if editingProviderID == provider.id { clearProviderDraft() }
+                                }
+                                .macOS15SettingsAction()
+                            }
+                            if testingProviderID == provider.id { ProgressView().controlSize(.small) }
+                        }
+                    }
+                    if let providerError {
+                        Text(providerError)
+                            .font(typography.font(.caption))
+                            .foregroundStyle(.red)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let providerTestSuccess {
+                        Text(providerTestSuccess)
+                            .font(typography.font(.caption))
+                            .foregroundStyle(.green)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                } else {
+                    Text(localized("Turn on External AI processing to configure a provider."))
                         .font(typography.font(.caption))
-                        .foregroundStyle(.green)
-                        .fixedSize(horizontal: false, vertical: true)
+                        .foregroundStyle(.secondary)
                 }
-            } else {
-                Text(localized("Turn on External AI processing to configure a provider."))
-                    .font(typography.font(.caption))
-                    .foregroundStyle(.secondary)
             }
+            .onChange(of: consent.externalAI) { _, enabled in
+                if !enabled { resetProviderSession() }
+            }
+            .onDisappear { resetProviderSession() }
+            .macOS15SettingsSearchAnchor("aiProviders")
         } header: {
             Text(localized("AI providers"))
         } footer: {
@@ -301,7 +384,6 @@ struct MacOS15IntelligenceSettingsView: View {
                 )
             )
         }
-        .macOS15SettingsSearchAnchor("aiProviders")
     }
 
     private func createTemplate() {
@@ -318,16 +400,18 @@ struct MacOS15IntelligenceSettingsView: View {
     }
 
     private func editProvider(_ provider: AIProviderSettings) {
+        showingProviderForm = true
         editingProviderID = provider.id
         providerName = provider.name
         providerEndpoint = provider.endpoint.absoluteString
         providerModel = provider.model
         providerCredential = ""
-        message = nil
+        providerError = nil
         providerTestSuccess = nil
     }
 
     private func clearProviderDraft() {
+        showingProviderForm = false
         editingProviderID = nil
         providerName = ""
         providerEndpoint = ""
@@ -339,7 +423,7 @@ struct MacOS15IntelligenceSettingsView: View {
     private func saveProvider() {
         providerTestSuccess = nil
         guard let endpoint = URL(string: providerEndpoint.trimmingCharacters(in: .whitespacesAndNewlines)) else {
-            message = localized("Enter a valid HTTPS endpoint.")
+            providerError = localized("Enter a valid HTTPS endpoint.")
             return
         }
         let settings = AIProviderSettings(
@@ -350,36 +434,62 @@ struct MacOS15IntelligenceSettingsView: View {
         do {
             try controller.saveProvider(settings, credential: providerCredential.isEmpty ? nil : providerCredential)
             clearProviderDraft()
-            message = nil
+            providerError = nil
         } catch AIProviderConfigurationError.insecureEndpoint {
-            message = localized("Provider endpoints must use HTTPS.")
+            providerError = localized("Provider endpoints must use HTTPS.")
         } catch AIProviderConfigurationError.incomplete {
-            message = localized("Enter a provider name, endpoint and model.")
+            providerError = localized("Enter a provider name, endpoint and model.")
         } catch {
-            message = localized("Turn on External AI processing before adding a provider.")
+            providerError = localized("Turn on External AI processing before adding a provider.")
         }
     }
 
     private func testProvider(_ id: String) {
         testingProviderID = id
-        message = nil
+        providerError = nil
         providerTestSuccess = nil
-        Task { @MainActor in
-            defer { testingProviderID = nil }
+        providerTest = Task { @MainActor in
+            defer {
+                if !Task.isCancelled {
+                    testingProviderID = nil
+                    providerTest = nil
+                }
+            }
             do {
                 _ = try await controller.testProvider(id)
+                guard !Task.isCancelled else { return }
                 providerTestSuccess = localized("The provider test succeeded.")
+            } catch  where Task.isCancelled {
+                return
             } catch AIProviderError.missingCredential {
-                message = localized("Add a credential before testing this provider.")
+                providerError = localized("Add a credential before testing this provider.")
             } catch AIProviderError.rejected(let status) {
-                message = localized("The provider rejected the test request (status \(status)).")
+                providerError = localized("The provider rejected the test request (status \(status)).")
             } catch AIProviderError.insecureEndpoint {
-                message = localized("Provider endpoints must use HTTPS.")
+                providerError = localized("Provider endpoints must use HTTPS.")
             } catch IntelligenceController.Failure.consentRequired {
-                message = localized("Turn on External AI processing before testing a provider.")
+                providerError = localized("Turn on External AI processing before testing a provider.")
             } catch {
-                message = localized("The provider test failed. Check its settings and try again.")
+                providerError = localized("The provider test failed. Check its settings and try again.")
             }
+        }
+    }
+
+    private func resetProviderSession() {
+        providerTest?.cancel()
+        providerTest = nil
+        testingProviderID = nil
+        clearProviderDraft()
+        providerError = nil
+    }
+
+    private func formField<Content: View>(_ title: String, @ViewBuilder field: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: typography.room(4)) {
+            Text(title)
+                .font(typography.font(.caption))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            field().textFieldStyle(.roundedBorder)
         }
     }
 
@@ -415,13 +525,19 @@ private struct MacOS15TemplateCardRow: View {
         _bodyText = State(initialValue: card.body)
     }
 
+    private var actionLayout: AnyLayout {
+        typography.usesLargeLayout
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: typography.room(6)))
+            : AnyLayout(HStackLayout(spacing: typography.room(8)))
+    }
+
     var body: some View {
         DisclosureGroup {
             if isEditing {
                 TextField(localized("Template name"), text: $name)
                 TextField(localized("Template body"), text: $bodyText, axis: .vertical)
                     .lineLimit(3...8)
-                HStack(spacing: 8) {
+                actionLayout {
                     Button(localized("Save")) { save() }
                         .macOS15SettingsAction(prominent: true)
                     Button(localized("Cancel")) {
@@ -442,19 +558,20 @@ private struct MacOS15TemplateCardRow: View {
                         .font(typography.plainText.font(.callout, design: .monospaced))
                         .textSelection(.enabled)
                         .fixedSize(horizontal: false, vertical: true)
-                    HStack(spacing: 8) {
+                    actionLayout {
                         Button(localized("Copy")) { export(expandedText, paste: false) }
                             .macOS15SettingsAction()
                         Button(localized("Paste")) { export(expandedText, paste: true) }
                             .macOS15SettingsAction(prominent: true)
                     }
+                    .disabled(!missing.isEmpty)
                 }
                 if !missing.isEmpty {
                     Text(localized("Complete every variable before exporting."))
                         .font(typography.font(.caption))
                         .foregroundStyle(.red)
                 }
-                HStack(spacing: 8) {
+                actionLayout {
                     Button(localized("Edit")) { isEditing = true }
                         .macOS15SettingsAction()
                     Button(localized("Delete"), role: .destructive) { controller.removeTemplate(card.id) }
@@ -483,7 +600,13 @@ private struct MacOS15TemplateCardRow: View {
     }
 
     private func binding(for variable: String) -> Binding<String> {
-        Binding(get: { values[variable, default: ""] }, set: { values[variable] = $0 })
+        Binding(
+            get: { values[variable] ?? card.variables.first(where: { $0.name == variable })?.defaultValue ?? "" },
+            set: { value in
+                values[variable] = value
+                expandedText = nil
+                missing = []
+            })
     }
 
     private func expand() {

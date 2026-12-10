@@ -4,20 +4,12 @@
 <dict>
 	<key>%@ is a clipboard history app based on %@.</key>
 	<string>%@ est une app de gestion de l’historique du presse-papiers basée sur %@.</string>
-	<key>%@ related cards</key>
-	<string>%@ related cards</string>
-	<key>%@ uses</key>
-	<string>%@ uses</string>
 	<key>%@, application filter</key>
 	<string>%@, filtre par application</string>
 	<key>%@, kind filter</key>
 	<string>%@, filtre par type</string>
 	<key>%lld pt</key>
 	<string>%lld pt</string>
-	<key>%lld values were replaced.</key>
-	<string>%lld values were replaced.</string>
-	<key>%lld variables</key>
-	<string>%lld variables</string>
 	<key>+ %lld more</key>
 	<string>+ %lld autres</string>
 	<key>24 hours</key>
@@ -37,15 +29,15 @@
 	<key>A little inspiration</key>
 	<string>Un peu d’inspiration</string>
 	<key>A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically.</key>
-	<string>A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically.</string>
+	<string>Le fournisseur ne reçoit le texte expurgé qu’après vérification et confirmation du contenu exact à envoyer. Aucun envoi n’est automatique.</string>
 	<key>AI assistance</key>
 	<string>Aide de l’IA</string>
 	<key>AI providers</key>
-	<string>AI providers</string>
+	<string>Fournisseurs d’IA</string>
 	<key>AI result</key>
-	<string>AI result</string>
+	<string>Résultat de l’IA</string>
 	<key>API credential</key>
-	<string>API credential</string>
+	<string>Identifiant d’accès à l’API</string>
 	<key>About</key>
 	<string>À propos</string>
 	<key>About the developer</key>
@@ -69,11 +61,11 @@
 	<key>Add App…</key>
 	<string>Ajouter une app…</string>
 	<key>Add a credential before testing this provider.</key>
-	<string>Add a credential before testing this provider.</string>
+	<string>Ajoutez un identifiant d’accès à l’API avant de tester ce fournisseur.</string>
 	<key>Add cards to the paste stack and enable its shortcut to paste them in order.</key>
 	<string>Ajoutez des cartes à la pile de collage et activez son raccourci pour les coller dans l’ordre.</string>
 	<key>Add provider</key>
-	<string>Add provider</string>
+	<string>Ajouter un fournisseur</string>
 	<key>Add sensitive app…</key>
 	<string>Ajouter une app sensible…</string>
 	<key>Add to Paste Stack</key>
@@ -105,7 +97,7 @@
 	<key>Allow type and tag filtering in Privacy Mode</key>
 	<string>Autoriser les filtres de type et d’étiquette en mode de confidentialité</string>
 	<key>Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically.</key>
-	<string>Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically.</string>
+	<string>Le fournisseur choisi ne reçoit le texte expurgé qu’après vérification et confirmation du contenu exact à envoyer. Le contenu du presse-papiers n’est jamais envoyé automatiquement.</string>
 	<key>Always hide content</key>
 	<string>Toujours masquer le contenu</string>
 	<key>Always show</key>
@@ -119,7 +111,7 @@
 	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</key>
 	<string>Les noms d’apps, les nombres et les tailles restent sur ce Mac. L’enregistrement commence à l’activation. La désactivation efface les totaux.</string>
 	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals.</key>
-	<string>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals.</string>
+	<string>Les noms d’apps, les compteurs et les tailles restent sur ce Mac. L’enregistrement commence à l’activation. Si vous désactivez l’option, vous retirez votre consentement et les totaux sont effacés.</string>
 	<key>Appearance</key>
 	<string>Apparence</string>
 	<key>Appearance and card size</key>
@@ -201,7 +193,7 @@
 	<key>Choose a writable location and try exporting again.</key>
 	<string>Choisissez un emplacement accessible en écriture, puis réessayez.</string>
 	<key>Choose an action and provider. The next page shows the exact text before anything is sent.</key>
-	<string>Choose an action and provider. The next page shows the exact text before anything is sent.</string>
+	<string>Choisissez une action et un fournisseur. Le texte exact à envoyer s’affiche à l’étape suivante avant tout envoi.</string>
 	<key>Choose hiding time</key>
 	<string>Choisir la date et l’heure de masquage</string>
 	<key>Choose how WhiskyMac starts and where you open it.</key>
@@ -263,7 +255,7 @@
 	<key>Comma (, / ，)</key>
 	<string>Virgule (, / ，)</string>
 	<key>Complete every variable before exporting.</key>
-	<string>Complete every variable before exporting.</string>
+	<string>Renseignez toutes les variables avant d’exporter.</string>
 	<key>Complete original</key>
 	<string>Original complet</string>
 	<key>Completed</key>
@@ -311,15 +303,15 @@
 	<key>Could not export logs</key>
 	<string>Impossible d’exporter les journaux</string>
 	<key>Counts and known sizes stay on this Mac. No clipboard text is stored in the totals.</key>
-	<string>Counts and known sizes stay on this Mac. No clipboard text is stored in the totals.</string>
+	<string>Les compteurs et les tailles connues restent sur ce Mac. Les totaux ne contiennent aucun texte du presse-papiers.</string>
 	<key>Create template</key>
-	<string>Create template</string>
+	<string>Créer un modèle</string>
 	<key>Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation.</key>
-	<string>Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation.</string>
+	<string>Les identifiants d’accès sont enregistrés dans le trousseau. Le test d’un fournisseur envoie uniquement une instruction de test prédéfinie. Le texte du presse-papiers est envoyé uniquement après vérification et confirmation.</string>
 	<key>Current appearance</key>
 	<string>Actuelle</string>
 	<key>Current card</key>
-	<string>Current card</string>
+	<string>Carte actuelle</string>
 	<key>Custom color</key>
 	<string>Couleur personnalisée</string>
 	<key>Custom separator (literal text)</key>
@@ -329,7 +321,7 @@
 	<key>Dark</key>
 	<string>Sombre</string>
 	<key>Data handling specification</key>
-	<string>Data handling specification</string>
+	<string>Spécification du traitement des données</string>
 	<key>Date and time</key>
 	<string>Date et heure</string>
 	<key>Debug tools</key>
@@ -345,7 +337,7 @@
 	<key>Delete everything from the selection's application</key>
 	<string>Supprimer tous les éléments de l’app d’origine</string>
 	<key>Delete optional data…</key>
-	<string>Delete optional data…</string>
+	<string>Supprimer les données des fonctions facultatives…</string>
 	<key>Delete the selection</key>
 	<string>Supprimer la sélection</string>
 	<key>Dependencies and credits</key>
@@ -381,7 +373,7 @@
 	<key>Edge blur radius</key>
 	<string>Rayon du flou de bordure</string>
 	<key>Edit</key>
-	<string>Edit</string>
+	<string>Modifier</string>
 	<key>Edit and split text</key>
 	<string>Modifier et scinder</string>
 	<key>Edit the selection</key>
@@ -405,17 +397,17 @@
 	<key>Enter 1–1440 minutes. Shortening the limit also applies to existing sensitive copies; increasing it only affects new copies.</key>
 	<string>Saisissez de 1 à 1440 minutes. Réduire la durée s’applique aussi aux copies sensibles existantes ; l’augmenter ne concerne que les nouvelles copies.</string>
 	<key>Enter a provider name, endpoint and model.</key>
-	<string>Enter a provider name, endpoint and model.</string>
+	<string>Saisissez le nom du fournisseur, son point de terminaison et son modèle.</string>
 	<key>Enter a valid HTTPS endpoint.</key>
-	<string>Enter a valid HTTPS endpoint.</string>
+	<string>Saisissez un point de terminaison HTTPS valide.</string>
 	<key>Enumeration comma (、)</key>
 	<string>Virgule idéographique (、)</string>
 	<key>Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste.</key>
-	<string>Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste.</string>
+	<string>Les fonctions facultatives sont désactivées par défaut. En désactiver une efface les données qu’elle a créées. Vos choix n’affectent ni l’historique du presse-papiers, ni la recherche, ni l’épinglage, ni le collage.</string>
 	<key>Everyday tools</key>
 	<string>Outils du quotidien</string>
 	<key>Exact request</key>
-	<string>Exact request</string>
+	<string>Contenu exact de la requête</string>
 	<key>Exclude %@</key>
 	<string>Exclure %@</string>
 	<key>Exclude the selection's application</key>
@@ -423,7 +415,7 @@
 	<key>Excluded apps</key>
 	<string>Apps exclues</string>
 	<key>Expand template</key>
-	<string>Expand template</string>
+	<string>Développer le modèle</string>
 	<key>Expanded</key>
 	<string>Déplié</string>
 	<key>Explicit no-record markers and excluded apps always win. Existing normal history is not reclassified. An app can belong to only one list; adding it moves it from the other list. Source attribution is best effort.</key>
@@ -431,13 +423,13 @@
 	<key>Export logs…</key>
 	<string>Exporter les journaux…</string>
 	<key>External AI data processing</key>
-	<string>External AI data processing</string>
+	<string>Traitement des données par une IA externe</string>
 	<key>External AI processing</key>
-	<string>External AI processing</string>
+	<string>Traitement par une IA externe</string>
 	<key>Extract action items</key>
-	<string>Extract action items</string>
+	<string>Extraire les tâches à effectuer</string>
 	<key>Extract concrete action items from the following text.</key>
-	<string>Extract concrete action items from the following text.</string>
+	<string>Extrayez les tâches concrètes à effectuer à partir du texte suivant.</string>
 	<key>Extract links</key>
 	<string>Extraire les liens</string>
 	<key>Feedback</key>
@@ -455,9 +447,9 @@
 	<key>Find and reuse anything you copy.</key>
 	<string>Retrouvez et réutilisez vos copies.</string>
 	<key>Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them.</key>
-	<string>Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them.</string>
+	<string>Repère sur ce Mac les cartes à épingler ou à regrouper. L’historique ne change qu’après votre approbation.</string>
 	<key>Finds pin, template and group suggestions locally. Nothing changes until you approve it.</key>
-	<string>Finds pin, template and group suggestions locally. Nothing changes until you approve it.</string>
+	<string>Propose localement des cartes à épingler, des modèles et des groupes. Tout changement nécessite votre approbation.</string>
 	<key>Fine-tune what stays visible</key>
 	<string>Ajuster ce qui reste visible</string>
 	<key>First card</key>
@@ -501,7 +493,7 @@
 	<key>Green tag</key>
 	<string>Étiquette verte</string>
 	<key>HTTPS endpoint</key>
-	<string>HTTPS endpoint</string>
+	<string>Point de terminaison HTTPS</string>
 	<key>Handoff</key>
 	<string>Handoff</string>
 	<key>Handoff labels use a system pasteboard marker. Missing markers do not prove a local copy; existing history cannot be reclassified.</key>
@@ -549,7 +541,7 @@
 	<key>Icon light and dark variants</key>
 	<string>Variantes claire et sombre de l’icône</string>
 	<key>Ignore</key>
-	<string>Ignore</string>
+	<string>Ignorer</string>
 	<key>Illustration: pin useful cards and arrange a paste stack.</key>
 	<string>Illustration de cartes épinglées et d’une pile de collage ordonnée.</string>
 	<key>Illustration: the menu bar opens a searchable row of clipboard cards.</key>
@@ -629,9 +621,9 @@
 	<key>Local history</key>
 	<string>Historique local</string>
 	<key>Local intelligent organization</key>
-	<string>Local intelligent organization</string>
+	<string>Organisation intelligente locale</string>
 	<key>Local recommendations</key>
-	<string>Local recommendations</string>
+	<string>Suggestions locales</string>
 	<key>Lower limits can remove unpinned history immediately.</key>
 	<string>Réduire les limites peut effacer immédiatement les éléments non épinglés.</string>
 	<key>Lowercase</key>
@@ -655,7 +647,7 @@
 	<key>Menu bar icons</key>
 	<string>Icônes de la barre des menus</string>
 	<key>Model</key>
-	<string>Model</string>
+	<string>Modèle</string>
 	<key>More apps</key>
 	<string>Plus d’apps</string>
 	<key>More settings and configuration</key>
@@ -693,7 +685,7 @@
 	<key>No excluded apps added.</key>
 	<string>Aucune app exclue</string>
 	<key>No group suggestions yet.</key>
-	<string>No group suggestions yet.</string>
+	<string>Aucun groupe suggéré pour le moment.</string>
 	<key>No known content size yet.</key>
 	<string>Aucun volume connu pour le moment.</string>
 	<key>No matches</key>
@@ -703,7 +695,7 @@
 	<key>No matching symbols</key>
 	<string>Aucun symbole correspondant</string>
 	<key>No pin suggestions yet.</key>
-	<string>No pin suggestions yet.</string>
+	<string>Aucune carte à épingler pour le moment.</string>
 	<key>No pinned items</key>
 	<string>Aucun élément épinglé</string>
 	<key>No releases are available in this update channel.</key>
@@ -715,7 +707,7 @@
 	<key>No supported toolbar detected. Other sharing or recording may still be active.</key>
 	<string>Aucune barre de partage prise en charge n’a été détectée. Un autre partage ou enregistrement peut être en cours.</string>
 	<key>No template suggestions yet.</key>
-	<string>No template suggestions yet.</string>
+	<string>Aucun modèle suggéré pour le moment.</string>
 	<key>Normal mode</key>
 	<string>Mode normal</string>
 	<key>Not enabled</key>
@@ -727,7 +719,7 @@
 	<key>Nothing selected</key>
 	<string>Aucune sélection</string>
 	<key>Nothing was added to clipboard history.</key>
-	<string>Nothing was added to clipboard history.</string>
+	<string>Aucun élément n’a été ajouté à l’historique du presse-papiers.</string>
 	<key>Now</key>
 	<string>Maintenant</string>
 	<key>OK</key>
@@ -767,7 +759,7 @@
 	<key>Orchard</key>
 	<string>Pomme et poire</string>
 	<key>Original</key>
-	<string>Original</string>
+	<string>Texte d’origine</string>
 	<key>Original Whisk on GitHub</key>
 	<string>Projet d’origine Whisk sur GitHub</string>
 	<key>Original text</key>
@@ -803,7 +795,7 @@
 	<key>Paste to previous app</key>
 	<string>Coller dans l’application précédente</string>
 	<key>Pastes</key>
-	<string>Pastes</string>
+	<string>Collages</string>
 	<key>Pasting needs Accessibility permission. Without it, use Command-V after copying.</key>
 	<string>Le collage direct nécessite l’autorisation d’accessibilité. Vous pouvez aussi copier l’élément et appuyer sur Commande-V dans l’app de destination.</string>
 	<key>Pause Capture</key>
@@ -861,23 +853,23 @@
 	<key>Privacy</key>
 	<string>Confidentialité</string>
 	<key>Privacy &amp; Data</key>
-	<string>Privacy &amp; Data</string>
+	<string>Confidentialité et données</string>
 	<key>Privacy Mode is on</key>
 	<string>Mode de confidentialité activé</string>
 	<key>Privacy and Data</key>
-	<string>Privacy and Data</string>
+	<string>Confidentialité et données</string>
 	<key>Privacy mode</key>
 	<string>Mode confidentialité</string>
 	<key>Privacy mode icon</key>
 	<string>Icône du mode de confidentialité</string>
 	<key>Privacy policy</key>
-	<string>Privacy policy</string>
+	<string>Politique de confidentialité</string>
 	<key>Privacy protection</key>
 	<string>Protection de la vie privée</string>
 	<key>Privacy protection is on</key>
 	<string>Protection de la vie privée activée</string>
 	<key>Process with AI…</key>
-	<string>Process with AI…</string>
+	<string>Traiter avec l’IA…</string>
 	<key>Project notice</key>
 	<string>Mentions du projet</string>
 	<key>Protected clipboard item</key>
@@ -885,11 +877,11 @@
 	<key>Protection mode options</key>
 	<string>Options du mode de protection</string>
 	<key>Provider</key>
-	<string>Provider</string>
+	<string>Fournisseur</string>
 	<key>Provider endpoints must use HTTPS.</key>
-	<string>Provider endpoints must use HTTPS.</string>
+	<string>Les points de terminaison des fournisseurs doivent utiliser HTTPS.</string>
 	<key>Provider name</key>
-	<string>Provider name</string>
+	<string>Nom du fournisseur</string>
 	<key>Purple tag</key>
 	<string>Étiquette violette</string>
 	<key>Quick card actions</key>
@@ -907,11 +899,11 @@
 	<key>Recognition runs on this Mac and looks for common key, cookie, hash, and token formats.</key>
 	<string>La reconnaissance s’effectue sur ce Mac et recherche les formats courants de clés, de cookies, d’empreintes et de jetons.</string>
 	<key>Recommendations never change history automatically. Groups are shown for review and are not created.</key>
-	<string>Recommendations never change history automatically. Groups are shown for review and are not created.</string>
+	<string>Les suggestions ne modifient jamais automatiquement l’historique. Les groupes sont affichés pour examen, sans être créés.</string>
 	<key>Record clipboard statistics</key>
 	<string>Enregistrer les statistiques du presse-papiers</string>
 	<key>Record clipboard usage frequency</key>
-	<string>Record clipboard usage frequency</string>
+	<string>Suivre la fréquence d’utilisation du presse-papiers</string>
 	<key>Recorded copies</key>
 	<string>Copies enregistrées</string>
 	<key>Recording settings</key>
@@ -919,11 +911,11 @@
 	<key>Red tag</key>
 	<string>Étiquette rouge</string>
 	<key>Redacted result</key>
-	<string>Redacted result</string>
+	<string>Résultat de l’expurgation</string>
 	<key>Redacted text</key>
-	<string>Redacted text</string>
+	<string>Texte expurgé</string>
 	<key>Redact…</key>
-	<string>Redact…</string>
+	<string>Expurger le texte…</string>
 	<key>Regular apps</key>
 	<string>Apps ordinaires</string>
 	<key>Release only</key>
@@ -969,7 +961,7 @@
 	<key>Restores panel shortcuts.</key>
 	<string>Restaure les raccourcis du panneau.</string>
 	<key>Result</key>
-	<string>Result</string>
+	<string>Résultat</string>
 	<key>Results</key>
 	<string>Résultats</string>
 	<key>Resume Capture</key>
@@ -987,17 +979,17 @@
 	<key>Review permissions</key>
 	<string>Revoir les autorisations</string>
 	<key>Review request</key>
-	<string>Review request</string>
+	<string>Vérifier la requête</string>
 	<key>Review the exact request before it leaves this Mac.</key>
-	<string>Review the exact request before it leaves this Mac.</string>
+	<string>Vérifiez le contenu exact de la requête avant son envoi depuis ce Mac.</string>
 	<key>Revoke and delete</key>
-	<string>Revoke and delete</string>
+	<string>Retirer le consentement et supprimer</string>
 	<key>Revoke optional data consent and delete its data?</key>
-	<string>Revoke optional data consent and delete its data?</string>
+	<string>Retirer votre consentement aux fonctions facultatives et supprimer leurs données ?</string>
 	<key>Rewrite clearly</key>
-	<string>Rewrite clearly</string>
+	<string>Reformuler pour clarifier</string>
 	<key>Rewrite the following text clearly without adding facts.</key>
-	<string>Rewrite the following text clearly without adding facts.</string>
+	<string>Reformulez le texte suivant pour le rendre plus clair, sans ajouter de faits.</string>
 	<key>Rich text</key>
 	<string>Texte enrichi</string>
 	<key>Rich text could not be preserved. Enable Plain text to continue.</key>
@@ -1027,13 +1019,13 @@
 	<key>Save as a card group</key>
 	<string>Enregistrer comme groupe de cartes</string>
 	<key>Save as new card</key>
-	<string>Save as new card</string>
+	<string>Enregistrer comme nouvelle carte</string>
 	<key>Save current setting</key>
 	<string>Enregistrer le réglage actuel</string>
 	<key>Save new copies to your history. If prompted, choose Allow Paste, then set WhiskyMac to Allow in Paste from Other Apps.</key>
 	<string>Ajoutez vos nouvelles copies à l’historique. Si macOS vous le demande, autorisez le collage, puis sélectionnez Autoriser pour WhiskyMac dans Coller depuis d’autres apps.</string>
 	<key>Save provider</key>
-	<string>Save provider</string>
+	<string>Enregistrer le fournisseur</string>
 	<key>Save results</key>
 	<string>Mode d’enregistrement</string>
 	<key>Save the selection as a file</key>
@@ -1085,9 +1077,9 @@
 	<key>Semicolon (; / ；)</key>
 	<string>Point-virgule (; / ；)</string>
 	<key>Send reviewed request</key>
-	<string>Send reviewed request</string>
+	<string>Confirmer et envoyer la requête</string>
 	<key>Sending</key>
-	<string>Sending</string>
+	<string>Envoi en cours</string>
 	<key>Sensitive access</key>
 	<string>Contenu sensible</string>
 	<key>Sensitive apps</key>
@@ -1165,11 +1157,11 @@
 	<key>Small bubble</key>
 	<string>Petite bulle</string>
 	<key>Smart Groups</key>
-	<string>Smart Groups</string>
+	<string>Groupes suggérés</string>
 	<key>Smart Pins</key>
-	<string>Smart Pins</string>
+	<string>Cartes à épingler</string>
 	<key>Smart Templates</key>
-	<string>Smart Templates</string>
+	<string>Modèles suggérés</string>
 	<key>Soft button</key>
 	<string>Bouton discret</string>
 	<key>Soft snap</key>
@@ -1207,21 +1199,21 @@
 	<key>Statistics click mode</key>
 	<string>Mode de clic pour les statistiques</string>
 	<key>Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed.</key>
-	<string>Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed.</string>
+	<string>Les statistiques, les résumés d’utilisation, les suggestions locales, les configurations des fournisseurs d’IA et leurs identifiants enregistrés sont supprimés. L’historique du presse-papiers est conservé.</string>
 	<key>Step %lld of %lld: %@</key>
 	<string>Étape %lld sur %lld : %@</string>
 	<key>Storage management</key>
 	<string>Gestion du stockage</string>
 	<key>Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary.</key>
-	<string>Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary.</string>
+	<string>Les empreintes salées et les compteurs sont conservés sur ce Mac. Le texte original du presse-papiers n’est pas enregistré dans ce résumé.</string>
 	<key>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</key>
-	<string>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</string>
+	<string>Les empreintes salées, les types de contenu, les nombres et les dates des copies et collages sont conservés sur ce Mac. Le texte original du presse-papiers n’est jamais enregistré dans ce résumé.</string>
 	<key>Suggested template</key>
-	<string>Suggested template</string>
+	<string>Modèle suggéré</string>
 	<key>Summarize</key>
-	<string>Summarize</string>
+	<string>Résumer</string>
 	<key>Summarize the following text faithfully and concisely.</key>
-	<string>Summarize the following text faithfully and concisely.</string>
+	<string>Résumez le texte suivant de façon fidèle et concise.</string>
 	<key>Support development</key>
 	<string>Soutenir le développement</string>
 	<key>Switch click</key>
@@ -1233,25 +1225,25 @@
 	<key>Tag size</key>
 	<string>Taille des étiquettes</string>
 	<key>Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs.</key>
-	<string>Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs.</string>
+	<string>Le texte des modèles est stocké localement. Les valeurs des variables restent dans cette fenêtre et ne figurent jamais dans les résumés d’utilisation ni dans les journaux.</string>
 	<key>Template body</key>
-	<string>Template body</string>
+	<string>Texte du modèle</string>
 	<key>Template cards</key>
-	<string>Template cards</string>
+	<string>Cartes modèles</string>
 	<key>Template name</key>
-	<string>Template name</string>
+	<string>Nom du modèle</string>
 	<key>Temporary session</key>
 	<string>Session temporaire</string>
 	<key>Test</key>
-	<string>Test</string>
+	<string>Tester</string>
 	<key>Text</key>
 	<string>Texte</string>
 	<key>Thanks for opening this page &gt;&lt; I hope you enjoy my work! Wishing you happiness and success every day!</key>
 	<string>Merci de votre visite ! J’espère que WhiskyMac vous plaira.</string>
 	<key>The AI request could not be prepared. Review the settings and try again.</key>
-	<string>The AI request could not be prepared. Review the settings and try again.</string>
+	<string>Impossible de préparer la requête à l’IA. Vérifiez les réglages, puis réessayez.</string>
 	<key>The AI request failed. Review the payload and try again.</key>
-	<string>The AI request failed. Review the payload and try again.</string>
+	<string>La requête à l’IA a échoué. Vérifiez le contenu à envoyer, puis réessayez.</string>
 	<key>The Whisk author grants additional App Store and TestFlight distribution permission.</key>
 	<string>Le titulaire des droits d’auteur de Whisk accorde une autorisation supplémentaire pour la distribution via l’App Store et TestFlight, selon les conditions du texte original.</string>
 	<key>The WhiskyMac author grants additional App Store and TestFlight permission for their work.</key>
@@ -1267,19 +1259,19 @@
 	<key>The panel opens with letters as commands: %@ to search, %@ to move, %@ to paste, %@ to preview, %@ to close.</key>
 	<string>Dans le panneau, utilisez %@ pour rechercher, %@ pour vous déplacer, %@ pour coller, %@ pour afficher un aperçu et %@ pour fermer.</string>
 	<key>The provider rejected the test request (status %lld).</key>
-	<string>The provider rejected the test request (status %lld).</string>
+	<string>Le fournisseur a rejeté la requête de test (code %lld).</string>
 	<key>The provider test failed. Check its settings and try again.</key>
-	<string>The provider test failed. Check its settings and try again.</string>
+	<string>Le test du fournisseur a échoué. Vérifiez ses réglages, puis réessayez.</string>
 	<key>The provider test succeeded.</key>
-	<string>The provider test succeeded.</string>
+	<string>Le test du fournisseur a réussi.</string>
 	<key>The result could not be copied. Try again.</key>
-	<string>The result could not be copied. Try again.</string>
+	<string>Impossible de copier le résultat. Réessayez.</string>
 	<key>The result could not be exported. Try again.</key>
-	<string>The result could not be exported. Try again.</string>
+	<string>Impossible d’exporter le résultat. Réessayez.</string>
 	<key>The result could not be pasted. Try again.</key>
-	<string>The result could not be pasted. Try again.</string>
+	<string>Impossible de coller le résultat. Réessayez.</string>
 	<key>The result could not be saved. Try again.</key>
-	<string>The result could not be saved. Try again.</string>
+	<string>Impossible d’enregistrer le résultat. Réessayez.</string>
 	<key>The results could not be saved. Your history and draft were kept.</key>
 	<string>Impossible d’enregistrer. L’historique et le brouillon sont conservés.</string>
 	<key>The rich text could not be saved.</key>
@@ -1293,23 +1285,23 @@
 	<key>The source exceeds the split size limit.</key>
 	<string>La source dépasse la taille maximale.</string>
 	<key>The suggestion could not be applied. Try again.</key>
-	<string>The suggestion could not be applied. Try again.</string>
+	<string>Impossible d’appliquer la suggestion. Réessayez.</string>
 	<key>The suggestion could not be saved. Try again.</key>
-	<string>The suggestion could not be saved. Try again.</string>
+	<string>Impossible d’enregistrer la suggestion. Réessayez.</string>
 	<key>The summary contains counts and salted identifiers only. It never contains clipboard text.</key>
-	<string>The summary contains counts and salted identifiers only. It never contains clipboard text.</string>
+	<string>Le résumé contient uniquement les compteurs et les identifiants salés. Il ne contient aucun texte du presse-papiers.</string>
 	<key>Theme color</key>
 	<string>Couleur du thème</string>
 	<key>Theme preview</key>
 	<string>Aperçu du thème</string>
 	<key>These optional features start off. Clipboard history, search, pinning and paste work without them.</key>
-	<string>These optional features start off. Clipboard history, search, pinning and paste work without them.</string>
+	<string>Ces fonctions facultatives sont désactivées par défaut. L’historique du presse-papiers, la recherche, l’épinglage et le collage restent disponibles.</string>
 	<key>These options apply whenever protection is on. Search terms and allowed app names are visible on screen and accessible to assistive technologies. Clipboard content stays hidden. Protection triggered by detection blocks hover reveals.</key>
 	<string>Ces options s’appliquent dès que la protection est active. Les termes recherchés et les noms d’apps autorisés sont visibles à l’écran et accessibles aux technologies d’assistance. Le contenu du presse-papiers reste masqué. Lorsque la détection déclenche la protection, le survol ne révèle aucun contenu.</string>
 	<key>Third-party notices</key>
 	<string>Mentions relatives aux tiers</string>
 	<key>This document defines the reviewed-request boundary for user-selected AI providers.</key>
-	<string>This document defines the reviewed-request boundary for user-selected AI providers.</string>
+	<string>Ce document précise les vérifications et la confirmation requises avant l’envoi d’une requête au fournisseur d’IA choisi.</string>
 	<key>This document lists third-party artwork and sounds, their licenses and sources.</key>
 	<string>Ce document répertorie les illustrations et sons tiers inclus, leurs auteurs, leurs licences et leurs liens d’origine.</string>
 	<key>This document records the source and conversion details for the bundled Kenney UI sounds.</key>
@@ -1317,21 +1309,21 @@
 	<key>This document records the source and selected files for the bundled SFX Kit sounds.</key>
 	<string>Ce document indique la provenance et les fichiers sélectionnés pour les sons SFX Kit inclus.</string>
 	<key>This draft stays on this Mac. Nothing is sent or saved until you choose an action.</key>
-	<string>This draft stays on this Mac. Nothing is sent or saved until you choose an action.</string>
+	<string>Ce brouillon reste sur ce Mac. Il n’est ni envoyé ni enregistré tant que vous n’avez pas choisi d’action.</string>
 	<key>This global shortcut could not be registered. Choose another binding.</key>
 	<string>Impossible d’enregistrer ce raccourci global. Choisissez une autre combinaison.</string>
 	<key>This item is too large to redact safely.</key>
-	<string>This item is too large to redact safely.</string>
+	<string>Cet élément est trop volumineux pour être expurgé de façon sûre.</string>
 	<key>This notice names the original authors, WhiskyMac modifications and third-party materials.</key>
 	<string>WhiskyMac est basé sur Whisk. Cette notice indique les auteurs d’origine, les modifications de WhiskyMac et les éléments tiers inclus.</string>
 	<key>This policy describes clipboard history, optional local processing, external AI and network use.</key>
-	<string>This policy describes clipboard history, optional local processing, external AI and network use.</string>
+	<string>Cette politique décrit l’historique du presse-papiers, les traitements locaux facultatifs, l’IA externe et l’utilisation du réseau.</string>
 	<key>This shortcut is unavailable or duplicated. Choose another combination.</key>
 	<string>Ce raccourci est indisponible ou en double. Choisissez une autre combinaison.</string>
 	<key>This shortcut is used by another action</key>
 	<string>Ce raccourci est utilisé par une autre action</string>
 	<key>This specification records what each local store contains, sends and deletes.</key>
-	<string>This specification records what each local store contains, sends and deletes.</string>
+	<string>Cette spécification décrit les données que chaque espace de stockage local conserve, envoie et supprime.</string>
 	<key>Toggle privacy protection</key>
 	<string>Activer ou désactiver la protection de la vie privée</string>
 	<key>Toggle the selection in the paste stack</key>
@@ -1341,7 +1333,7 @@
 	<key>Top tabs</key>
 	<string>Onglets en haut</string>
 	<key>Tracked reusable items</key>
-	<string>Tracked reusable items</string>
+	<string>Éléments dont l’usage est suivi</string>
 	<key>Translation contributors</key>
 	<string>Contributeurs aux traductions</string>
 	<key>Trim surrounding whitespace</key>
@@ -1349,7 +1341,7 @@
 	<key>Trimmed</key>
 	<string>Sans espaces en début ni en fin</string>
 	<key>Try again</key>
-	<string>Try again</string>
+	<string>Réessayer</string>
 	<key>Try it out</key>
 	<string>Essayez</string>
 	<key>Try it with your own clipboard</key>
@@ -1357,21 +1349,21 @@
 	<key>Turn off privacy protection</key>
 	<string>Désactiver la protection de la vie privée</string>
 	<key>Turn on External AI processing before adding a provider.</key>
-	<string>Turn on External AI processing before adding a provider.</string>
+	<string>Activez le traitement par une IA externe avant d’ajouter un fournisseur.</string>
 	<key>Turn on External AI processing before testing a provider.</key>
-	<string>Turn on External AI processing before testing a provider.</string>
+	<string>Activez le traitement par une IA externe avant de tester un fournisseur.</string>
 	<key>Turn on External AI processing to configure a provider.</key>
-	<string>Turn on External AI processing to configure a provider.</string>
+	<string>Activez le traitement par une IA externe pour configurer un fournisseur.</string>
 	<key>Turn on Privacy Mode before sharing. Revealed or pasted content can still appear on screen.</key>
 	<string>Activez le mode Confidentialité avant de partager. Le contenu révélé ou collé peut toujours apparaître à l’écran.</string>
 	<key>Turn on clipboard usage frequency to see this summary.</key>
-	<string>Turn on clipboard usage frequency to see this summary.</string>
+	<string>Activez le suivi de la fréquence d’utilisation du presse-papiers pour voir ce résumé.</string>
 	<key>Turn on local intelligent organization to expand templates.</key>
-	<string>Turn on local intelligent organization to expand templates.</string>
+	<string>Activez l’organisation intelligente locale pour développer les modèles.</string>
 	<key>Turn on local intelligent organization to manage templates.</key>
-	<string>Turn on local intelligent organization to manage templates.</string>
+	<string>Activez l’organisation intelligente locale pour gérer les modèles.</string>
 	<key>Turn on local intelligent organization to see recommendations.</key>
-	<string>Turn on local intelligent organization to see recommendations.</string>
+	<string>Activez l’organisation intelligente locale pour consulter les suggestions.</string>
 	<key>Turn on privacy protection</key>
 	<string>Activer la protection de la vie privée</string>
 	<key>Turn on protection when screen sharing is detected</key>
@@ -1413,7 +1405,7 @@
 	<key>Uppercase</key>
 	<string>Majuscules</string>
 	<key>Usage summary</key>
-	<string>Usage summary</string>
+	<string>Résumé d’utilisation</string>
 	<key>Use Card size to resize clipboard cards.</key>
 	<string>Ajustez les cartes du presse-papiers avec le réglage « Taille des cartes ».</string>
 	<key>Use a text card’s menu to edit or split its contents.</key>
@@ -1429,9 +1421,9 @@
 	<key>Use top navigation</key>
 	<string>Utiliser la navigation en haut</string>
 	<key>Use {{Name}} to create a variable.</key>
-	<string>Use {{Name}} to create a variable.</string>
+	<string>Entourez le nom d’une variable de doubles accolades, par exemple {{Name}}.</string>
 	<key>Used repeatedly and may be worth pinning.</key>
-	<string>Used repeatedly and may be worth pinning.</string>
+	<string>Cette carte revient souvent. Vous pouvez l’épingler pour la retrouver facilement.</string>
 	<key>Uses Accessibility to detect Zoom and Teams sharing toolbars. Detection may vary by app version and language. System screen sharing, remote desktop, screen recording and browser tabs are outside its scope. Turn on privacy protection before sharing sensitive content.</key>
 	<string>Utilise les fonctions d’accessibilité pour détecter les barres de partage de Zoom et Teams. La détection varie selon la version et la langue de l’app. Le partage d’écran système, le bureau à distance, l’enregistrement de l’écran et les onglets de navigateur sont hors du périmètre. Activez la protection de la vie privée avant de partager du contenu sensible.</string>
 	<key>Version</key>
@@ -1483,7 +1475,7 @@
 	<key>You can paste directly into the active app.</key>
 	<string>Vous pouvez coller directement dans l’app active.</string>
 	<key>You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data.</key>
-	<string>You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data.</string>
+	<string>Vous pouvez retirer chaque consentement et supprimer les données correspondantes dans Réglages › Confidentialité › Confidentialité et données.</string>
 	<key>Your Beta is newer than the latest Release. Waiting for a newer Release.</key>
 	<string>Votre bêta est plus récente que la dernière version stable. Une prochaine version stable permettra la mise à jour.</string>
 	<key>Your everyday snippet</key>
@@ -1499,7 +1491,7 @@
 	<key>color</key>
 	<string>couleur</string>
 	<key>consent authorization data processing</key>
-	<string>consent authorization data processing</string>
+	<string>consentement autorisation traitement des données</string>
 	<key>dark light theme system appearance</key>
 	<string>sombre clair thème système apparence</string>
 	<key>files</key>

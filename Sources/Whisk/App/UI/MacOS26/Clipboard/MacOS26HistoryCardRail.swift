@@ -109,7 +109,8 @@ struct MacOS26HistoryCardRail: View {
             hoverEnabled: !store.cardMenuOpen && !store.pinMetadataEditing,
             pinnedWorkspace: store.isPinnedWorkspace,
             interactions: store.interactions, cardNumber: number,
-            quickActionsEnabled: store.quickCardActions || switchControl, canExport: canExport,
+            quickActionsEnabled: store.quickCardActions || switchControl,
+            menuCapabilities: store.cardMenuCapabilities, canExport: canExport,
             interact: { store.interact(card, action: $0, actions: actions) },
             hoverPreview: { store.hoverPreview(card, actions: actions) },
             hoverChanged: { store.cardHoverChanged(card.id, inside: $0) }

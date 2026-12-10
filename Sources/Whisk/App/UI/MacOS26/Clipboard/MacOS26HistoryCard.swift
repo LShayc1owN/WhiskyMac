@@ -18,6 +18,7 @@ struct MacOS26HistoryCard: View, Equatable {
     let interactions: InteractionBindings
     var cardNumber: Int? = nil
     var quickActionsEnabled = false
+    var menuCapabilities = CardMenuCapabilities()
     let canExport: () -> Bool
     let interact: (CardAction) -> Void
     let hoverPreview: () -> Void
@@ -47,6 +48,7 @@ struct MacOS26HistoryCard: View, Equatable {
             && lhs.isVisible == rhs.isVisible && lhs.hoverEnabled == rhs.hoverEnabled
             && lhs.pinnedWorkspace == rhs.pinnedWorkspace && lhs.interactions == rhs.interactions
             && lhs.cardNumber == rhs.cardNumber && lhs.quickActionsEnabled == rhs.quickActionsEnabled
+            && lhs.menuCapabilities == rhs.menuCapabilities
     }
 
     var body: some View {
@@ -278,7 +280,8 @@ struct MacOS26HistoryCard: View, Equatable {
                     } else {
                         MacOS26CardActionList(
                             card: card, keyBindings: keyBindings, pinnedWorkspace: pinnedWorkspace,
-                            run: runCommand, transform: runTransform, dismiss: closeActions)
+                            capabilities: menuCapabilities, run: runCommand, transform: runTransform,
+                            dismiss: closeActions)
                     }
                 }
             }

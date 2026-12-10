@@ -9,6 +9,7 @@ struct MacOS26CardActionList: View {
     let card: CardViewState
     let keyBindings: KeyBindingsStore?
     let pinnedWorkspace: Bool
+    var capabilities = CardMenuCapabilities()
     let run: (CardMenuCommand) -> Void
     let transform: (TextTransform) -> Void
     let dismiss: () -> Void
@@ -39,7 +40,8 @@ struct MacOS26CardActionList: View {
                 },
             ]
         }
-        return CardMenuCommand.sections(for: card, pinnedWorkspace: pinnedWorkspace).map { group in
+        return CardMenuCommand.sections(for: card, pinnedWorkspace: pinnedWorkspace, capabilities: capabilities).map {
+            group in
             group.map { command in
                 Row(
                     id: command.rawValue, title: command.title(for: card), icon: command.symbol,

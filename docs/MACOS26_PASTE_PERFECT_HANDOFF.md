@@ -1,13 +1,13 @@
 # macOS 26 Paste Perfect handoff
 
-This document is the contract for the macOS 26 renderer. The macOS 15
-implementation is complete and tested. The macOS 26 work was deliberately not
-implemented or tested in this change; the shared model, controller and session
-APIs below are the source of truth.
+This document describes the Paste Perfect renderer contract. Both macOS
+renderers use the shared model, controller and session APIs below. The macOS 26
+renderer uses the existing settings form, onboarding surfaces and auxiliary
+windows. Its runtime checks require a macOS 26 host.
 
 ## Scope
 
-Implement the macOS 26 presentation for:
+The macOS 26 presentation covers:
 
 1. Privacy & Data consent and revocation.
 2. The local-only Redact… card action.

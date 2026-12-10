@@ -222,7 +222,7 @@ struct MacOS26PinnedListView: View {
         .macOS26CardActionPopover(item: $actionCard) { card in
             MacOS26CardActionMenu(
                 card: card, actions: actions, keyBindings: keyBindings, pinnedWorkspace: true,
-                perform: { perform(card, $0) },
+                capabilities: store.cardMenuCapabilities, perform: { perform(card, $0) },
                 editPinnedItem: {
                     actionCard = nil; editing = card
                 },

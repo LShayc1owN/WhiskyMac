@@ -97,11 +97,10 @@ enum CardMenuCommand: String, Identifiable {
         if card.transformable, !card.contentHidden, !card.isSplitGroup { content.append(.edit) }
         if card.transformable || card.isSplitGroup { content.append(.pastePlain) }
         if card.transformable, !card.contentHidden, !card.isSplitGroup { content.append(.pasteAs) }
-        if capabilities.redaction, card.transformable, !card.contentHidden, !card.isSplitGroup {
-            content.append(.redact)
-        }
-        if capabilities.externalAI, card.transformable, !card.contentHidden, !card.isSplitGroup {
-            content.append(.processWithAI)
+        var intelligence: [CardMenuCommand] = []
+        if card.transformable, !card.contentHidden, !card.isSplitGroup, !card.recognizedSecret {
+            if capabilities.redaction { intelligence.append(.redact) }
+            if capabilities.externalAI { intelligence.append(.processWithAI) }
         }
 
         var manage: [CardMenuCommand] = []
@@ -116,7 +115,7 @@ enum CardMenuCommand: String, Identifiable {
         if card.sourceBundleID != nil { source.append(.excludeSource) }
         if card.sourceKey != nil, !pinnedWorkspace { source.append(.deleteSource) }
         source.append(.delete)
-        return [use, content, manage, source].filter { !$0.isEmpty }
+        return [use, content, intelligence, manage, source].filter { !$0.isEmpty }
     }
 
     func run(for card: CardViewState, actions: PanelActions, perform: (CardAction) -> Void) {
@@ -147,9 +146,7 @@ enum CardMenuCommand: String, Identifiable {
     }
 }
 
-/// Optional card actions stay invisible until a UI generation wires the
-/// corresponding service. The shared macOS 26 menu therefore never offers
-/// an entry it cannot fulfil.
+/// Optional card actions are available only while the corresponding service can fulfil them.
 struct CardMenuCapabilities: Equatable {
     var redaction = false
     var externalAI = false

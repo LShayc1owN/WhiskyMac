@@ -302,7 +302,8 @@ final class HistoryPresenter {
             matches: hidden ? [] : Self.matchSpans(of: query, in: item),
             preview: cardPreview,
             pinnedMetadata: item.pinnedMetadata, splitCount: item.splitGroup?.parts.count ?? 0,
-            richText: !hidden && category != .image ? item.richText : nil, secretMasked: secretMask != nil
+            richText: !hidden && category != .image ? item.richText : nil,
+            secretMasked: secretMask != nil, recognizedSecret: item.secretMatch != nil
         )
     }
 

@@ -13,6 +13,7 @@ struct MacOS26OnboardingView: View {
     @ObservedObject var general: GeneralSettingsStore
     @ObservedObject var appearance: AppearanceSettingsStore
     @ObservedObject var loginItem: LoginItemManager
+    @ObservedObject var consent = PrivacyConsentStore()
     var actions = OnboardingActions()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var stepOffset = MacOS26OnboardingMotion.stepDistance
@@ -306,7 +307,7 @@ struct MacOS26OnboardingView: View {
         case .practice: practice
         case .tools: tools
         case .privacy: privacy
-        case .privacyData: EmptyView()
+        case .privacyData: privacyData
         case .preferences: preferences
         case .guide: guide
         case .ready: ready
@@ -616,6 +617,62 @@ struct MacOS26OnboardingView: View {
             }
         }
         .animation(MacOS26OnboardingMotion.detail, value: appearance.accentMode)
+    }
+
+    private var privacyData: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            intro(
+                localized(
+                    "These optional features start off. Clipboard history, search, pinning and paste work without them."
+                ))
+            MacOS26OnboardingSurface {
+                VStack(alignment: .leading, spacing: 12) {
+                    Toggle(
+                        localized("Record clipboard statistics"),
+                        isOn: Binding(get: { consent.localStatistics }, set: consent.setLocalStatistics)
+                    )
+                    detail(
+                        localized(
+                            "Counts and known sizes stay on this Mac. No clipboard text is stored in the totals."
+                        ))
+                    Divider()
+                    Toggle(
+                        localized("Record clipboard usage frequency"),
+                        isOn: Binding(get: { consent.localUsage }, set: consent.setLocalUsage)
+                    )
+                    detail(
+                        localized(
+                            "Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary."
+                        ))
+                    Divider()
+                    Toggle(
+                        localized("Local intelligent organization"),
+                        isOn: Binding(get: { consent.localIntelligence }, set: consent.setLocalIntelligence)
+                    )
+                    detail(
+                        localized(
+                            "Finds pin, template and group suggestions locally. Nothing changes until you approve it."
+                        ))
+                    Divider()
+                    Toggle(
+                        localized("External AI processing"),
+                        isOn: Binding(get: { consent.externalAI }, set: consent.setExternalAI)
+                    )
+                    detail(
+                        localized(
+                            "A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically."
+                        ))
+                }
+            }
+            Text(
+                localized(
+                    "You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data."
+                )
+            )
+            .font(typography.font(.caption))
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private var preferences: some View {

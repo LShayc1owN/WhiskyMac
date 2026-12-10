@@ -30,6 +30,7 @@ struct SettingsSearchContext: Equatable {
     var showsQuickCardActions = false
     var statisticsClickMode = false
     var showsIntelligence = false
+    var localIntelligenceEnabled = false
 }
 
 struct SettingsSearchEntry: Identifiable {
@@ -253,9 +254,12 @@ struct SettingsSearchIndex {
         add("externalAIConsent", .privacyData, settingsSearchText("External AI processing"))
         if context.showsIntelligence {
             add("usageSummary", .privacyData, settingsSearchText("Usage summary"))
-            add("smartPinSuggestions", .privacyData, settingsSearchText("Smart Pins"))
-            add("smartGroupSuggestions", .privacyData, settingsSearchText("Smart Groups"))
-            add("smartTemplateSuggestions", .privacyData, settingsSearchText("Smart Templates"))
+            let recommendationAnchor = context.localIntelligenceEnabled ? nil : "localIntelligenceConsent"
+            add("smartPinSuggestions", .privacyData, settingsSearchText("Smart Pins"), anchor: recommendationAnchor)
+            add("smartGroupSuggestions", .privacyData, settingsSearchText("Smart Groups"), anchor: recommendationAnchor)
+            add(
+                "smartTemplateSuggestions", .privacyData, settingsSearchText("Smart Templates"),
+                anchor: recommendationAnchor)
             add("templateCards", .privacyData, settingsSearchText("Template cards"))
             add("aiProviders", .privacyData, settingsSearchText("AI providers"))
         }

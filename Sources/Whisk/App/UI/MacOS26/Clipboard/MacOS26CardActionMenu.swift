@@ -15,6 +15,7 @@ struct MacOS26CardActionMenu: View {
     let actions: PanelActions
     var keyBindings: KeyBindingsStore? = nil
     var pinnedWorkspace = false
+    var capabilities = CardMenuCapabilities()
     let perform: (CardAction) -> Void
     let editPinnedItem: () -> Void
     let dismiss: () -> Void
@@ -29,12 +30,15 @@ struct MacOS26CardActionMenu: View {
     @Environment(\.cardPopoverCoordinator) private var popoverCoordinator
     @Environment(\.cardPopoverKeyboard) private var keyboard
 
-    static func sections(for card: CardViewState, pinnedWorkspace: Bool = false) -> [[CardMenuCommand]] {
-        CardMenuCommand.sections(for: card, pinnedWorkspace: pinnedWorkspace)
+    static func sections(
+        for card: CardViewState, pinnedWorkspace: Bool = false,
+        capabilities: CardMenuCapabilities = CardMenuCapabilities()
+    ) -> [[CardMenuCommand]] {
+        CardMenuCommand.sections(for: card, pinnedWorkspace: pinnedWorkspace, capabilities: capabilities)
     }
 
     private var visibleCommands: [CardMenuCommand] {
-        Self.sections(for: card, pinnedWorkspace: pinnedWorkspace).flatMap { $0 }
+        Self.sections(for: card, pinnedWorkspace: pinnedWorkspace, capabilities: capabilities).flatMap { $0 }
     }
     private var visibleIDs: [String] {
         showsTransforms
@@ -68,7 +72,8 @@ struct MacOS26CardActionMenu: View {
                                 .padding(.bottom, typography.room(4))
                         }
                         IndexedForEach(
-                            Self.sections(for: card, pinnedWorkspace: pinnedWorkspace), indexID: \.self
+                            Self.sections(for: card, pinnedWorkspace: pinnedWorkspace, capabilities: capabilities),
+                            indexID: \.self
                         ) { index, section in
                             if index > 0 {
                                 Divider()

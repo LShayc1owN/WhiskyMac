@@ -209,6 +209,30 @@ import Testing
         }
     }
 
+    @Test(arguments: ["en", "fr", "de", "it", "ja", "zh-Hans", "zh-Hant"])
+    func paste_perfect_counts_use_the_selected_languages_plural_rules(language: String) throws {
+        let source = try sourceCatalog()
+        let bundle = AppLocalization.selectedBundle(in: AppResources.bundle, language: language)
+        let keys = ["%lld related cards", "%lld uses", "%lld values were replaced.", "%lld variables"]
+
+        for count in [0, 1, 2, 40] {
+            let category = count == 1 || (count == 0 && language == "fr") ? "one" : "other"
+            let form = language.hasPrefix("zh-") || language == "ja" ? "other" : category
+            let expected = try keys.map { key in
+                let unit = try #require(
+                    source.strings[key]?.localizations[language]?.variations?.plural[form]?.stringUnit)
+                return unit.value.replacingOccurrences(of: "%lld", with: String(count))
+            }
+            #expect(
+                [
+                    localized("\(count) related cards", bundle: bundle),
+                    localized("\(count) uses", bundle: bundle),
+                    localized("\(count) values were replaced.", bundle: bundle),
+                    localized("\(count) variables", bundle: bundle),
+                ] == expected)
+        }
+    }
+
     @Test func language_preferences_match_regional_variants_and_fall_back_to_english() {
         let languages = AppResources.bundle.localizations
         #expect(

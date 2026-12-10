@@ -4,20 +4,12 @@
 <dict>
 	<key>%@ is a clipboard history app based on %@.</key>
 	<string>%@ is a clipboard history app based on %@.</string>
-	<key>%@ related cards</key>
-	<string>%@ related cards</string>
-	<key>%@ uses</key>
-	<string>%@ uses</string>
 	<key>%@, application filter</key>
 	<string>%@, app filter</string>
 	<key>%@, kind filter</key>
 	<string>%@, type filter</string>
 	<key>%lld pt</key>
 	<string>%lld pt</string>
-	<key>%lld values were replaced.</key>
-	<string>%lld values were replaced.</string>
-	<key>%lld variables</key>
-	<string>%lld variables</string>
 	<key>+ %lld more</key>
 	<string>+ %lld more</string>
 	<key>24 hours</key>

@@ -66,6 +66,70 @@
 			<string>%lld éléments</string>
 		</dict>
 	</dict>
+	<key>%lld related cards</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld carte associée</string>
+			<key>other</key>
+			<string>%lld cartes associées</string>
+		</dict>
+	</dict>
+	<key>%lld uses</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld utilisation</string>
+			<key>other</key>
+			<string>%lld utilisations</string>
+		</dict>
+	</dict>
+	<key>%lld values were replaced.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld valeur a été remplacée.</string>
+			<key>other</key>
+			<string>%lld valeurs ont été remplacées.</string>
+		</dict>
+	</dict>
+	<key>%lld variables</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld variable</string>
+			<key>other</key>
+			<string>%lld variables</string>
+		</dict>
+	</dict>
 	<key>Search in %lld items</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

@@ -93,7 +93,8 @@ struct MacOS15SettingsView: View {
             showsDeveloperTools: developerMode.showsTools,
             recognizesSecrets: general.secretRecognition.enabled, showsQuickCardActions: true,
             statisticsClickMode: appearance.statisticsStatusClick.enabled,
-            showsIntelligence: intelligence != nil && !privacy.isProtected)
+            showsIntelligence: intelligence != nil && !privacy.isProtected,
+            localIntelligenceEnabled: consent.localIntelligence)
     }
 
     var body: some View {
@@ -1465,44 +1466,40 @@ struct MacOS15SettingsView: View {
 
     private var privacyDataSection: some View {
         Section {
-            Toggle(
-                localized("Record clipboard usage frequency"),
-                isOn: Binding(get: { consent.localUsage }, set: consent.setLocalUsage)
-            )
+            Toggle(isOn: Binding(get: { consent.localStatistics }, set: consent.setLocalStatistics)) {
+                optionalDataLabel(
+                    localized("Record clipboard statistics"), symbol: "chart.bar.xaxis",
+                    detail: localized(
+                        "Counts and known sizes stay on this Mac. No clipboard text is stored in the totals."))
+            }
+            .macOS15SettingsSearchAnchor("privacyData")
+
+            Toggle(isOn: Binding(get: { consent.localUsage }, set: consent.setLocalUsage)) {
+                optionalDataLabel(
+                    localized("Record clipboard usage frequency"), symbol: "chart.line.uptrend.xyaxis",
+                    detail: localized(
+                        "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
+                    ))
+            }
             .macOS15SettingsSearchAnchor("localUsageConsent")
-            Text(
-                localized(
-                    "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
-                )
-            )
-            .font(typography.font(.caption))
-            .foregroundStyle(.secondary)
 
-            Toggle(
-                localized("Local intelligent organization"),
-                isOn: Binding(get: { consent.localIntelligence }, set: consent.setLocalIntelligence)
-            )
+            Toggle(isOn: Binding(get: { consent.localIntelligence }, set: consent.setLocalIntelligence)) {
+                optionalDataLabel(
+                    localized("Local intelligent organization"), symbol: "rectangle.3.group",
+                    detail: localized(
+                        "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
+                    ))
+            }
             .macOS15SettingsSearchAnchor("localIntelligenceConsent")
-            Text(
-                localized(
-                    "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
-                )
-            )
-            .font(typography.font(.caption))
-            .foregroundStyle(.secondary)
 
-            Toggle(
-                localized("External AI processing"),
-                isOn: Binding(get: { consent.externalAI }, set: consent.setExternalAI)
-            )
+            Toggle(isOn: Binding(get: { consent.externalAI }, set: consent.setExternalAI)) {
+                optionalDataLabel(
+                    localized("External AI processing"), symbol: "sparkles",
+                    detail: localized(
+                        "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
+                    ))
+            }
             .macOS15SettingsSearchAnchor("externalAIConsent")
-            Text(
-                localized(
-                    "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
-                )
-            )
-            .font(typography.font(.caption))
-            .foregroundStyle(.secondary)
 
             Button(localized("Delete optional data…"), systemImage: "trash", role: .destructive) {
                 confirmingOptionalDataDeletion = true
@@ -1533,6 +1530,22 @@ struct MacOS15SettingsView: View {
                     "Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste."
                 )
             )
+        }
+    }
+
+    private func optionalDataLabel(_ title: String, symbol: String, detail: String) -> some View {
+        HStack(alignment: .top, spacing: typography.room(8)) {
+            Image(systemName: symbol)
+                .foregroundStyle(accent)
+                .frame(width: typography.room(22))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: typography.room(4)) {
+                Text(title)
+                Text(detail)
+                    .font(typography.font(.caption))
+                    .foregroundStyle(.secondary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 

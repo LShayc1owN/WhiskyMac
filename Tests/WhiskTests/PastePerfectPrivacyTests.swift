@@ -535,10 +535,25 @@ private final class RecordingProviderFactory {
             for: card, capabilities: CardMenuCapabilities(redaction: true, externalAI: true)
         ).flatMap { $0 }
         #expect(enabled.contains(.redact) && enabled.contains(.processWithAI))
+
+        let secret = anItem(.text(Self.sensitive))
+        var recognition = SecretRecognition()
+        recognition.mask = false
+        let presented = HistoryPresenter().present(
+            items: [secret], query: "", now: secret.copiedAt, recognition: recognition)
+        guard let unmasked = presented.cards.first else {
+            Issue.record("The unmasked secret should still have a card")
+            return
+        }
+        #expect(unmasked.recognizedSecret && !unmasked.secretMasked)
+        let commands = CardMenuCommand.sections(
+            for: unmasked, capabilities: CardMenuCapabilities(redaction: true, externalAI: true)
+        ).flatMap { $0 }
+        #expect(!commands.contains(.redact) && !commands.contains(.processWithAI))
     }
 
-    @Test func macos15_auxiliary_priority_is_redaction_then_ai_then_secret_then_split() throws {
-        let factory = MacOS15UIFactory()
+    @Test func the_selected_ui_factory_presents_redaction_ai_secret_and_split() throws {
+        let factory = AppUISelector.make()
         let store = HistoryViewStateStore()
         let context = HistoryUIContext(store: store, actions: PanelActionSpy().actions)
         let item = anItem(.text("Synthetic source"))

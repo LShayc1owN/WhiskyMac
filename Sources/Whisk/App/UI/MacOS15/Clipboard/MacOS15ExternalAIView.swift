@@ -18,8 +18,8 @@ struct MacOS15ExternalAIView: View {
 
     var body: some View {
         MacOS15AuxiliaryDialog {
-            Text(localized("Process with AI…"))
-                .font(typography.font(.headline))
+            Label(localized("Process with AI…"), systemImage: "sparkles")
+                .font(typography.font(.title3).weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             if let composer = store.externalAIComposer {
                 composerContent(composer)
@@ -69,7 +69,8 @@ struct MacOS15ExternalAIView: View {
             Text(localized("Review the exact request before it leaves this Mac."))
                 .font(typography.font(.caption))
                 .foregroundStyle(.secondary)
-            labeled(localized("Provider"), preview.preview.providerName + " · " + preview.preview.model)
+            labeled(localized("Provider"), preview.preview.providerName)
+            labeled(localized("Model"), preview.preview.model)
             labeled(localized("HTTPS endpoint"), preview.endpoint.absoluteString)
             labeled(localized("Redacted text"), preview.preview.redactedText)
             labeled(localized("Exact request"), preview.preview.requestText)
@@ -102,30 +103,34 @@ struct MacOS15ExternalAIView: View {
                 .buttonStyle(MacOS15DialogActionStyle(prominent: true))
                 .keyboardShortcut(.defaultAction)
         } else if let result = store.externalAIResult {
-            HStack(spacing: 8) {
-                Button(localized("Save as new card")) { export(result, save: true) }
-                    .buttonStyle(MacOS15DialogActionStyle())
-                Button(localized("Copy")) { export(result, save: false) }
-                    .buttonStyle(MacOS15DialogActionStyle())
-                Button(localized("Paste")) { export(result, paste: true) }
-                    .buttonStyle(MacOS15DialogActionStyle(prominent: true))
-                    .keyboardShortcut(.defaultAction)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: typography.room(8)) { resultActions(result) }
+                    .fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .trailing, spacing: typography.room(6)) { resultActions(result) }
             }
         } else if store.externalAIPreview != nil {
             if store.externalAIFailure == nil {
                 Button(localized("Send reviewed request")) { store.confirmExternalAI() }
                     .buttonStyle(MacOS15DialogActionStyle(prominent: true))
-                    .keyboardShortcut(.defaultAction)
                     .disabled(store.externalAIInFlight)
             } else {
                 Button(localized("Try again")) { store.retryExternalAI() }
                     .buttonStyle(MacOS15DialogActionStyle(prominent: true))
-                    .keyboardShortcut(.defaultAction)
                     .disabled(store.externalAIInFlight)
             }
         } else {
             EmptyView()
         }
+    }
+
+    @ViewBuilder private func resultActions(_ result: String) -> some View {
+        Button(localized("Save as new card")) { export(result, save: true) }
+            .buttonStyle(MacOS15DialogActionStyle())
+        Button(localized("Copy")) { export(result, save: false) }
+            .buttonStyle(MacOS15DialogActionStyle())
+        Button(localized("Paste")) { export(result, paste: true) }
+            .buttonStyle(MacOS15DialogActionStyle(prominent: true))
+            .keyboardShortcut(.defaultAction)
     }
 
     private func export(_ text: String, save: Bool = false, paste: Bool = false) {
@@ -147,9 +152,9 @@ struct MacOS15ExternalAIView: View {
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(10)
-                .background(.background, in: RoundedRectangle(cornerRadius: 6))
-                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.quaternary))
+                .padding(typography.room(10))
+                .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.quaternary))
         }
     }
 

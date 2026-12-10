@@ -208,6 +208,7 @@ struct CardViewState: Equatable, Identifiable {
     var isSplitGroup: Bool { splitCount > 0 }
     var pinnedMetadata = PinnedMetadata()
     let secretMasked: Bool
+    let recognizedSecret: Bool
     var contentHidden: Bool { pinnedMetadata.hidesContent || secretMasked }
     private var groupedVersions: [UUID] = []
     var variantCount: Int { max(1, groupedVersions.count) }
@@ -238,7 +239,7 @@ struct CardViewState: Equatable, Identifiable {
         matches: [MatchSpan] = [],
         preview: CardPreview,
         pinnedMetadata: PinnedMetadata = PinnedMetadata(), splitCount: Int = 0, richText: BinaryContent? = nil,
-        secretMasked: Bool = false
+        secretMasked: Bool = false, recognizedSecret: Bool = false
     ) {
         self.id = id
         self.sourceLabel = sourceLabel
@@ -260,6 +261,7 @@ struct CardViewState: Equatable, Identifiable {
         self.preview = preview
         self.richText = richText
         self.secretMasked = secretMasked
+        self.recognizedSecret = recognizedSecret
         self.pinnedMetadata = pinnedMetadata
         self.splitCount = splitCount
     }

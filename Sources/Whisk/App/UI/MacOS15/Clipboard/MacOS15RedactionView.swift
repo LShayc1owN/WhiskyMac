@@ -18,23 +18,31 @@ struct MacOS15RedactionView: View {
 
     var body: some View {
         MacOS15AuxiliaryDialog {
+            Label(localized("Redact…"), systemImage: "eye.slash")
+                .font(typography.font(.title3).weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
             if let session = store.redactionSession {
-                Text(localized("Redact…"))
-                    .font(typography.font(.headline))
-                    .accessibilityAddTraits(.isHeader)
+                let columnWidth = typography.room(216)
                 Text(localized("This draft stays on this Mac. Nothing is sent or saved until you choose an action."))
                     .font(typography.font(.caption))
                     .foregroundStyle(.secondary)
 
-                section(localized("Original"), text: session.originalText)
-                section(localized("Redacted result"), text: session.result.text)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: typography.room(12)) {
+                        section(localized("Original"), text: session.originalText)
+                            .frame(minWidth: columnWidth, idealWidth: columnWidth, maxWidth: .infinity)
+                        section(localized("Redacted result"), text: session.result.text)
+                            .frame(minWidth: columnWidth, idealWidth: columnWidth, maxWidth: .infinity)
+                    }
+                    VStack(alignment: .leading, spacing: typography.room(12)) {
+                        section(localized("Original"), text: session.originalText)
+                        section(localized("Redacted result"), text: session.result.text)
+                    }
+                }
                 Text(findingsText(session.result.findings.count))
                     .font(typography.font(.caption))
                     .foregroundStyle(.secondary)
             } else if let message = store.redactionFailure {
-                Text(localized("Redact…"))
-                    .font(typography.font(.headline))
-                    .accessibilityAddTraits(.isHeader)
                 Text(message)
                     .foregroundStyle(.red)
                     .fixedSize(horizontal: false, vertical: true)
@@ -48,38 +56,46 @@ struct MacOS15RedactionView: View {
         } footer: {
             MacOS15DialogActions(close: dismiss) {
                 if let session = store.redactionSession {
-                    HStack(spacing: 8) {
-                        Button(localized("Save as new card")) {
-                            guard actions.addResult(.text(session.result.text), nil, nil) else {
-                                self.failure = localized("The result could not be saved. Try again.")
-                                return
-                            }
-                            dismiss()
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: typography.room(8)) { resultActions(session.result.text) }
+                            .fixedSize(horizontal: true, vertical: false)
+                        VStack(alignment: .trailing, spacing: typography.room(6)) {
+                            resultActions(session.result.text)
                         }
-                        .buttonStyle(MacOS15DialogActionStyle())
-                        Button(localized("Copy")) {
-                            guard actions.exportText(session.result.text, false) else {
-                                self.failure = localized("The result could not be copied. Try again.")
-                                return
-                            }
-                            dismiss()
-                        }
-                        .buttonStyle(MacOS15DialogActionStyle())
-                        Button(localized("Paste")) {
-                            guard actions.exportText(session.result.text, true) else {
-                                self.failure = localized("The result could not be pasted. Try again.")
-                                return
-                            }
-                            dismiss()
-                        }
-                        .buttonStyle(MacOS15DialogActionStyle(prominent: true))
-                        .keyboardShortcut(.defaultAction)
                     }
                 } else {
                     EmptyView()
                 }
             }
         }
+    }
+
+    @ViewBuilder private func resultActions(_ result: String) -> some View {
+        Button(localized("Save as new card")) {
+            guard actions.addResult(.text(result), nil, nil) else {
+                self.failure = localized("The result could not be saved. Try again.")
+                return
+            }
+            dismiss()
+        }
+        .buttonStyle(MacOS15DialogActionStyle())
+        Button(localized("Copy")) {
+            guard actions.exportText(result, false) else {
+                self.failure = localized("The result could not be copied. Try again.")
+                return
+            }
+            dismiss()
+        }
+        .buttonStyle(MacOS15DialogActionStyle())
+        Button(localized("Paste")) {
+            guard actions.exportText(result, true) else {
+                self.failure = localized("The result could not be pasted. Try again.")
+                return
+            }
+            dismiss()
+        }
+        .buttonStyle(MacOS15DialogActionStyle(prominent: true))
+        .keyboardShortcut(.defaultAction)
     }
 
     private func section(_ title: String, text: String) -> some View {
@@ -92,9 +108,9 @@ struct MacOS15RedactionView: View {
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(10)
-                .background(.background, in: RoundedRectangle(cornerRadius: 6))
-                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.quaternary))
+                .padding(typography.room(10))
+                .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.quaternary))
         }
     }
 

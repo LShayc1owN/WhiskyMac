@@ -15,7 +15,10 @@ final class MacOS26UIFactory: AppUIFactory {
                 cancelClipboardPreview: context.cancelClipboardPreview, appearance: context.appearance,
                 updateChecker: context.updateChecker, search: context.search,
                 developerMode: context.developerMode, statistics: context.statistics,
-                showStatistics: context.showStatistics, selectedPage: initialPage,
+                showStatistics: context.showStatistics, consent: context.consent,
+                intelligence: context.intelligence, recommendationPreview: context.recommendationPreview,
+                approvePinSuggestion: context.approvePinSuggestion, exportText: context.exportText,
+                selectedPage: initialPage,
                 selectedSection: context.search.lastViewedSection))
         window.appearance = context.appearance.settingsAppearance.nsAppearance
         window.title = localized("WhiskyMac Settings")
@@ -60,7 +63,8 @@ final class MacOS26UIFactory: AppUIFactory {
         let hosting = NSHostingController(
             rootView: MacOS26OnboardingView(
                 state: context.state, bindings: context.bindings, general: context.general,
-                appearance: context.appearance, loginItem: context.loginItem, actions: context.actions))
+                appearance: context.appearance, loginItem: context.loginItem, consent: context.consent,
+                actions: context.actions))
         let window = NSWindow(contentViewController: hosting)
         MacOS26OnboardingWindowConfiguration.apply(to: window)
         window.appearance = context.appearance.settingsAppearance.nsAppearance
@@ -104,6 +108,19 @@ final class MacOS26UIFactory: AppUIFactory {
 
     func makeSplitContent(context: HistoryUIContext, dismiss: @escaping () -> Void) -> SplitUIContent? {
         let store = context.store
+        if store.redactionSession != nil || store.redactionFailure != nil {
+            return auxiliaryContent(
+                MacOS26RedactionView(store: store, actions: context.actions, dismiss: dismiss), store: store,
+                preferredSize: NSSize(width: 640, height: 640))
+        }
+        if store.externalAIComposer != nil || store.externalAIComposerFailure != nil
+            || store.externalAIPreview != nil || store.externalAIResult != nil
+            || store.externalAIFailure != nil
+        {
+            return auxiliaryContent(
+                MacOS26ExternalAIView(store: store, actions: context.actions, dismiss: dismiss), store: store,
+                preferredSize: NSSize(width: 680, height: 700))
+        }
         if store.revealedSecret != nil {
             return auxiliaryContent(
                 MacOS26SecretRevealView(store: store, dismiss: dismiss), store: store,

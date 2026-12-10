@@ -28,6 +28,11 @@ struct MacOS26SettingsView: View {
     @ObservedObject var developerMode = DeveloperModeStore()
     var statistics: ClipboardStatisticsStore?
     var showStatistics: () -> Void = {}
+    @ObservedObject var consent = PrivacyConsentStore()
+    var intelligence: IntelligenceController?
+    var recommendationPreview: (LocalRecommendationKind, String) -> [String] = { _, _ in [] }
+    var approvePinSuggestion: (String) -> Bool = { _ in false }
+    var exportText: (String, Bool) -> Bool = { _, _ in false }
     @State var exportingDiagnostics = false
     @State var showingDiagnosticsFailure = false
     @State var copySoundPlayer = CopySoundPlayer()
@@ -35,6 +40,7 @@ struct MacOS26SettingsView: View {
     @State var resetCategories = Set(ShortcutResetCategory.allCases)
     @StateObject var resetUndo = ShortcutResetUndo()
     @State var confirmingClearHistory = false
+    @State var confirmingOptionalDataDeletion = false
     @State var cardSizeDraft = SizeSettingDraft()
     @State var tagSizeDraft = SizeSettingDraft()
     @State var systemColorScheme = AppearanceMode.systemColorScheme
@@ -86,7 +92,9 @@ struct MacOS26SettingsView: View {
             showsDeveloperTools: developerMode.showsTools,
             showsPinnedWindowLayout: general.pinnedPresentation == .separate,
             recognizesSecrets: general.secretRecognition.enabled,
-            showsQuickCardActions: true, statisticsClickMode: appearance.statisticsStatusClick.enabled)
+            showsQuickCardActions: true, statisticsClickMode: appearance.statisticsStatusClick.enabled,
+            showsIntelligence: intelligence != nil && !privacy.isProtected,
+            localIntelligenceEnabled: consent.localIntelligence)
     }
 
     var body: some View {

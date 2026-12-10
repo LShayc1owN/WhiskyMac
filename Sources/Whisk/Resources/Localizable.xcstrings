@@ -31260,96 +31260,228 @@
         }
       }
     },
-    "%@ related cards": {
+    "%lld related cards": {
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ related cards"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld related card"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld related cards"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ related cards"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld carte associée"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld cartes associées"
+                }
+              }
+            }
           }
         },
         "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ related cards"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld zugehörige Karte"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld zugehörige Karten"
+                }
+              }
+            }
           }
         },
         "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ related cards"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld scheda correlata"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld schede correlate"
+                }
+              }
+            }
           }
         },
         "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ related cards"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 张相关卡片"
+                }
+              }
+            }
           }
         },
         "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ related cards"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 張相關卡片"
+                }
+              }
+            }
           }
         },
         "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ related cards"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "関連カード %lld 枚"
+                }
+              }
+            }
           }
         }
       }
     },
-    "%@ uses": {
+    "%lld uses": {
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ uses"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld use"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld uses"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ uses"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld utilisation"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld utilisations"
+                }
+              }
+            }
           }
         },
         "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ uses"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Verwendung"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Verwendungen"
+                }
+              }
+            }
           }
         },
         "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ uses"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld utilizzo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld utilizzi"
+                }
+              }
+            }
           }
         },
         "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ uses"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "使用 %lld 次"
+                }
+              }
+            }
           }
         },
         "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ uses"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "使用 %lld 次"
+                }
+              }
+            }
           }
         },
         "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ uses"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "使用回数：%lld 回"
+                }
+              }
+            }
           }
         }
       }
@@ -31358,45 +31490,111 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld values were replaced."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld value was replaced."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld values were replaced."
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld values were replaced."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld valeur a été remplacée."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld valeurs ont été remplacées."
+                }
+              }
+            }
           }
         },
         "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld values were replaced."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Wert wurde ersetzt."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Werte wurden ersetzt."
+                }
+              }
+            }
           }
         },
         "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld values were replaced."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "È stato sostituito %lld valore."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sono stati sostituiti %lld valori."
+                }
+              }
+            }
           }
         },
         "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld values were replaced."
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "已替换 %lld 处内容。"
+                }
+              }
+            }
           }
         },
         "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld values were replaced."
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "已取代 %lld 處內容。"
+                }
+              }
+            }
           }
         },
         "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld values were replaced."
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 件の値を置き換えました。"
+                }
+              }
+            }
           }
         }
       }
@@ -31405,45 +31603,111 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld variables"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld variable"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld variables"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld variables"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld variable"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld variables"
+                }
+              }
+            }
           }
         },
         "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld variables"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Variable"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Variablen"
+                }
+              }
+            }
           }
         },
         "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld variables"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld variabile"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld variabili"
+                }
+              }
+            }
           }
         },
         "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld variables"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 个变量"
+                }
+              }
+            }
           }
         },
         "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld variables"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 個變數"
+                }
+              }
+            }
           }
         },
         "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld variables"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "変数 %lld 個"
+                }
+              }
+            }
           }
         }
       }
@@ -31460,37 +31724,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically."
+            "value": "Le fournisseur ne reçoit le texte expurgé qu’après vérification et confirmation du contenu exact à envoyer. Aucun envoi n’est automatique."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically."
+            "value": "Der Anbieter erhält den bereinigten Text erst, nachdem du den genauen Inhalt geprüft und den Versand bestätigt hast. Es wird nichts automatisch hochgeladen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically."
+            "value": "Il fornitore riceve il testo oscurato solo dopo che hai verificato il contenuto esatto da inviare e confermato l’invio. Nessun caricamento avviene automaticamente."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically."
+            "value": "只有在你核对实际发送的内容并确认后，服务提供方才会收到脱敏文本。应用不会自动上传。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically."
+            "value": "你檢查實際傳送的內容並確認後，服務供應商才會收到去識別化文字。App 不會自動上傳。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically."
+            "value": "実際に送信する内容を確認し、送信を承認してから、機密情報を伏せたテキストが提供元に送られます。自動アップロードは行われません。"
           }
         }
       }
@@ -31507,37 +31771,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI providers"
+            "value": "Fournisseurs d’IA"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI providers"
+            "value": "KI-Anbieter"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI providers"
+            "value": "Fornitori di IA"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI providers"
+            "value": "AI 服务提供方"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI providers"
+            "value": "AI 服務供應商"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI providers"
+            "value": "AI サービス提供元"
           }
         }
       }
@@ -31554,37 +31818,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI result"
+            "value": "Résultat de l’IA"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI result"
+            "value": "KI-Ergebnis"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI result"
+            "value": "Risultato dell’IA"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI result"
+            "value": "AI 处理结果"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI result"
+            "value": "AI 處理結果"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI result"
+            "value": "AI の処理結果"
           }
         }
       }
@@ -31601,37 +31865,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "API credential"
+            "value": "Identifiant d’accès à l’API"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "API credential"
+            "value": "API-Zugangsdaten"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "API credential"
+            "value": "Credenziale API"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "API credential"
+            "value": "API 凭据"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "API credential"
+            "value": "API 憑證"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "API credential"
+            "value": "API 認証情報"
           }
         }
       }
@@ -31654,31 +31918,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Action"
+            "value": "Aktion"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Action"
+            "value": "Azione"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Action"
+            "value": "操作"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Action"
+            "value": "動作"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Action"
+            "value": "操作"
           }
         }
       }
@@ -31695,37 +31959,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a credential before testing this provider."
+            "value": "Ajoutez un identifiant d’accès à l’API avant de tester ce fournisseur."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a credential before testing this provider."
+            "value": "Hinterlege API-Zugangsdaten, bevor du diesen Anbieter testest."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a credential before testing this provider."
+            "value": "Aggiungi una credenziale API prima di testare questo fornitore."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a credential before testing this provider."
+            "value": "测试此服务前，请先添加 API 凭据。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a credential before testing this provider."
+            "value": "測試這項服務前，請先加入 API 憑證。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a credential before testing this provider."
+            "value": "この提供元をテストする前に、API 認証情報を追加してください。"
           }
         }
       }
@@ -31742,37 +32006,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add provider"
+            "value": "Ajouter un fournisseur"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add provider"
+            "value": "Anbieter hinzufügen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add provider"
+            "value": "Aggiungi fornitore"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add provider"
+            "value": "添加服务提供方"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add provider"
+            "value": "加入服務供應商"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add provider"
+            "value": "提供元を追加"
           }
         }
       }
@@ -31789,37 +32053,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
+            "value": "Le fournisseur choisi ne reçoit le texte expurgé qu’après vérification et confirmation du contenu exact à envoyer. Le contenu du presse-papiers n’est jamais envoyé automatiquement."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
+            "value": "Der gewählte Anbieter erhält den bereinigten Text erst, nachdem du den genauen Inhalt geprüft und den Versand bestätigt hast. Zwischenablageinhalte werden nie automatisch hochgeladen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
+            "value": "Il fornitore selezionato riceve il testo oscurato solo dopo che hai verificato il contenuto esatto da inviare e confermato l’invio. I contenuti degli appunti non vengono mai caricati automaticamente."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
+            "value": "只有在你核对实际发送的内容并确认后，所选服务提供方才会收到脱敏文本。剪贴板内容不会自动上传。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
+            "value": "你檢查實際傳送的內容並確認後，選取的服務供應商才會收到去識別化文字。剪貼簿內容不會自動上傳。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
+            "value": "実際に送信する内容を確認して承認すると、機密情報を伏せたテキストが選択した提供元に送られます。クリップボードの内容が自動でアップロードされることはありません。"
           }
         }
       }
@@ -31883,37 +32147,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals."
+            "value": "Les noms d’apps, les compteurs et les tailles restent sur ce Mac. L’enregistrement commence à l’activation. Si vous désactivez l’option, vous retirez votre consentement et les totaux sont effacés."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals."
+            "value": "App-Namen, Anzahlen und Größen bleiben auf diesem Mac. Die Aufzeichnung beginnt beim Einschalten. Beim Ausschalten widerrufst du deine Einwilligung und die Summen werden gelöscht."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals."
+            "value": "I nomi delle app, i conteggi e le dimensioni restano su questo Mac. La registrazione inizia quando attivi l’opzione. Disattivandola revochi il consenso e cancelli i totali."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals."
+            "value": "应用名称、次数和大小只保存在这台 Mac 上。开启后才会开始记录。关闭即撤回授权并清空统计。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals."
+            "value": "App 名稱、次數和大小只會儲存在這部 Mac。開啟後才會開始記錄。關閉即撤回同意並清除統計。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals."
+            "value": "アプリ名、回数、サイズはこの Mac に保存されます。オンにすると記録を開始し、オフにすると同意が取り消され、集計データが消去されます。"
           }
         }
       }
@@ -31930,37 +32194,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose an action and provider. The next page shows the exact text before anything is sent."
+            "value": "Choisissez une action et un fournisseur. Le texte exact à envoyer s’affiche à l’étape suivante avant tout envoi."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose an action and provider. The next page shows the exact text before anything is sent."
+            "value": "Wähle eine Aktion und einen Anbieter. Auf der nächsten Seite siehst du vor dem Versand den genauen Text."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose an action and provider. The next page shows the exact text before anything is sent."
+            "value": "Scegli un’azione e un fornitore. La pagina successiva mostra il testo esatto prima dell’invio."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose an action and provider. The next page shows the exact text before anything is sent."
+            "value": "选择操作和服务提供方。发送前，下一页会显示实际要发送的文本。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose an action and provider. The next page shows the exact text before anything is sent."
+            "value": "選擇動作和服務供應商。傳送前，下一頁會顯示實際要傳送的文字。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose an action and provider. The next page shows the exact text before anything is sent."
+            "value": "操作と提供元を選択してください。次の画面で実際に送信するテキストを確認できます。"
           }
         }
       }
@@ -31977,37 +32241,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complete every variable before exporting."
+            "value": "Renseignez toutes les variables avant d’exporter."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complete every variable before exporting."
+            "value": "Fülle vor dem Export alle Variablen aus."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complete every variable before exporting."
+            "value": "Compila tutte le variabili prima di esportare."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complete every variable before exporting."
+            "value": "请填写所有变量后再导出。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complete every variable before exporting."
+            "value": "請填寫所有變數後再輸出。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complete every variable before exporting."
+            "value": "書き出す前に、すべての変数を入力してください。"
           }
         }
       }
@@ -32030,31 +32294,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies"
+            "value": "Kopiervorgänge"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies"
+            "value": "Operazioni di copia"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies"
+            "value": "拷贝次数"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies"
+            "value": "拷貝次數"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copies"
+            "value": "コピー回数"
           }
         }
       }
@@ -32071,37 +32335,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Counts and known sizes stay on this Mac. No clipboard text is stored in the totals."
+            "value": "Les compteurs et les tailles connues restent sur ce Mac. Les totaux ne contiennent aucun texte du presse-papiers."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Counts and known sizes stay on this Mac. No clipboard text is stored in the totals."
+            "value": "Anzahlen und bekannte Größen bleiben auf diesem Mac. In den Summen wird kein Zwischenablagetext gespeichert."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Counts and known sizes stay on this Mac. No clipboard text is stored in the totals."
+            "value": "I conteggi e le dimensioni note restano su questo Mac. I totali non contengono il testo degli appunti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Counts and known sizes stay on this Mac. No clipboard text is stored in the totals."
+            "value": "次数和已知大小只保存在这台 Mac 上。统计中不保存剪贴板文本。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Counts and known sizes stay on this Mac. No clipboard text is stored in the totals."
+            "value": "次數和已知大小只會儲存在這部 Mac。統計資料不會儲存剪貼簿文字。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Counts and known sizes stay on this Mac. No clipboard text is stored in the totals."
+            "value": "回数と把握できたサイズはこの Mac に保存されます。集計データにクリップボードのテキストは保存されません。"
           }
         }
       }
@@ -32118,37 +32382,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create template"
+            "value": "Créer un modèle"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create template"
+            "value": "Vorlage erstellen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create template"
+            "value": "Crea modello"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create template"
+            "value": "创建模板"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create template"
+            "value": "建立範本"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create template"
+            "value": "テンプレートを作成"
           }
         }
       }
@@ -32165,37 +32429,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation."
+            "value": "Les identifiants d’accès sont enregistrés dans le trousseau. Le test d’un fournisseur envoie uniquement une instruction de test prédéfinie. Le texte du presse-papiers est envoyé uniquement après vérification et confirmation."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation."
+            "value": "Die Zugangsdaten werden im Schlüsselbund gespeichert. Beim Anbietertest wird nur eine fest vorgegebene Testanweisung gesendet. Zwischenablagetext wird erst nach Prüfung und Bestätigung gesendet."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation."
+            "value": "Le credenziali sono salvate nel Portachiavi. Il test del fornitore invia solo un’istruzione di prova predefinita. Il testo degli appunti viene inviato solo dopo la verifica e la conferma."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation."
+            "value": "API 凭据保存在钥匙串中。测试服务只会发送一条固定的测试指令。剪贴板文本只有在你核对并确认后才会发送。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation."
+            "value": "API 憑證儲存在鑰匙圈中。測試服務只會傳送一條固定的測試指令。剪貼簿文字只有在你檢查並確認後才會傳送。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Credentials are stored in the Keychain. A provider test sends only a fixed synthetic instruction. Clipboard text is sent only after review and confirmation."
+            "value": "認証情報はキーチェーンに保存されます。接続テストでは決められたテスト用の指示だけが送信されます。クリップボードのテキストは、内容を確認して承認した場合にのみ送信されます。"
           }
         }
       }
@@ -32212,37 +32476,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current card"
+            "value": "Carte actuelle"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current card"
+            "value": "Aktuelle Karte"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current card"
+            "value": "Scheda corrente"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current card"
+            "value": "当前卡片"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current card"
+            "value": "目前的卡片"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current card"
+            "value": "現在のカード"
           }
         }
       }
@@ -32259,37 +32523,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data handling specification"
+            "value": "Spécification du traitement des données"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data handling specification"
+            "value": "Spezifikation zur Datenverarbeitung"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data handling specification"
+            "value": "Specifica sul trattamento dei dati"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data handling specification"
+            "value": "数据处理说明"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data handling specification"
+            "value": "資料處理說明"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data handling specification"
+            "value": "データ取り扱い仕様"
           }
         }
       }
@@ -32306,37 +32570,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete optional data…"
+            "value": "Supprimer les données des fonctions facultatives…"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete optional data…"
+            "value": "Daten optionaler Funktionen löschen …"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete optional data…"
+            "value": "Elimina i dati delle funzioni facoltative…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete optional data…"
+            "value": "删除可选功能数据…"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete optional data…"
+            "value": "刪除選用功能的資料⋯"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete optional data…"
+            "value": "オプション機能のデータを削除…"
           }
         }
       }
@@ -32353,37 +32617,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit"
+            "value": "Modifier"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit"
+            "value": "Bearbeiten"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit"
+            "value": "Modifica"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit"
+            "value": "编辑"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit"
+            "value": "編輯"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit"
+            "value": "編集"
           }
         }
       }
@@ -32400,37 +32664,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a provider name, endpoint and model."
+            "value": "Saisissez le nom du fournisseur, son point de terminaison et son modèle."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a provider name, endpoint and model."
+            "value": "Gib den Namen des Anbieters, den Endpunkt und das Modell ein."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a provider name, endpoint and model."
+            "value": "Inserisci il nome del fornitore, l’endpoint e il modello."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a provider name, endpoint and model."
+            "value": "请输入服务提供方名称、端点和模型。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a provider name, endpoint and model."
+            "value": "請輸入服務供應商名稱、端點和模型。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a provider name, endpoint and model."
+            "value": "提供元の名前、エンドポイント、モデルを入力してください。"
           }
         }
       }
@@ -32447,37 +32711,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a valid HTTPS endpoint."
+            "value": "Saisissez un point de terminaison HTTPS valide."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a valid HTTPS endpoint."
+            "value": "Gib einen gültigen HTTPS-Endpunkt ein."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a valid HTTPS endpoint."
+            "value": "Inserisci un endpoint HTTPS valido."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a valid HTTPS endpoint."
+            "value": "请输入有效的 HTTPS 端点。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a valid HTTPS endpoint."
+            "value": "請輸入有效的 HTTPS 端點。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter a valid HTTPS endpoint."
+            "value": "有効な HTTPS エンドポイントを入力してください。"
           }
         }
       }
@@ -32494,37 +32758,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste."
+            "value": "Les fonctions facultatives sont désactivées par défaut. En désactiver une efface les données qu’elle a créées. Vos choix n’affectent ni l’historique du presse-papiers, ni la recherche, ni l’épinglage, ni le collage."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste."
+            "value": "Optionale Funktionen sind anfangs ausgeschaltet. Beim Ausschalten einer Funktion werden die von ihr erzeugten Daten gelöscht. Zwischenablageverlauf, Suche, Anheften und Einfügen bleiben unabhängig davon verfügbar."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste."
+            "value": "Le funzioni facoltative sono disattivate per impostazione predefinita. Disattivarne una elimina i dati che ha creato. Cronologia degli appunti, ricerca e funzioni di fissaggio e incolla restano disponibili."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste."
+            "value": "可选功能默认关闭。关闭某项功能会删除它产生的数据。是否开启这些功能都不影响剪贴板历史、搜索、置顶和粘贴。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste."
+            "value": "選用功能預設關閉。關閉任一功能會刪除它產生的資料。無論是否開啟，都能使用剪貼簿記錄、搜尋、置頂和貼上。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste."
+            "value": "オプション機能は初期状態ではオフです。オフにすると、その機能が作成したデータが削除されます。設定に関係なく、クリップボード履歴、検索、ピン留め、ペーストは利用できます。"
           }
         }
       }
@@ -32541,37 +32805,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exact request"
+            "value": "Contenu exact de la requête"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exact request"
+            "value": "Genauer Anfrageinhalt"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exact request"
+            "value": "Contenuto esatto della richiesta"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exact request"
+            "value": "实际请求内容"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exact request"
+            "value": "實際傳送的請求內容"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exact request"
+            "value": "実際に送信するリクエスト"
           }
         }
       }
@@ -32588,37 +32852,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Expand template"
+            "value": "Développer le modèle"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Expand template"
+            "value": "Vorlage ausfüllen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Expand template"
+            "value": "Espandi modello"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Expand template"
+            "value": "展开模板"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Expand template"
+            "value": "展開範本"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Expand template"
+            "value": "テンプレートを展開"
           }
         }
       }
@@ -32635,37 +32899,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI data processing"
+            "value": "Traitement des données par une IA externe"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI data processing"
+            "value": "Datenverarbeitung durch externe KI"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI data processing"
+            "value": "Trattamento dei dati da parte di un’IA esterna"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI data processing"
+            "value": "外部 AI 数据处理"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI data processing"
+            "value": "外部 AI 資料處理"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI data processing"
+            "value": "外部 AI によるデータ処理"
           }
         }
       }
@@ -32682,37 +32946,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI processing"
+            "value": "Traitement par une IA externe"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI processing"
+            "value": "Verarbeitung durch externe KI"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI processing"
+            "value": "Elaborazione con IA esterna"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI processing"
+            "value": "使用外部 AI 处理"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI processing"
+            "value": "使用外部 AI 處理"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "External AI processing"
+            "value": "外部 AI による処理"
           }
         }
       }
@@ -32729,37 +32993,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract action items"
+            "value": "Extraire les tâches à effectuer"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract action items"
+            "value": "Aufgaben herausfiltern"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract action items"
+            "value": "Estrai le attività da svolgere"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract action items"
+            "value": "提取待办事项"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract action items"
+            "value": "擷取待辦事項"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract action items"
+            "value": "対応事項を抽出"
           }
         }
       }
@@ -32776,37 +33040,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract concrete action items from the following text."
+            "value": "Extrayez les tâches concrètes à effectuer à partir du texte suivant."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract concrete action items from the following text."
+            "value": "Extrahiere aus dem folgenden Text konkrete Aufgaben."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract concrete action items from the following text."
+            "value": "Estrai dal testo seguente le attività concrete da svolgere."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract concrete action items from the following text."
+            "value": "从以下文本中提取具体的待办事项。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract concrete action items from the following text."
+            "value": "從以下文字擷取具體的待辦事項。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extract concrete action items from the following text."
+            "value": "次のテキストから、具体的に対応すべき項目を抽出してください。"
           }
         }
       }
@@ -32823,37 +33087,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
+            "value": "Repère sur ce Mac les cartes à épingler ou à regrouper. L’historique ne change qu’après votre approbation."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
+            "value": "Ermittelt auf diesem Mac Vorschläge zum Anheften und Gruppieren. Der Verlauf ändert sich erst nach deiner Zustimmung."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
+            "value": "Individua su questo Mac le schede da fissare o raggruppare. La cronologia cambia solo dopo la tua approvazione."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
+            "value": "在这台 Mac 上生成置顶与分组建议。建议只供参考，确认后才会修改历史记录。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
+            "value": "在這部 Mac 上產生置頂與群組建議。建議僅供參考，確認後才會變更記錄。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
+            "value": "この Mac 上で、ピン留めやグループ化に適したカードを提案します。承認するまで履歴は変更されません。"
           }
         }
       }
@@ -32870,37 +33134,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin, template and group suggestions locally. Nothing changes until you approve it."
+            "value": "Propose localement des cartes à épingler, des modèles et des groupes. Tout changement nécessite votre approbation."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin, template and group suggestions locally. Nothing changes until you approve it."
+            "value": "Ermittelt lokal Vorschläge zum Anheften, für Vorlagen und für Gruppen. Änderungen benötigen deine Zustimmung."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin, template and group suggestions locally. Nothing changes until you approve it."
+            "value": "Propone localmente schede da fissare, modelli e gruppi. Qualsiasi modifica richiede la tua approvazione."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin, template and group suggestions locally. Nothing changes until you approve it."
+            "value": "在本机生成置顶、模板和分组建议。确认后才会应用。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin, template and group suggestions locally. Nothing changes until you approve it."
+            "value": "在本機產生置頂、範本和群組建議。確認後才會套用。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finds pin, template and group suggestions locally. Nothing changes until you approve it."
+            "value": "ピン留め、テンプレート、グループ化の候補をこの Mac 上で提案します。変更には承認が必要です。"
           }
         }
       }
@@ -32917,37 +33181,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "HTTPS endpoint"
+            "value": "Point de terminaison HTTPS"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "HTTPS endpoint"
+            "value": "HTTPS-Endpunkt"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "HTTPS endpoint"
+            "value": "Endpoint HTTPS"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "HTTPS endpoint"
+            "value": "HTTPS 端点"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "HTTPS endpoint"
+            "value": "HTTPS 端點"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "HTTPS endpoint"
+            "value": "HTTPS エンドポイント"
           }
         }
       }
@@ -32964,37 +33228,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignore"
+            "value": "Ignorer"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignore"
+            "value": "Ignorieren"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignore"
+            "value": "Ignora"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignore"
+            "value": "忽略"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignore"
+            "value": "忽略"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignore"
+            "value": "無視"
           }
         }
       }
@@ -33011,37 +33275,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local intelligent organization"
+            "value": "Organisation intelligente locale"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local intelligent organization"
+            "value": "Intelligente Organisation auf diesem Mac"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local intelligent organization"
+            "value": "Organizzazione intelligente in locale"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local intelligent organization"
+            "value": "本机智能整理"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local intelligent organization"
+            "value": "本機智慧整理"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local intelligent organization"
+            "value": "この Mac でスマートに整理"
           }
         }
       }
@@ -33058,37 +33322,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local recommendations"
+            "value": "Suggestions locales"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local recommendations"
+            "value": "Lokale Vorschläge"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local recommendations"
+            "value": "Suggerimenti locali"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local recommendations"
+            "value": "本机建议"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local recommendations"
+            "value": "本機建議"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local recommendations"
+            "value": "この Mac で生成した提案"
           }
         }
       }
@@ -33105,37 +33369,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Model"
+            "value": "Modèle"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Model"
+            "value": "Modell"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Model"
+            "value": "Modello"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Model"
+            "value": "模型"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Model"
+            "value": "模型"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Model"
+            "value": "モデル"
           }
         }
       }
@@ -33152,37 +33416,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "No group suggestions yet."
+            "value": "Aucun groupe suggéré pour le moment."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "No group suggestions yet."
+            "value": "Noch keine Gruppenvorschläge."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "No group suggestions yet."
+            "value": "Nessun gruppo suggerito per ora."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "No group suggestions yet."
+            "value": "暂无分组建议。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "No group suggestions yet."
+            "value": "目前沒有群組建議。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "No group suggestions yet."
+            "value": "グループの候補はまだありません。"
           }
         }
       }
@@ -33199,37 +33463,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "No pin suggestions yet."
+            "value": "Aucune carte à épingler pour le moment."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "No pin suggestions yet."
+            "value": "Noch keine Vorschläge zum Anheften."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "No pin suggestions yet."
+            "value": "Nessuna scheda da fissare per ora."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "No pin suggestions yet."
+            "value": "暂无置顶建议。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "No pin suggestions yet."
+            "value": "目前沒有置頂建議。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "No pin suggestions yet."
+            "value": "ピン留めの候補はまだありません。"
           }
         }
       }
@@ -33246,37 +33510,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "No template suggestions yet."
+            "value": "Aucun modèle suggéré pour le moment."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "No template suggestions yet."
+            "value": "Noch keine Vorlagenvorschläge."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "No template suggestions yet."
+            "value": "Nessun modello suggerito per ora."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "No template suggestions yet."
+            "value": "暂无模板建议。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "No template suggestions yet."
+            "value": "目前沒有範本建議。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "No template suggestions yet."
+            "value": "テンプレートの候補はまだありません。"
           }
         }
       }
@@ -33293,37 +33557,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing was added to clipboard history."
+            "value": "Aucun élément n’a été ajouté à l’historique du presse-papiers."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing was added to clipboard history."
+            "value": "Es wurde nichts zum Zwischenablageverlauf hinzugefügt."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing was added to clipboard history."
+            "value": "Non è stato aggiunto nulla alla cronologia degli appunti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing was added to clipboard history."
+            "value": "没有向剪贴板历史添加内容。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing was added to clipboard history."
+            "value": "沒有將內容加入剪貼簿記錄。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing was added to clipboard history."
+            "value": "クリップボード履歴には何も追加されませんでした。"
           }
         }
       }
@@ -33340,37 +33604,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Original"
+            "value": "Texte d’origine"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Original"
+            "value": "Originaltext"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Original"
+            "value": "Testo originale"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Original"
+            "value": "原文"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Original"
+            "value": "原文"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Original"
+            "value": "元のテキスト"
           }
         }
       }
@@ -33387,37 +33651,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes"
+            "value": "Collages"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes"
+            "value": "Einfügevorgänge"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes"
+            "value": "Operazioni di incolla"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes"
+            "value": "粘贴次数"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes"
+            "value": "貼上次數"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastes"
+            "value": "ペースト回数"
           }
         }
       }
@@ -33434,37 +33698,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy & Data"
+            "value": "Confidentialité et données"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy & Data"
+            "value": "Datenschutz und Daten"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy & Data"
+            "value": "Privacy e dati"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy & Data"
+            "value": "隐私与数据"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy & Data"
+            "value": "隱私與資料"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy & Data"
+            "value": "プライバシーとデータ"
           }
         }
       }
@@ -33481,37 +33745,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy and Data"
+            "value": "Confidentialité et données"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy and Data"
+            "value": "Datenschutz und Daten"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy and Data"
+            "value": "Privacy e dati"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy and Data"
+            "value": "隐私与数据"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy and Data"
+            "value": "隱私與資料"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy and Data"
+            "value": "プライバシーとデータ"
           }
         }
       }
@@ -33528,37 +33792,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy policy"
+            "value": "Politique de confidentialité"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy policy"
+            "value": "Datenschutzerklärung"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy policy"
+            "value": "Informativa sulla privacy"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy policy"
+            "value": "隐私政策"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy policy"
+            "value": "隱私權政策"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy policy"
+            "value": "プライバシーポリシー"
           }
         }
       }
@@ -33575,37 +33839,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Process with AI…"
+            "value": "Traiter avec l’IA…"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Process with AI…"
+            "value": "Mit KI verarbeiten …"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Process with AI…"
+            "value": "Elabora con IA…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Process with AI…"
+            "value": "用 AI 处理…"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Process with AI…"
+            "value": "使用 AI 處理⋯"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Process with AI…"
+            "value": "AI で処理…"
           }
         }
       }
@@ -33622,37 +33886,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider"
+            "value": "Fournisseur"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider"
+            "value": "Anbieter"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider"
+            "value": "Fornitore"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider"
+            "value": "服务提供方"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider"
+            "value": "服務供應商"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider"
+            "value": "提供元"
           }
         }
       }
@@ -33669,37 +33933,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider endpoints must use HTTPS."
+            "value": "Les points de terminaison des fournisseurs doivent utiliser HTTPS."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider endpoints must use HTTPS."
+            "value": "Anbieter-Endpunkte müssen HTTPS verwenden."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider endpoints must use HTTPS."
+            "value": "Gli endpoint dei fornitori devono usare HTTPS."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider endpoints must use HTTPS."
+            "value": "服务端点必须使用 HTTPS。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider endpoints must use HTTPS."
+            "value": "服務端點必須使用 HTTPS。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider endpoints must use HTTPS."
+            "value": "提供元のエンドポイントには HTTPS を使用してください。"
           }
         }
       }
@@ -33716,37 +33980,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider name"
+            "value": "Nom du fournisseur"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider name"
+            "value": "Anbietername"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider name"
+            "value": "Nome del fornitore"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider name"
+            "value": "服务提供方名称"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider name"
+            "value": "服務供應商名稱"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provider name"
+            "value": "提供元の名前"
           }
         }
       }
@@ -33763,37 +34027,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recommendations never change history automatically. Groups are shown for review and are not created."
+            "value": "Les suggestions ne modifient jamais automatiquement l’historique. Les groupes sont affichés pour examen, sans être créés."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recommendations never change history automatically. Groups are shown for review and are not created."
+            "value": "Vorschläge ändern den Verlauf nie automatisch. Gruppen werden zur Prüfung angezeigt und dabei nicht angelegt."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recommendations never change history automatically. Groups are shown for review and are not created."
+            "value": "I suggerimenti non modificano automaticamente la cronologia. I gruppi vengono mostrati per la verifica e non vengono creati."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recommendations never change history automatically. Groups are shown for review and are not created."
+            "value": "建议不会自动修改历史记录。分组只供预览，不会自动创建。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recommendations never change history automatically. Groups are shown for review and are not created."
+            "value": "建議不會自動變更記錄。群組僅供查看，不會自動建立。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recommendations never change history automatically. Groups are shown for review and are not created."
+            "value": "提案によって履歴が自動で変更されることはありません。グループは確認用に表示されるだけで、作成されません。"
           }
         }
       }
@@ -33810,37 +34074,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record clipboard usage frequency"
+            "value": "Suivre la fréquence d’utilisation du presse-papiers"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record clipboard usage frequency"
+            "value": "Nutzungshäufigkeit der Zwischenablage erfassen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record clipboard usage frequency"
+            "value": "Registra la frequenza d’uso degli appunti"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record clipboard usage frequency"
+            "value": "记录剪贴板使用频率"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record clipboard usage frequency"
+            "value": "記錄剪貼簿使用頻率"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record clipboard usage frequency"
+            "value": "クリップボードの使用頻度を記録"
           }
         }
       }
@@ -33857,37 +34121,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted result"
+            "value": "Résultat de l’expurgation"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted result"
+            "value": "Bereinigtes Ergebnis"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted result"
+            "value": "Risultato con dati oscurati"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted result"
+            "value": "脱敏结果"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted result"
+            "value": "去識別化結果"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted result"
+            "value": "機密情報を伏せた結果"
           }
         }
       }
@@ -33904,37 +34168,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted text"
+            "value": "Texte expurgé"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted text"
+            "value": "Bereinigter Text"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted text"
+            "value": "Testo con dati oscurati"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted text"
+            "value": "脱敏文本"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted text"
+            "value": "去識別化文字"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacted text"
+            "value": "機密情報を伏せたテキスト"
           }
         }
       }
@@ -33951,37 +34215,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redact…"
+            "value": "Expurger le texte…"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redact…"
+            "value": "Sensible Daten unkenntlich machen …"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redact…"
+            "value": "Oscura dati sensibili…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redact…"
+            "value": "脱敏…"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redact…"
+            "value": "去識別化⋯"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redact…"
+            "value": "機密情報を伏せる…"
           }
         }
       }
@@ -33998,37 +34262,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Result"
+            "value": "Résultat"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Result"
+            "value": "Ergebnis"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Result"
+            "value": "Risultato"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Result"
+            "value": "结果"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Result"
+            "value": "結果"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Result"
+            "value": "結果"
           }
         }
       }
@@ -34045,37 +34309,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review request"
+            "value": "Vérifier la requête"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review request"
+            "value": "Anfrage prüfen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review request"
+            "value": "Verifica richiesta"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review request"
+            "value": "核对请求"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review request"
+            "value": "檢查請求"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review request"
+            "value": "リクエストを確認"
           }
         }
       }
@@ -34092,37 +34356,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review the exact request before it leaves this Mac."
+            "value": "Vérifiez le contenu exact de la requête avant son envoi depuis ce Mac."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review the exact request before it leaves this Mac."
+            "value": "Prüfe den genauen Inhalt der Anfrage, bevor sie von diesem Mac gesendet wird."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review the exact request before it leaves this Mac."
+            "value": "Verifica il contenuto esatto della richiesta prima che venga inviata da questo Mac."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review the exact request before it leaves this Mac."
+            "value": "发送前，请核对实际要从这台 Mac 发出的请求。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review the exact request before it leaves this Mac."
+            "value": "傳送前，請檢查這部 Mac 實際要送出的請求。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review the exact request before it leaves this Mac."
+            "value": "この Mac から送信する前に、実際のリクエスト内容を確認してください。"
           }
         }
       }
@@ -34139,37 +34403,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke and delete"
+            "value": "Retirer le consentement et supprimer"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke and delete"
+            "value": "Widerrufen und löschen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke and delete"
+            "value": "Revoca ed elimina"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke and delete"
+            "value": "撤回授权并删除"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke and delete"
+            "value": "撤回同意並刪除"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke and delete"
+            "value": "同意を取り消して削除"
           }
         }
       }
@@ -34186,37 +34450,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke optional data consent and delete its data?"
+            "value": "Retirer votre consentement aux fonctions facultatives et supprimer leurs données ?"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke optional data consent and delete its data?"
+            "value": "Einwilligung für optionale Funktionen widerrufen und deren Daten löschen?"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke optional data consent and delete its data?"
+            "value": "Revocare il consenso alle funzioni facoltative ed eliminarne i dati?"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke optional data consent and delete its data?"
+            "value": "撤回可选功能的数据授权并删除相关数据？"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke optional data consent and delete its data?"
+            "value": "要撤回選用功能的資料處理同意並刪除相關資料嗎？"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke optional data consent and delete its data?"
+            "value": "オプション機能への同意を取り消し、関連データを削除しますか？"
           }
         }
       }
@@ -34233,37 +34497,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite clearly"
+            "value": "Reformuler pour clarifier"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite clearly"
+            "value": "Klarer formulieren"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite clearly"
+            "value": "Riscrivi in modo più chiaro"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite clearly"
+            "value": "改写得更清楚"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite clearly"
+            "value": "改寫得更清楚"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite clearly"
+            "value": "わかりやすく書き直す"
           }
         }
       }
@@ -34280,37 +34544,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite the following text clearly without adding facts."
+            "value": "Reformulez le texte suivant pour le rendre plus clair, sans ajouter de faits."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite the following text clearly without adding facts."
+            "value": "Formuliere den folgenden Text klarer, ohne neue Fakten hinzuzufügen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite the following text clearly without adding facts."
+            "value": "Riscrivi il testo seguente in modo chiaro senza aggiungere fatti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite the following text clearly without adding facts."
+            "value": "改写以下文本，让表达更清楚，不要添加新的事实。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite the following text clearly without adding facts."
+            "value": "改寫以下文字，讓表達更清楚，請勿新增事實。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rewrite the following text clearly without adding facts."
+            "value": "事実を追加せず、次のテキストをわかりやすく書き直してください。"
           }
         }
       }
@@ -34327,37 +34591,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save as new card"
+            "value": "Enregistrer comme nouvelle carte"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save as new card"
+            "value": "Als neue Karte speichern"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save as new card"
+            "value": "Salva come nuova scheda"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save as new card"
+            "value": "另存为新卡片"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save as new card"
+            "value": "另存為新卡片"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save as new card"
+            "value": "新しいカードとして保存"
           }
         }
       }
@@ -34374,37 +34638,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save provider"
+            "value": "Enregistrer le fournisseur"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save provider"
+            "value": "Anbieter speichern"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save provider"
+            "value": "Salva fornitore"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save provider"
+            "value": "保存服务提供方"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save provider"
+            "value": "儲存服務供應商"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save provider"
+            "value": "提供元を保存"
           }
         }
       }
@@ -34421,37 +34685,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send reviewed request"
+            "value": "Confirmer et envoyer la requête"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send reviewed request"
+            "value": "Anfrage bestätigen und senden"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send reviewed request"
+            "value": "Conferma e invia la richiesta"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send reviewed request"
+            "value": "确认并发送请求"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send reviewed request"
+            "value": "確認並送出請求"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send reviewed request"
+            "value": "確認して送信"
           }
         }
       }
@@ -34468,37 +34732,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sending"
+            "value": "Envoi en cours"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sending"
+            "value": "Wird gesendet"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sending"
+            "value": "Invio in corso"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sending"
+            "value": "正在发送"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sending"
+            "value": "正在傳送"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sending"
+            "value": "送信中"
           }
         }
       }
@@ -34515,37 +34779,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Groups"
+            "value": "Groupes suggérés"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Groups"
+            "value": "Gruppenvorschläge"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Groups"
+            "value": "Gruppi suggeriti"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Groups"
+            "value": "智能分组建议"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Groups"
+            "value": "智慧群組建議"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Groups"
+            "value": "グループの提案"
           }
         }
       }
@@ -34562,37 +34826,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Pins"
+            "value": "Cartes à épingler"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Pins"
+            "value": "Vorschläge zum Anheften"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Pins"
+            "value": "Schede da fissare"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Pins"
+            "value": "智能置顶建议"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Pins"
+            "value": "智慧置頂建議"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Pins"
+            "value": "ピン留めの提案"
           }
         }
       }
@@ -34609,37 +34873,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Templates"
+            "value": "Modèles suggérés"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Templates"
+            "value": "Vorlagenvorschläge"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Templates"
+            "value": "Modelli suggeriti"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Templates"
+            "value": "智能模板建议"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Templates"
+            "value": "智慧範本建議"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart Templates"
+            "value": "テンプレートの提案"
           }
         }
       }
@@ -34656,37 +34920,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed."
+            "value": "Les statistiques, les résumés d’utilisation, les suggestions locales, les configurations des fournisseurs d’IA et leurs identifiants enregistrés sont supprimés. L’historique du presse-papiers est conservé."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed."
+            "value": "Statistiken, Nutzungsübersichten, lokale Vorschläge, KI-Anbieter und gespeicherte KI-Zugangsdaten werden gelöscht. Der Zwischenablageverlauf bleibt erhalten."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed."
+            "value": "Le statistiche, i riepiloghi d’uso, i suggerimenti locali, le configurazioni dei fornitori di IA e le credenziali di IA salvate vengono eliminati. La cronologia degli appunti viene conservata."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed."
+            "value": "将删除统计、使用情况摘要、本机建议、AI 服务提供方配置和已保存的 AI 凭据。剪贴板历史会保留。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed."
+            "value": "將刪除統計、使用情況摘要、本機建議、AI 服務供應商設定和已儲存的 AI 憑證。剪貼簿記錄會保留。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed."
+            "value": "統計、使用状況の概要、この Mac で作成した提案、AI 提供元の設定、保存済みの AI 認証情報が削除されます。クリップボード履歴は保持されます。"
           }
         }
       }
@@ -34703,37 +34967,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary."
+            "value": "Les empreintes salées et les compteurs sont conservés sur ce Mac. Le texte original du presse-papiers n’est pas enregistré dans ce résumé."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary."
+            "value": "Gesalzene Hashwerte und Anzahlen werden auf diesem Mac gespeichert. Der ursprüngliche Zwischenablagetext wird in dieser Übersicht nicht gespeichert."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary."
+            "value": "Le impronte con sale e i conteggi restano su questo Mac. Il riepilogo non conserva il testo originale degli appunti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary."
+            "value": "在这台 Mac 上保存加盐哈希值和使用次数。摘要中不保存剪贴板原文。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary."
+            "value": "在這部 Mac 儲存加鹽雜湊值和使用次數。摘要不會儲存剪貼簿原文。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary."
+            "value": "ソルト付きハッシュ値と回数はこの Mac に保存されます。この概要にクリップボードの元のテキストは保存されません。"
           }
         }
       }
@@ -34750,37 +35014,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
+            "value": "Les empreintes salées, les types de contenu, les nombres et les dates des copies et collages sont conservés sur ce Mac. Le texte original du presse-papiers n’est jamais enregistré dans ce résumé."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
+            "value": "Gesalzene Hashwerte, Inhaltstypen sowie Anzahl und Datum der Kopier- und Einfügevorgänge werden auf diesem Mac gespeichert. Der ursprüngliche Zwischenablagetext wird nie in dieser Übersicht gespeichert."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
+            "value": "Le impronte con sale, i tipi di contenuto, i conteggi e le date delle operazioni di copia e incolla restano su questo Mac. Il riepilogo non conserva mai il testo originale degli appunti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
+            "value": "在这台 Mac 上保存加盐哈希值、内容类型、拷贝和粘贴的次数与日期。摘要中不保存剪贴板原文。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
+            "value": "在這部 Mac 儲存加鹽雜湊值、內容類型、拷貝和貼上的次數與日期。摘要不會儲存剪貼簿原文。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
+            "value": "ソルト付きハッシュ値、内容の種類、コピーとペーストの回数および日付はこの Mac に保存されます。この概要にクリップボードの元のテキストが保存されることはありません。"
           }
         }
       }
@@ -34797,37 +35061,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suggested template"
+            "value": "Modèle suggéré"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suggested template"
+            "value": "Vorgeschlagene Vorlage"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suggested template"
+            "value": "Modello suggerito"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suggested template"
+            "value": "推荐模板"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suggested template"
+            "value": "建議的範本"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suggested template"
+            "value": "おすすめのテンプレート"
           }
         }
       }
@@ -34844,37 +35108,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize"
+            "value": "Résumer"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize"
+            "value": "Zusammenfassen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize"
+            "value": "Riassumi"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize"
+            "value": "总结"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize"
+            "value": "摘要"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize"
+            "value": "要約"
           }
         }
       }
@@ -34891,37 +35155,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize the following text faithfully and concisely."
+            "value": "Résumez le texte suivant de façon fidèle et concise."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize the following text faithfully and concisely."
+            "value": "Fasse den folgenden Text inhaltstreu und knapp zusammen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize the following text faithfully and concisely."
+            "value": "Riassumi il testo seguente in modo fedele e conciso."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize the following text faithfully and concisely."
+            "value": "忠实、简洁地总结以下文本。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize the following text faithfully and concisely."
+            "value": "忠實、簡潔地摘要以下文字。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summarize the following text faithfully and concisely."
+            "value": "次のテキストを内容に忠実に、簡潔に要約してください。"
           }
         }
       }
@@ -34938,37 +35202,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs."
+            "value": "Le texte des modèles est stocké localement. Les valeurs des variables restent dans cette fenêtre et ne figurent jamais dans les résumés d’utilisation ni dans les journaux."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs."
+            "value": "Vorlagentexte werden lokal gespeichert. Variablenwerte bleiben in diesem Fenster und werden weder in Nutzungsübersichten noch in Protokollen gespeichert."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs."
+            "value": "Il testo dei modelli viene salvato in locale. I valori delle variabili restano in questa finestra e non vengono mai inclusi nei riepiloghi d’uso o nei log."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs."
+            "value": "模板正文保存在本机。你填入的变量值仅保留在当前窗口，不会写入使用情况摘要或日志。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs."
+            "value": "範本本文儲存在本機。填入的變數值只會留在目前的視窗，不會寫入使用情況摘要或記錄檔。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template bodies are stored locally. Variable values stay in this window and never enter usage summaries or logs."
+            "value": "テンプレートの本文はこの Mac に保存されます。変数に入力した値はこのウインドウ内だけに保持され、使用状況の概要やログには記録されません。"
           }
         }
       }
@@ -34985,37 +35249,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template body"
+            "value": "Texte du modèle"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template body"
+            "value": "Vorlagentext"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template body"
+            "value": "Testo del modello"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template body"
+            "value": "模板正文"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template body"
+            "value": "範本本文"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template body"
+            "value": "テンプレート本文"
           }
         }
       }
@@ -35032,37 +35296,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template cards"
+            "value": "Cartes modèles"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template cards"
+            "value": "Vorlagenkarten"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template cards"
+            "value": "Schede modello"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template cards"
+            "value": "模板卡片"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template cards"
+            "value": "範本卡片"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template cards"
+            "value": "テンプレートカード"
           }
         }
       }
@@ -35079,37 +35343,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template name"
+            "value": "Nom du modèle"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template name"
+            "value": "Vorlagenname"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template name"
+            "value": "Nome del modello"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template name"
+            "value": "模板名称"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template name"
+            "value": "範本名稱"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Template name"
+            "value": "テンプレート名"
           }
         }
       }
@@ -35126,37 +35390,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test"
+            "value": "Tester"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test"
+            "value": "Testen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test"
+            "value": "Prova"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test"
+            "value": "测试"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test"
+            "value": "測試"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test"
+            "value": "テスト"
           }
         }
       }
@@ -35173,37 +35437,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request could not be prepared. Review the settings and try again."
+            "value": "Impossible de préparer la requête à l’IA. Vérifiez les réglages, puis réessayez."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request could not be prepared. Review the settings and try again."
+            "value": "Die KI-Anfrage konnte nicht vorbereitet werden. Prüfe die Einstellungen und versuche es erneut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request could not be prepared. Review the settings and try again."
+            "value": "Impossibile preparare la richiesta all’IA. Controlla le impostazioni e riprova."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request could not be prepared. Review the settings and try again."
+            "value": "无法准备 AI 请求。请检查设置后重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request could not be prepared. Review the settings and try again."
+            "value": "無法準備 AI 請求。請檢查設定後再試一次。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request could not be prepared. Review the settings and try again."
+            "value": "AI リクエストを準備できませんでした。設定を確認してからやり直してください。"
           }
         }
       }
@@ -35220,37 +35484,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request failed. Review the payload and try again."
+            "value": "La requête à l’IA a échoué. Vérifiez le contenu à envoyer, puis réessayez."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request failed. Review the payload and try again."
+            "value": "Die KI-Anfrage ist fehlgeschlagen. Prüfe den Anfrageinhalt und versuche es erneut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request failed. Review the payload and try again."
+            "value": "La richiesta all’IA non è riuscita. Controlla il contenuto da inviare e riprova."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request failed. Review the payload and try again."
+            "value": "AI 请求失败。请检查发送内容后重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request failed. Review the payload and try again."
+            "value": "AI 請求失敗。請檢查傳送內容後再試一次。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The AI request failed. Review the payload and try again."
+            "value": "AI リクエストに失敗しました。送信内容を確認してからやり直してください。"
           }
         }
       }
@@ -35267,37 +35531,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider rejected the test request (status %lld)."
+            "value": "Le fournisseur a rejeté la requête de test (code %lld)."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider rejected the test request (status %lld)."
+            "value": "Der Anbieter hat die Testanfrage abgelehnt (Statuscode %lld)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider rejected the test request (status %lld)."
+            "value": "Il fornitore ha rifiutato la richiesta di prova (codice %lld)."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider rejected the test request (status %lld)."
+            "value": "服务提供方拒绝了测试请求（状态码 %lld）。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider rejected the test request (status %lld)."
+            "value": "服務供應商拒絕了測試請求（狀態碼 %lld）。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider rejected the test request (status %lld)."
+            "value": "提供元がテストリクエストを拒否しました（ステータスコード %lld）。"
           }
         }
       }
@@ -35314,37 +35578,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test failed. Check its settings and try again."
+            "value": "Le test du fournisseur a échoué. Vérifiez ses réglages, puis réessayez."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test failed. Check its settings and try again."
+            "value": "Der Anbietertest ist fehlgeschlagen. Prüfe seine Einstellungen und versuche es erneut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test failed. Check its settings and try again."
+            "value": "Il test del fornitore non è riuscito. Controlla le sue impostazioni e riprova."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test failed. Check its settings and try again."
+            "value": "服务测试失败。请检查设置后重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test failed. Check its settings and try again."
+            "value": "服務測試失敗。請檢查設定後再試一次。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test failed. Check its settings and try again."
+            "value": "提供元のテストに失敗しました。設定を確認してからやり直してください。"
           }
         }
       }
@@ -35361,37 +35625,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test succeeded."
+            "value": "Le test du fournisseur a réussi."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test succeeded."
+            "value": "Der Anbietertest war erfolgreich."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test succeeded."
+            "value": "Il test del fornitore è riuscito."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test succeeded."
+            "value": "服务测试通过。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test succeeded."
+            "value": "服務測試成功。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The provider test succeeded."
+            "value": "提供元のテストに成功しました。"
           }
         }
       }
@@ -35408,37 +35672,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be copied. Try again."
+            "value": "Impossible de copier le résultat. Réessayez."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be copied. Try again."
+            "value": "Das Ergebnis konnte nicht kopiert werden. Versuche es erneut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be copied. Try again."
+            "value": "Impossibile copiare il risultato. Riprova."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be copied. Try again."
+            "value": "无法拷贝结果，请重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be copied. Try again."
+            "value": "無法拷貝結果，請再試一次。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be copied. Try again."
+            "value": "結果をコピーできませんでした。やり直してください。"
           }
         }
       }
@@ -35455,37 +35719,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be exported. Try again."
+            "value": "Impossible d’exporter le résultat. Réessayez."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be exported. Try again."
+            "value": "Das Ergebnis konnte nicht exportiert werden. Versuche es erneut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be exported. Try again."
+            "value": "Impossibile esportare il risultato. Riprova."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be exported. Try again."
+            "value": "无法导出结果，请重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be exported. Try again."
+            "value": "無法輸出結果，請再試一次。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be exported. Try again."
+            "value": "結果を書き出せませんでした。やり直してください。"
           }
         }
       }
@@ -35502,37 +35766,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be pasted. Try again."
+            "value": "Impossible de coller le résultat. Réessayez."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be pasted. Try again."
+            "value": "Das Ergebnis konnte nicht eingefügt werden. Versuche es erneut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be pasted. Try again."
+            "value": "Impossibile incollare il risultato. Riprova."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be pasted. Try again."
+            "value": "无法粘贴结果，请重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be pasted. Try again."
+            "value": "無法貼上結果，請再試一次。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be pasted. Try again."
+            "value": "結果をペーストできませんでした。やり直してください。"
           }
         }
       }
@@ -35549,37 +35813,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be saved. Try again."
+            "value": "Impossible d’enregistrer le résultat. Réessayez."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be saved. Try again."
+            "value": "Das Ergebnis konnte nicht gespeichert werden. Versuche es erneut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be saved. Try again."
+            "value": "Impossibile salvare il risultato. Riprova."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be saved. Try again."
+            "value": "无法保存结果，请重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be saved. Try again."
+            "value": "無法儲存結果，請再試一次。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result could not be saved. Try again."
+            "value": "結果を保存できませんでした。やり直してください。"
           }
         }
       }
@@ -35596,37 +35860,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be applied. Try again."
+            "value": "Impossible d’appliquer la suggestion. Réessayez."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be applied. Try again."
+            "value": "Der Vorschlag konnte nicht übernommen werden. Versuche es erneut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be applied. Try again."
+            "value": "Impossibile applicare il suggerimento. Riprova."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be applied. Try again."
+            "value": "无法应用建议，请重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be applied. Try again."
+            "value": "無法套用建議，請再試一次。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be applied. Try again."
+            "value": "提案を適用できませんでした。やり直してください。"
           }
         }
       }
@@ -35643,37 +35907,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be saved. Try again."
+            "value": "Impossible d’enregistrer la suggestion. Réessayez."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be saved. Try again."
+            "value": "Der Vorschlag konnte nicht gespeichert werden. Versuche es erneut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be saved. Try again."
+            "value": "Impossibile salvare il suggerimento. Riprova."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be saved. Try again."
+            "value": "无法保存建议，请重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be saved. Try again."
+            "value": "無法儲存建議，請再試一次。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The suggestion could not be saved. Try again."
+            "value": "提案を保存できませんでした。やり直してください。"
           }
         }
       }
@@ -35690,37 +35954,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The summary contains counts and salted identifiers only. It never contains clipboard text."
+            "value": "Le résumé contient uniquement les compteurs et les identifiants salés. Il ne contient aucun texte du presse-papiers."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The summary contains counts and salted identifiers only. It never contains clipboard text."
+            "value": "Die Übersicht enthält nur Anzahlen und gesalzene Kennungen. Sie enthält keinen Zwischenablagetext."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The summary contains counts and salted identifiers only. It never contains clipboard text."
+            "value": "Il riepilogo contiene solo i conteggi e gli identificatori con sale. Non contiene mai il testo degli appunti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "The summary contains counts and salted identifiers only. It never contains clipboard text."
+            "value": "摘要只包含使用次数和加盐标识符，不含剪贴板文本。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "The summary contains counts and salted identifiers only. It never contains clipboard text."
+            "value": "摘要只包含使用次數和加鹽識別碼，不含剪貼簿文字。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The summary contains counts and salted identifiers only. It never contains clipboard text."
+            "value": "この概要には、回数とソルト付き識別子だけが含まれます。クリップボードのテキストは含まれません。"
           }
         }
       }
@@ -35737,37 +36001,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "These optional features start off. Clipboard history, search, pinning and paste work without them."
+            "value": "Ces fonctions facultatives sont désactivées par défaut. L’historique du presse-papiers, la recherche, l’épinglage et le collage restent disponibles."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "These optional features start off. Clipboard history, search, pinning and paste work without them."
+            "value": "Diese optionalen Funktionen sind anfangs ausgeschaltet. Zwischenablageverlauf, Suche, Anheften und Einfügen sind auch ohne sie verfügbar."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "These optional features start off. Clipboard history, search, pinning and paste work without them."
+            "value": "Queste funzioni facoltative sono disattivate per impostazione predefinita. Cronologia degli appunti, ricerca e funzioni di fissaggio e incolla sono disponibili anche senza di esse."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "These optional features start off. Clipboard history, search, pinning and paste work without them."
+            "value": "这些功能默认关闭。关闭时仍可使用剪贴板历史、搜索、置顶和粘贴。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "These optional features start off. Clipboard history, search, pinning and paste work without them."
+            "value": "這些功能預設關閉。關閉時仍可使用剪貼簿記錄、搜尋、置頂和貼上。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "These optional features start off. Clipboard history, search, pinning and paste work without them."
+            "value": "これらのオプション機能は初期状態ではオフです。オフのままでも、クリップボード履歴、検索、ピン留め、ペーストを利用できます。"
           }
         }
       }
@@ -35784,37 +36048,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+            "value": "Ce document précise les vérifications et la confirmation requises avant l’envoi d’une requête au fournisseur d’IA choisi."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+            "value": "Dieses Dokument beschreibt, welche Inhalte du vor dem Versand einer Anfrage an den gewählten KI-Anbieter prüfst und wie du den Versand bestätigst."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+            "value": "Il documento descrive quali contenuti verificare e come confermare l’invio di una richiesta al fornitore di IA scelto."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+            "value": "本文档说明向所选 AI 服务提供方发送请求前，需要核对哪些内容以及如何确认发送。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+            "value": "這份文件說明向選取的 AI 服務供應商傳送請求前，必須檢查哪些內容以及如何確認傳送。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "This document defines the reviewed-request boundary for user-selected AI providers."
+            "value": "この文書では、選択した AI 提供元にリクエストを送信する前に確認する内容と承認手順を説明します。"
           }
         }
       }
@@ -35831,37 +36095,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "This draft stays on this Mac. Nothing is sent or saved until you choose an action."
+            "value": "Ce brouillon reste sur ce Mac. Il n’est ni envoyé ni enregistré tant que vous n’avez pas choisi d’action."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "This draft stays on this Mac. Nothing is sent or saved until you choose an action."
+            "value": "Dieser Entwurf bleibt auf diesem Mac. Er wird erst gesendet oder gespeichert, wenn du eine entsprechende Aktion auswählst."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "This draft stays on this Mac. Nothing is sent or saved until you choose an action."
+            "value": "La bozza resta su questo Mac. Non viene inviata né salvata finché non scegli un’azione."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "This draft stays on this Mac. Nothing is sent or saved until you choose an action."
+            "value": "草稿只保留在这台 Mac 上。选择操作前，应用不会发送或保存草稿。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "This draft stays on this Mac. Nothing is sent or saved until you choose an action."
+            "value": "草稿只會留在這部 Mac。選擇動作前，App 不會傳送或儲存草稿。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "This draft stays on this Mac. Nothing is sent or saved until you choose an action."
+            "value": "下書きはこの Mac 内にとどまります。操作を選ぶまで、送信も保存もされません。"
           }
         }
       }
@@ -35878,37 +36142,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "This item is too large to redact safely."
+            "value": "Cet élément est trop volumineux pour être expurgé de façon sûre."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "This item is too large to redact safely."
+            "value": "Dieses Element ist zu groß, um sensible Daten sicher unkenntlich zu machen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "This item is too large to redact safely."
+            "value": "L’elemento è troppo grande per oscurare i dati in sicurezza."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "This item is too large to redact safely."
+            "value": "此项目过大，无法安全脱敏。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "This item is too large to redact safely."
+            "value": "此項目過大，無法安全去識別化。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "This item is too large to redact safely."
+            "value": "この項目は大きすぎるため、機密情報を安全に伏せることができません。"
           }
         }
       }
@@ -35925,37 +36189,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+            "value": "Cette politique décrit l’historique du presse-papiers, les traitements locaux facultatifs, l’IA externe et l’utilisation du réseau."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+            "value": "Diese Erklärung beschreibt den Zwischenablageverlauf, die optionale lokale Verarbeitung, externe KI und die Netzwerknutzung."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+            "value": "L’informativa descrive la cronologia degli appunti, l’elaborazione locale facoltativa, l’IA esterna e l’uso della rete."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+            "value": "本政策说明剪贴板历史、可选的本机处理、外部 AI 和网络使用方式。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+            "value": "本政策說明剪貼簿記錄、選用的本機處理、外部 AI 和網路使用方式。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "This policy describes clipboard history, optional local processing, external AI and network use."
+            "value": "このポリシーでは、クリップボード履歴、オプションのローカル処理、外部 AI、ネットワークの使用について説明します。"
           }
         }
       }
@@ -35972,37 +36236,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "This specification records what each local store contains, sends and deletes."
+            "value": "Cette spécification décrit les données que chaque espace de stockage local conserve, envoie et supprime."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "This specification records what each local store contains, sends and deletes."
+            "value": "Diese Spezifikation beschreibt, welche Daten die einzelnen lokalen Speicher aufbewahren, senden und löschen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "This specification records what each local store contains, sends and deletes."
+            "value": "La specifica indica quali dati ogni archivio locale conserva, invia ed elimina."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "This specification records what each local store contains, sends and deletes."
+            "value": "本文档说明各本地存储模块会保存、发送和删除哪些数据。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "This specification records what each local store contains, sends and deletes."
+            "value": "這份文件說明各本機儲存模組會保留、傳送和刪除哪些資料。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "This specification records what each local store contains, sends and deletes."
+            "value": "この仕様には、各ローカルストアが保存、送信、削除するデータが記載されています。"
           }
         }
       }
@@ -36019,37 +36283,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tracked reusable items"
+            "value": "Éléments dont l’usage est suivi"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tracked reusable items"
+            "value": "Elemente mit erfasster Nutzung"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tracked reusable items"
+            "value": "Elementi con utilizzo registrato"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tracked reusable items"
+            "value": "已记录使用次数的项目"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tracked reusable items"
+            "value": "已記錄使用次數的項目"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tracked reusable items"
+            "value": "使用回数を記録した項目"
           }
         }
       }
@@ -36066,37 +36330,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try again"
+            "value": "Réessayer"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try again"
+            "value": "Erneut versuchen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try again"
+            "value": "Riprova"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try again"
+            "value": "重试"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try again"
+            "value": "再試一次"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try again"
+            "value": "やり直す"
           }
         }
       }
@@ -36113,37 +36377,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before adding a provider."
+            "value": "Activez le traitement par une IA externe avant d’ajouter un fournisseur."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before adding a provider."
+            "value": "Aktiviere die Verarbeitung durch externe KI, bevor du einen Anbieter hinzufügst."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before adding a provider."
+            "value": "Attiva l’elaborazione con IA esterna prima di aggiungere un fornitore."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before adding a provider."
+            "value": "添加服务提供方前，请先开启「使用外部 AI 处理」。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before adding a provider."
+            "value": "加入服務供應商前，請先開啟「使用外部 AI 處理」。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before adding a provider."
+            "value": "提供元を追加する前に「外部 AI による処理」をオンにしてください。"
           }
         }
       }
@@ -36160,37 +36424,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before testing a provider."
+            "value": "Activez le traitement par une IA externe avant de tester un fournisseur."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before testing a provider."
+            "value": "Aktiviere die Verarbeitung durch externe KI, bevor du einen Anbieter testest."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before testing a provider."
+            "value": "Attiva l’elaborazione con IA esterna prima di testare un fornitore."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before testing a provider."
+            "value": "测试服务提供方前，请先开启「使用外部 AI 处理」。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before testing a provider."
+            "value": "測試服務供應商前，請先開啟「使用外部 AI 處理」。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing before testing a provider."
+            "value": "提供元をテストする前に「外部 AI による処理」をオンにしてください。"
           }
         }
       }
@@ -36207,37 +36471,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing to configure a provider."
+            "value": "Activez le traitement par une IA externe pour configurer un fournisseur."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing to configure a provider."
+            "value": "Aktiviere die Verarbeitung durch externe KI, um einen Anbieter einzurichten."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing to configure a provider."
+            "value": "Attiva l’elaborazione con IA esterna per configurare un fornitore."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing to configure a provider."
+            "value": "开启「使用外部 AI 处理」后即可配置服务提供方。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing to configure a provider."
+            "value": "開啟「使用外部 AI 處理」後即可設定服務供應商。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on External AI processing to configure a provider."
+            "value": "提供元を設定するには「外部 AI による処理」をオンにしてください。"
           }
         }
       }
@@ -36254,37 +36518,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on clipboard usage frequency to see this summary."
+            "value": "Activez le suivi de la fréquence d’utilisation du presse-papiers pour voir ce résumé."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on clipboard usage frequency to see this summary."
+            "value": "Aktiviere die Erfassung der Nutzungshäufigkeit der Zwischenablage, um diese Übersicht zu sehen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on clipboard usage frequency to see this summary."
+            "value": "Attiva la registrazione della frequenza d’uso degli appunti per vedere il riepilogo."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on clipboard usage frequency to see this summary."
+            "value": "开启「记录剪贴板使用频率」后即可查看摘要。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on clipboard usage frequency to see this summary."
+            "value": "開啟「記錄剪貼簿使用頻率」後即可查看摘要。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on clipboard usage frequency to see this summary."
+            "value": "この概要を表示するには「クリップボードの使用頻度を記録」をオンにしてください。"
           }
         }
       }
@@ -36301,37 +36565,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to expand templates."
+            "value": "Activez l’organisation intelligente locale pour développer les modèles."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to expand templates."
+            "value": "Aktiviere die intelligente Organisation auf diesem Mac, um Vorlagen auszufüllen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to expand templates."
+            "value": "Attiva l’organizzazione intelligente in locale per espandere i modelli."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to expand templates."
+            "value": "开启「本机智能整理」后即可展开模板。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to expand templates."
+            "value": "開啟「本機智慧整理」後即可展開範本。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to expand templates."
+            "value": "テンプレートを展開するには「この Mac でスマートに整理」をオンにしてください。"
           }
         }
       }
@@ -36348,37 +36612,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to manage templates."
+            "value": "Activez l’organisation intelligente locale pour gérer les modèles."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to manage templates."
+            "value": "Aktiviere die intelligente Organisation auf diesem Mac, um Vorlagen zu verwalten."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to manage templates."
+            "value": "Attiva l’organizzazione intelligente in locale per gestire i modelli."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to manage templates."
+            "value": "开启「本机智能整理」后即可管理模板。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to manage templates."
+            "value": "開啟「本機智慧整理」後即可管理範本。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to manage templates."
+            "value": "テンプレートを管理するには「この Mac でスマートに整理」をオンにしてください。"
           }
         }
       }
@@ -36395,37 +36659,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to see recommendations."
+            "value": "Activez l’organisation intelligente locale pour consulter les suggestions."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to see recommendations."
+            "value": "Aktiviere die intelligente Organisation auf diesem Mac, um Vorschläge zu sehen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to see recommendations."
+            "value": "Attiva l’organizzazione intelligente in locale per vedere i suggerimenti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to see recommendations."
+            "value": "开启「本机智能整理」后即可查看建议。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to see recommendations."
+            "value": "開啟「本機智慧整理」後即可查看建議。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on local intelligent organization to see recommendations."
+            "value": "提案を表示するには「この Mac でスマートに整理」をオンにしてください。"
           }
         }
       }
@@ -36442,37 +36706,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usage summary"
+            "value": "Résumé d’utilisation"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usage summary"
+            "value": "Nutzungsübersicht"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usage summary"
+            "value": "Riepilogo d’uso"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usage summary"
+            "value": "使用情况摘要"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usage summary"
+            "value": "使用情況摘要"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usage summary"
+            "value": "使用状況の概要"
           }
         }
       }
@@ -36489,37 +36753,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use {{Name}} to create a variable."
+            "value": "Entourez le nom d’une variable de doubles accolades, par exemple {{Name}}."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use {{Name}} to create a variable."
+            "value": "Setze den Variablennamen in doppelte geschweifte Klammern, zum Beispiel {{Name}}."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use {{Name}} to create a variable."
+            "value": "Racchiudi il nome della variabile tra doppie parentesi graffe, ad esempio {{Name}}."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use {{Name}} to create a variable."
+            "value": "用双花括号标记变量，例如 {{Name}}。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use {{Name}} to create a variable."
+            "value": "使用雙大括號標記變數，例如 {{Name}}。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use {{Name}} to create a variable."
+            "value": "変数名を二重の波括弧で囲みます。例：{{Name}}"
           }
         }
       }
@@ -36536,37 +36800,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Used repeatedly and may be worth pinning."
+            "value": "Cette carte revient souvent. Vous pouvez l’épingler pour la retrouver facilement."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Used repeatedly and may be worth pinning."
+            "value": "Diese Karte wird häufiger verwendet und eignet sich zum Anheften."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Used repeatedly and may be worth pinning."
+            "value": "Questa scheda viene usata spesso. Puoi fissarla per ritrovarla facilmente."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Used repeatedly and may be worth pinning."
+            "value": "此卡片已多次使用，可以考虑置顶。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Used repeatedly and may be worth pinning."
+            "value": "這張卡片已使用多次，可以考慮置頂。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Used repeatedly and may be worth pinning."
+            "value": "よく使うカードです。ピン留めしておくとすぐに使えます。"
           }
         }
       }
@@ -36583,37 +36847,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data."
+            "value": "Vous pouvez retirer chaque consentement et supprimer les données correspondantes dans Réglages › Confidentialité › Confidentialité et données."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data."
+            "value": "Unter „Einstellungen › Datenschutz › Datenschutz und Daten“ kannst du jede Einwilligung widerrufen und die zugehörigen Daten löschen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data."
+            "value": "Puoi revocare ciascun consenso ed eliminare i dati corrispondenti in Impostazioni › Privacy › Privacy e dati."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data."
+            "value": "在「设置 › 隐私 › 隐私与数据」中可以撤回授权并删除对应数据。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data."
+            "value": "你可以在「設定 › 隱私 › 隱私與資料」中撤回同意並刪除相關資料。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data."
+            "value": "「設定」›「プライバシー」›「プライバシーとデータ」で、同意を取り消し、関連データを削除できます。"
           }
         }
       }
@@ -36630,37 +36894,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "consent authorization data processing"
+            "value": "consentement autorisation traitement des données"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "consent authorization data processing"
+            "value": "Einwilligung Zustimmung Berechtigung Datenverarbeitung"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "consent authorization data processing"
+            "value": "consenso autorizzazione trattamento dati"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "consent authorization data processing"
+            "value": "同意 授权 权限 数据处理"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "consent authorization data processing"
+            "value": "同意 授權 權限 資料處理"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "consent authorization data processing"
+            "value": "同意 許可 承認 データ処理"
           }
         }
       }
