@@ -56,6 +56,8 @@
 	<string>機密扱いのアプリを追加…</string>
 	<key>Add to Paste Stack</key>
 	<string>連続ペーストに追加</string>
+	<key>Afdian</key>
+	<string>Afdian</string>
 	<key>All</key>
 	<string>すべて</string>
 	<key>All items, clear filters</key>

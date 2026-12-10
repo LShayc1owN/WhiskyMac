@@ -1,6 +1,6 @@
 {
   "sourceLanguage": "en",
-  "strings" : {
+  "strings": {
     "%lld copies include unknown sizes. Unknown bytes are excluded.": {
       "extractionState": "manual",
       "localizations": {
@@ -110,53 +110,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App-Namen, Anzahl und Größen bleiben auf diesem Mac. Ab dem Einschalten wird erfasst. Beim Ausschalten werden die Summen gelöscht."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les noms d’apps, les nombres et les tailles restent sur ce Mac. L’enregistrement commence à l’activation. La désactivation efface les totaux."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I nomi delle app, i conteggi e le dimensioni restano su questo Mac. La registrazione inizia quando la attivi. Disattivandola, i totali vengono cancellati."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アプリ名、回数、データ量はこのMacに保存されます。有効にすると記録が始まり、無効にすると集計が消去されます。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App 名称、次数和体积只保存在这台 Mac 上。开启后开始记录，关闭会清空统计。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App 名稱、次數與大小只儲存在這部 Mac 上。開啟後開始記錄，關閉會清除統計。"
           }
         }
       }
@@ -4223,6 +4176,24 @@
             "value": "Afdian"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afdian"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afdian"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afdian"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4233,6 +4204,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "愛發電"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afdian"
           }
         }
       }
@@ -31279,6 +31256,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "按右鍵一定會開啟選單。「跟隨視窗」只在設定或歡迎視窗開啟時顯示 Dock 圖示。"
+          }
+        }
+      }
+    },
+    "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Namen, Anzahl und Größen bleiben auf diesem Mac. Ab dem Einschalten wird erfasst. Beim Ausschalten werden die Summen gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les noms d’apps, les nombres et les tailles restent sur ce Mac. L’enregistrement commence à l’activation. La désactivation efface les totaux."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I nomi delle app, i conteggi e le dimensioni restano su questo Mac. La registrazione inizia quando la attivi. Disattivandola, i totali vengono cancellati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ名、回数、データ量はこのMacに保存されます。有効にすると記録が始まり、無効にすると集計が消去されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 名称、次数和体积只保存在这台 Mac 上。开启后开始记录，关闭会清空统计。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 名稱、次數與大小只儲存在這部 Mac 上。開啟後開始記錄，關閉會清除統計。"
           }
         }
       }
