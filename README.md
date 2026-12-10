@@ -1,15 +1,20 @@
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
-<p align="center"><strong>WhiskyMac</strong></p>
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="900"></p>
+<p align="center"><strong><big>WhiskyMac</big></strong></p>
+<p align="center"><a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" height="40" alt="Buy me a coffee"></a></p>
 <p align="center">WhiskyMac is a local-first clipboard manager for macOS 15 and later.<br>Search, filter, pin, split and reuse copied text, images, links, files and colors, with privacy controls built in.</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
+<p align="center"><sub>Independent project based on <a href="https://github.com/nathan-poncet/whisk">Whisk</a>.</sub></p>
 
-> [!NOTE]
-> WhiskyMac is an independent project based on [Whisk](https://github.com/nathan-poncet/whisk).
+## Releases and support
+
+Read the notes and find downloads for earlier versions on [GitHub Releases](https://github.com/LShayc1owN/WhiskyMac/releases). In the app, open the bundled legal notices from **Licenses and Notices…** in the WhiskyMac menu.
+
+<p align="center"><sub>Other ways to support the project</sub><br><a href="https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716">Patreon</a> · <a href="https://afdian.com/a/LShayc1owN">Afdian</a> · <a href="https://github.com/LShayc1owN/WhiskyMac-supporters">WhiskyMac supporters</a></p>
 
 ## Download and get started
 
-**[Download the latest stable release](https://github.com/LShayc1owN/WhiskyMac/releases/latest)**
+<p align="center"><a href="https://github.com/LShayc1owN/WhiskyMac/releases/latest"><strong>Download the latest stable release</strong></a></p>
 
 1. Under **Assets**, download the app ZIP or DMG. Unzip the ZIP or open the DMG, then drag `WhiskyMac.app` to Applications.
 2. Open WhiskyMac and follow the Welcome Guide. If clipboard access is required, right-click the WhiskyMac icon in the menu bar and choose **Allow Clipboard Access…**.
@@ -61,18 +66,6 @@ WhiskyMac is an independent modification of [Whisk v1.0.3](https://github.com/na
 The software is **GPL-3.0-or-later**, except for separately licensed third-party material. Keep the [license](LICENSE), [project notice](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md). Original Whisk portions are © 2026 Nathan Poncet and contributors; WhiskyMac additions are © 2026 LinShay (琳曦) to the extent of rights held.
 
 The [upstream App Store/TestFlight exception](LICENSE-EXCEPTION-APP-STORE.md) is retained verbatim. LinShay's [separate exception](LICENSE-EXCEPTION-WHISKYMAC.md) covers additions LinShay can license. Binary distribution requires the complete corresponding source for that version; distribution under these exceptions requires it to remain publicly available. Apple review, signing and third-party rights have separate requirements. The Neovim mark is CC BY 3.0; bundled Kenney UI Audio and Wyzowl SFX Kit sounds are CC0. See the [licensing review](docs/LICENSING.md) for details.
-
-## Releases and support
-
-Read the notes and find downloads for earlier versions on [GitHub Releases](https://github.com/LShayc1owN/WhiskyMac/releases). In the app, open the bundled legal notices from **Licenses and Notices…** in the WhiskyMac menu.
-
-If WhiskyMac helps you, you can support its independent development with a voluntary donation:
-
-<a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" alt="Buy me a coffee"></a>
-
-[Patreon](https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716) · [Afdian](https://afdian.com/a/LShayc1owN)
-
-[WhiskyMac supporters](https://github.com/LShayc1owN/WhiskyMac-supporters)
 
 ## More information
 

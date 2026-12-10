@@ -1,15 +1,20 @@
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
-<p align="center"><strong>WhiskyMac</strong></p>
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="900"></p>
+<p align="center"><strong><big>WhiskyMac</big></strong></p>
+<p align="center"><a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" height="40" alt="Buy me a coffee"></a></p>
 <p align="center">WhiskyMac est un gestionnaire de presse-papiers local-first pour macOS 15 et versions ultérieures.<br>Recherchez, filtrez, épinglez, découpez et réutilisez textes, images, liens, fichiers et couleurs copiés, avec protections de confidentialité intégrées.</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
+<p align="center"><sub>Projet indépendant basé sur <a href="https://github.com/nathan-poncet/whisk">Whisk</a>.</sub></p>
 
-> [!NOTE]
-> WhiskyMac est un projet indépendant dérivé de [Whisk](https://github.com/nathan-poncet/whisk).
+## Publications et soutien
+
+Retrouvez les notes et les téléchargements des versions précédentes sur [GitHub Releases](https://github.com/LShayc1owN/WhiskyMac/releases). Les documents juridiques fournis avec l’application s’ouvrent depuis **Licences et mentions légales…** dans le menu de WhiskyMac.
+
+<p align="center"><sub>Autres moyens de soutenir le projet</sub><br><a href="https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716">Patreon</a> · <a href="https://afdian.com/a/LShayc1owN">Afdian</a> · <a href="https://github.com/LShayc1owN/WhiskyMac-supporters">Personnes qui soutiennent WhiskyMac</a></p>
 
 ## Télécharger et démarrer
 
-**[Télécharger la dernière version stable](https://github.com/LShayc1owN/WhiskyMac/releases/latest)**
+<p align="center"><a href="https://github.com/LShayc1owN/WhiskyMac/releases/latest"><strong>Télécharger la dernière version stable</strong></a></p>
 
 1. Dans **Assets**, téléchargez le ZIP ou le DMG de l’application. Décompressez le ZIP ou ouvrez le DMG, puis glissez `WhiskyMac.app` dans le dossier Applications.
 2. Ouvrez WhiskyMac et suivez le guide de bienvenue. Si l’accès au presse-papiers est requis, faites un clic droit sur l’icône de WhiskyMac dans la barre des menus et choisissez **Autoriser l’accès au presse-papiers…**.
@@ -61,18 +66,6 @@ WhiskyMac est une modification indépendante de [Whisk v1.0.3](https://github.co
 Le logiciel est sous **GPL-3.0-or-later**, sauf les éléments tiers sous licence distincte. Conservez la [licence](LICENSE), la [notice du projet](NOTICE) et les [mentions des tiers](THIRD_PARTY_NOTICES.md). Parties de Whisk d'origine : © 2026 Nathan Poncet et contributeurs. Ajouts de WhiskyMac : © 2026 LinShay (琳曦), dans la limite des droits détenus.
 
 L'[autorisation App Store/TestFlight d'origine](LICENSE-EXCEPTION-APP-STORE.md) est conservée telle quelle. L'[autorisation distincte de LinShay](LICENSE-EXCEPTION-WHISKYMAC.md) ne couvre que les ajouts que LinShay est en droit de placer sous licence. La distribution de binaires exige le code source complet correspondant à la version distribuée ; sous ces exceptions, il doit rester publiquement accessible. L'examen par Apple, la signature et les droits des tiers restent des exigences distinctes. La marque Neovim est sous CC BY 3.0 ; les sons fournis de Kenney UI Audio et Wyzowl SFX Kit sont sous CC0. Détails dans la [vérification des licences](docs/LICENSING.md).
-
-## Publications et soutien
-
-Retrouvez les notes et les téléchargements des versions précédentes sur [GitHub Releases](https://github.com/LShayc1owN/WhiskyMac/releases). Les documents juridiques fournis avec l’application s’ouvrent depuis **Licences et mentions légales…** dans le menu de WhiskyMac.
-
-Si WhiskyMac vous est utile, vous pouvez soutenir son développement indépendant par un don volontaire :
-
-<a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" alt="Buy me a coffee"></a>
-
-[Patreon](https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716) · [Afdian](https://afdian.com/a/LShayc1owN)
-
-[Personnes qui soutiennent WhiskyMac](https://github.com/LShayc1owN/WhiskyMac-supporters)
 
 ## En savoir plus
 

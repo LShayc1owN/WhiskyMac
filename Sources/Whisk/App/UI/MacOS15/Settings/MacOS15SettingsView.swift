@@ -678,8 +678,15 @@ struct MacOS15SettingsView: View {
             default: EmptyView()
             }
         case .interactions:
-            interactionSection
-            pinnedItemsSection
+            switch selectedSectionID {
+            case .filters: filtersSection
+            case .normalInteractions:
+                quickCardActionsSection
+                normalInteractionSection
+            case .privacyInteractions: privacyInteractionSection
+            case .pinnedItems: pinnedItemsSection
+            default: EmptyView()
+            }
         case .history:
             recordingSettingsSection
             storageManagementSection
@@ -1047,7 +1054,7 @@ struct MacOS15SettingsView: View {
         }
     }
 
-    @ViewBuilder private var interactionSection: some View {
+    private var quickCardActionsSection: some View {
         Section {
             Toggle(localized("Show quick card actions"), isOn: $general.quickCardActions)
                 .macOS15SettingsSearchAnchor("quickCardActions")
@@ -1058,6 +1065,9 @@ struct MacOS15SettingsView: View {
         } footer: {
             Text(localized("Select or hover over a card to show Copy, Paste, and Actions on its right."))
         }
+    }
+
+    private var filtersSection: some View {
         Section {
             MacOS15SettingsPicker(localized("Filter trigger"), selection: $general.appFilterTrigger, display: \.label) {
                 ForEach(AppFilterTrigger.allCases) { trigger in Text(trigger.label).tag(trigger) }
@@ -1074,7 +1084,13 @@ struct MacOS15SettingsView: View {
                     ))
             }
         }
+    }
+
+    private var normalInteractionSection: some View {
         interactionModeSection(title: localized("Normal mode"), bindings: $general.interactions, privacyMode: false)
+    }
+
+    private var privacyInteractionSection: some View {
         interactionModeSection(
             title: localized("Privacy mode"), bindings: $general.privacyInteractions, privacyMode: true)
     }

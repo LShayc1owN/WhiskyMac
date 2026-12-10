@@ -1,15 +1,20 @@
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
-<p align="center"><strong>WhiskyMac</strong></p>
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="900"></p>
+<p align="center"><strong><big>WhiskyMac</big></strong></p>
+<p align="center"><a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" height="40" alt="请我喝杯咖啡 / Buy me a coffee"></a></p>
 <p align="center">WhiskyMac 是一款本地优先、适用于 macOS 15 及以上的剪贴板管理器。<br>可搜索、筛选、固定、拆分并复用复制过的文本、图片、链接、文件与颜色，内置隐私保护。</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
+<p align="center"><sub>WhiskyMac 是基于 <a href="https://github.com/nathan-poncet/whisk">Whisk</a> 开发的独立项目。</sub></p>
 
-> [!NOTE]
-> WhiskyMac 是基于 [Whisk](https://github.com/nathan-poncet/whisk) 开发的独立项目。
+## 发布与支持
+
+历次发行的说明和下载都可在 [GitHub Releases](https://github.com/LShayc1owN/WhiskyMac/releases) 查看。应用内的许可文件可从 WhiskyMac 菜单的「许可证与声明…」打开。
+
+<p align="center"><sub>其他支持方式</sub><br><a href="https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716">Patreon</a> · <a href="https://afdian.com/a/LShayc1owN">爱发电</a> · <a href="https://github.com/LShayc1owN/WhiskyMac-supporters">WhiskyMac 赞助者名单</a></p>
 
 ## 下载与入门
 
-**[下载最新稳定版](https://github.com/LShayc1owN/WhiskyMac/releases/latest)**
+<p align="center"><a href="https://github.com/LShayc1owN/WhiskyMac/releases/latest"><strong>下载最新稳定版</strong></a></p>
 
 1. 在发行页的 **Assets** 中下载应用 ZIP 或 DMG。解压 ZIP 或打开 DMG，再将 `WhiskyMac.app` 拖到「应用程序」文件夹。
 2. 打开 WhiskyMac，按欢迎指南操作。如果需要授予剪贴板权限，请右键点击 WhiskyMac 的菜单栏图标，选择「允许访问剪贴板…」。
@@ -61,18 +66,6 @@ WhiskyMac 基于 [Whisk v1.0.3](https://github.com/nathan-poncet/whisk/tree/1ebc
 软件采用 **GPL-3.0-or-later**，单独许可的第三方素材遵守各自条款。请保留[许可证](LICENSE)、[项目声明](NOTICE)和[第三方声明](THIRD_PARTY_NOTICES.md)。Whisk 原始部分 © 2026 Nathan Poncet 及贡献者；WhiskyMac 新增部分 © 2026 LinShay（琳曦），以其持有的权利为限。
 
 [上游 App Store/TestFlight 附加许可](LICENSE-EXCEPTION-APP-STORE.md)按原文保留；LinShay 的[独立附加许可](LICENSE-EXCEPTION-WHISKYMAC.md)仅覆盖其有权授权的新增部分。分发二进制时须提供与该版本对应的完整源码；依这些例外在 App Store/TestFlight 分发时，源码须持续公开可用。Apple 审核、签名及第三方素材权利另有要求。Neovim 标志采用 CC BY 3.0；随包 Kenney UI Audio 与 Wyzowl SFX Kit 音效采用 CC0。详见[许可核验说明](docs/LICENSING.md)。
-
-## 发布与支持
-
-历次发行的说明和下载都可在 [GitHub Releases](https://github.com/LShayc1owN/WhiskyMac/releases) 查看。应用内的许可文件可从 WhiskyMac 菜单的「许可证与声明…」打开。
-
-如果 WhiskyMac 对你有帮助，可以自愿赞助这个独立项目的开发：
-
-<a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" alt="请我喝杯咖啡 / Buy me a coffee"></a>
-
-[Patreon](https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716) · [爱发电](https://afdian.com/a/LShayc1owN)
-
-[WhiskyMac 赞助者名单](https://github.com/LShayc1owN/WhiskyMac-supporters)
 
 ## 更多资料
 

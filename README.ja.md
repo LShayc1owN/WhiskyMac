@@ -1,15 +1,20 @@
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="960"></p>
-<p align="center"><strong>WhiskyMac</strong></p>
+<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="900"></p>
+<p align="center"><strong><big>WhiskyMac</big></strong></p>
+<p align="center"><a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" height="40" alt="開発を支援する / Buy me a coffee"></a></p>
 <p align="center">WhiskyMac は macOS 15 以降向けのローカルファーストのクリップボードマネージャーです。<br>コピーしたテキスト、画像、リンク、ファイル、色を検索・絞り込み・ピン留め・分割して再利用でき、プライバシー保護も備えています。</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
+<p align="center"><sub>WhiskyMac は <a href="https://github.com/nathan-poncet/whisk">Whisk</a> を基にした独立プロジェクトです。</sub></p>
 
-> [!NOTE]
-> WhiskyMac は [Whisk](https://github.com/nathan-poncet/whisk) を基にした独立プロジェクトです。
+## リリースと支援
+
+過去のバージョンのリリースノートとダウンロードは [GitHub Releases](https://github.com/LShayc1owN/WhiskyMac/releases) にあります。同梱のライセンス文書は WhiskyMac のメニューから「ライセンスと通知…」を選ぶと開けます。
+
+<p align="center"><sub>その他の支援方法</sub><br><a href="https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716">Patreon</a> · <a href="https://afdian.com/a/LShayc1owN">Afdian</a> · <a href="https://github.com/LShayc1owN/WhiskyMac-supporters">WhiskyMac の支援者</a></p>
 
 ## ダウンロードと使い方
 
-**[最新の安定版をダウンロード](https://github.com/LShayc1owN/WhiskyMac/releases/latest)**
+<p align="center"><a href="https://github.com/LShayc1owN/WhiskyMac/releases/latest"><strong>最新の安定版をダウンロード</strong></a></p>
 
 1. リリースページの **Assets** からアプリの ZIP または DMG をダウンロードします。ZIP を展開するか DMG を開き、`WhiskyMac.app` を「アプリケーション」フォルダに移動します。
 2. WhiskyMac を開き、ウェルカムガイドに従います。クリップボードのアクセス許可が必要な場合は、メニューバーの WhiskyMac アイコンを右クリックし、「クリップボードへのアクセスを許可…」を選びます。
@@ -61,18 +66,6 @@ WhiskyMac は [Whisk v1.0.3](https://github.com/nathan-poncet/whisk/tree/1ebcee1
 ソフトウェアは、別ライセンスの第三者素材を除き **GPL-3.0-or-later** で提供されます。[LICENSE](LICENSE)、[プロジェクトの権利表示](NOTICE)、[第三者素材の権利表示](THIRD_PARTY_NOTICES.md)を保持してください。元の Whisk の部分は © 2026 Nathan Poncet 氏および貢献者、WhiskyMac の追加部分は権利を有する範囲で © 2026 LinShay（琳曦）です。
 
 [元の App Store／TestFlight 追加許可](LICENSE-EXCEPTION-APP-STORE.md)は原文のまま保持しています。LinShay の[別個の追加許可](LICENSE-EXCEPTION-WHISKYMAC.md)は、LinShay が許諾できる追加部分だけに適用されます。バイナリを配布する場合、その版に対応する完全なソースコードの提供が必要です。これらの追加許可に基づき App Store／TestFlight で配布する場合は、対応するソースコードを継続して公開する必要があります。Apple の審査、署名、第三者素材の権利には別途要件があります。Neovim のロゴは CC BY 3.0、同梱の Kenney UI Audio と Wyzowl SFX Kit のサウンドは CC0 です。詳しくは[ライセンスの確認資料](docs/LICENSING.md)をご覧ください。
-
-## リリースと支援
-
-過去のバージョンのリリースノートとダウンロードは [GitHub Releases](https://github.com/LShayc1owN/WhiskyMac/releases) にあります。同梱のライセンス文書は WhiskyMac のメニューから「ライセンスと通知…」を選ぶと開けます。
-
-WhiskyMac が役に立った場合は、任意の寄付で独立した開発を支援できます。
-
-<a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" alt="開発を支援する / Buy me a coffee"></a>
-
-[Patreon](https://www.patreon.com/LShayc1owN/posts/support-zhi-chi-176282716) · [Afdian](https://afdian.com/a/LShayc1owN)
-
-[WhiskyMac の支援者](https://github.com/LShayc1owN/WhiskyMac-supporters)
 
 ## 関連資料
 
