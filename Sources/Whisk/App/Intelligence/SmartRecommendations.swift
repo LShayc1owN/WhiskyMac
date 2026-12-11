@@ -292,8 +292,10 @@ final class SmartTemplateSuggestionStore: ObservableObject {
     func draft(for id: String) -> SmartTemplateDraft? { drafts[id] }
 
     func consumeDraft(for id: String) -> SmartTemplateDraft? {
-        let draft = drafts.removeValue(forKey: id)
+        guard let draft = drafts.removeValue(forKey: id) else { return nil }
         suggestions.removeAll { $0.id == id }
+        dismissedIDs.insert(id)
+        persistDismissed()
         persist()
         return draft
     }

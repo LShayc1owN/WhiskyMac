@@ -31,7 +31,7 @@ only against the provider boundary described here.
 | Panel sessions and gates | `Sources/Whisk/App/Panel/HistoryViewStateStore.swift` |
 | Card commands and capability gate | `Sources/Whisk/App/Panel/CardMenuCommand.swift` |
 | Export actions | `Sources/Whisk/App/Panel/PanelActions.swift` |
-| macOS 15 reference UI | `Sources/Whisk/App/UI/MacOS15/Clipboard/MacOS15RedactionView.swift`, `MacOS15ExternalAIView.swift`, `Settings/MacOS15IntelligenceSettingsView.swift` |
+| macOS 15 reference UI | `Sources/Whisk/App/UI/Clipboard/MacOS15/Dialogs/MacOS15RedactionView.swift`, `Sources/Whisk/App/UI/Clipboard/MacOS15/Dialogs/MacOS15ExternalAIView.swift`, `Sources/Whisk/App/UI/Settings/MacOS15/Pages/MacOS15IntelligenceSettingsView.swift` |
 
 The macOS 26 renderer should use the shared consent, provider, usage and
 transport instances. `SettingsUIContext.recommendationPreview` resolves short

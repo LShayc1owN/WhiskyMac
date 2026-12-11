@@ -25,6 +25,7 @@ final class HistoryViewStateStore: ObservableObject {
     /// Optional card actions stay hidden until the composition root confirms
     /// that the matching local or external service can fulfil them.
     @Published private(set) var cardMenuCapabilities = CardMenuCapabilities()
+    @Published var offersPanelSuggestions = false
     var hasAuxiliaryContent: Bool {
         revealedSecret != nil || redactionSession != nil || redactionFailure != nil
             || externalAIComposer != nil || externalAIComposerFailure != nil

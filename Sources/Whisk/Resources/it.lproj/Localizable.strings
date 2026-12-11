@@ -1028,6 +1028,8 @@
 	<string>Salva fornitore</string>
 	<key>Save results</key>
 	<string>Modalità di salvataggio</string>
+	<key>Save template</key>
+	<string>Salva modello</string>
 	<key>Save the selection as a file</key>
 	<string>Salva la selezione come file</string>
 	<key>Screen sharing</key>
@@ -1208,8 +1210,14 @@
 	<string>Le impronte con sale e i conteggi restano su questo Mac. Il riepilogo non conserva il testo originale degli appunti.</string>
 	<key>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</key>
 	<string>Le impronte con sale, i tipi di contenuto, i conteggi e le date delle operazioni di copia e incolla restano su questo Mac. Il riepilogo non conserva mai il testo originale degli appunti.</string>
+	<key>Suggested cards</key>
+	<string>Schede suggerite</string>
+	<key>Suggested pins</key>
+	<string>Elementi da fissare</string>
 	<key>Suggested template</key>
 	<string>Modello suggerito</string>
+	<key>Suggestions</key>
+	<string>Suggerimenti</string>
 	<key>Summarize</key>
 	<string>Riassumi</string>
 	<key>Summarize the following text faithfully and concisely.</key>

@@ -65,6 +65,8 @@ struct PanelActions {
     var preparePinned: (Bool) -> Void = { _ in }
     /// Adds an explicit, user-approved result as a new history card.
     var addResult: (Payload, SourceApp?, Data?) -> Bool = { _, _, _ in false }
+    var loadSuggestions: () -> [ClipboardPanelSuggestion] = { [] }
+    var applySuggestion: (ClipboardPanelSuggestion) -> Bool = { _ in false }
 }
 
 extension PanelActions {
@@ -122,7 +124,9 @@ extension PanelActions {
             preparePinned: { self.preparePinned($0) },
             addResult: { payload, source, rtf in
                 !isProtected() && self.addResult(payload, source, rtf)
-            }
+            },
+            loadSuggestions: { isProtected() ? [] : self.loadSuggestions() },
+            applySuggestion: { !isProtected() && self.applySuggestion($0) }
         )
     }
 }

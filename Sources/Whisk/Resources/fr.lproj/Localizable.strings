@@ -1028,6 +1028,8 @@
 	<string>Enregistrer le fournisseur</string>
 	<key>Save results</key>
 	<string>Mode d’enregistrement</string>
+	<key>Save template</key>
+	<string>Enregistrer le modèle</string>
 	<key>Save the selection as a file</key>
 	<string>Enregistrer la sélection dans un fichier</string>
 	<key>Screen sharing</key>
@@ -1208,8 +1210,14 @@
 	<string>Les empreintes salées et les compteurs sont conservés sur ce Mac. Le texte original du presse-papiers n’est pas enregistré dans ce résumé.</string>
 	<key>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</key>
 	<string>Les empreintes salées, les types de contenu, les nombres et les dates des copies et collages sont conservés sur ce Mac. Le texte original du presse-papiers n’est jamais enregistré dans ce résumé.</string>
+	<key>Suggested cards</key>
+	<string>Cartes suggérées</string>
+	<key>Suggested pins</key>
+	<string>Épinglage suggéré</string>
 	<key>Suggested template</key>
 	<string>Modèle suggéré</string>
+	<key>Suggestions</key>
+	<string>Suggestions</string>
 	<key>Summarize</key>
 	<string>Résumer</string>
 	<key>Summarize the following text faithfully and concisely.</key>

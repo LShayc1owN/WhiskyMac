@@ -16,7 +16,9 @@ final class DeveloperModeStore: ObservableObject {
     }
 
     func toggle() {
-        guard canChange else { return }
+        guard canChange else {
+            return
+        }
         showsTools.toggle()
         defaults.set(showsTools, forKey: Self.key)
     }

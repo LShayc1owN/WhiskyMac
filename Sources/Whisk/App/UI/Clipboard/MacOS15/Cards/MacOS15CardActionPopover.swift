@@ -10,9 +10,9 @@ import SwiftUI
 /// Keep the actual presented windows ordered, including when a preview is reused.
 extension View {
     func macOS15CardActionPopover<Content: View>(
-        isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content
+        isPresented: Binding<Bool>, tracksHover: Bool = false, @ViewBuilder content: @escaping () -> Content
     ) -> some View {
-        background(MacOS15CardActionPopover(isPresented: isPresented, content: content))
+        background(MacOS15CardActionPopover(isPresented: isPresented, tracksHover: tracksHover, content: content))
     }
 
     func macOS15CardActionPopover<Item: Identifiable, Content: View>(
@@ -29,6 +29,7 @@ extension View {
 /// SwiftUI owns the content; AppKit owns positioning, focus, and the presentation lifecycle.
 struct MacOS15CardActionPopover<Content: View>: NSViewRepresentable {
     @Binding var isPresented: Bool
+    var tracksHover = false
     @ViewBuilder var content: () -> Content
     @Environment(\.self) private var environment
     @SettingsAccessibility private var accessibility
@@ -45,6 +46,7 @@ struct MacOS15CardActionPopover<Content: View>: NSViewRepresentable {
         let coordinator = context.coordinator
         coordinator.anchor = anchor
         coordinator.binding = $isPresented
+        coordinator.tracksHover = tracksHover
         guard isPresented else {
             coordinator.content = nil
             coordinator.scheduleUpdate()
@@ -105,8 +107,11 @@ struct MacOS15CardActionPopover<Content: View>: NSViewRepresentable {
         private var localMonitor: Any?
         private var globalMonitor: Any?
         private var observers: [NSObjectProtocol] = []
+        private var hoverTask: Task<Void, Never>?
+        var tracksHover = false
 
         deinit {
+            hoverTask?.cancel()
             if let localMonitor { NSEvent.removeMonitor(localMonitor) }
             if let globalMonitor { NSEvent.removeMonitor(globalMonitor) }
             observers.forEach(NotificationCenter.default.removeObserver)
@@ -146,7 +151,11 @@ struct MacOS15CardActionPopover<Content: View>: NSViewRepresentable {
             hosting.view.layoutSubtreeIfNeeded()
             let size = hosting.view.fittingSize
             if size.width > 0, size.height > 0 { popover.contentSize = size }
-            guard !presenting else { ordering?.maintainOrder(); return }
+            guard !presenting else {
+                ordering?.maintainOrder()
+                updateHoverTracking()
+                return
+            }
             presenting = true
             restoreOwnerFocus = true
             ordering?.begin(id, owner: owner, keyboard: keyboard) { [weak self] in self?.close(restoreFocus: $0) }
@@ -154,6 +163,35 @@ struct MacOS15CardActionPopover<Content: View>: NSViewRepresentable {
             installMonitors(owner: owner)
             popover.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .maxY)
             if let window = hosting.view.window { ordering?.didShow(window, id: id) }
+            updateHoverTracking()
+        }
+
+        private func updateHoverTracking() {
+            guard tracksHover else {
+                hoverTask?.cancel()
+                hoverTask = nil
+                return
+            }
+            guard hoverTask == nil else { return }
+            var path = PopoverHoverPath(origin: NSEvent.mouseLocation)
+            hoverTask = Task { @MainActor [weak self] in
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .milliseconds(32))
+                    guard !Task.isCancelled, let self, let anchor = self.anchor,
+                        let owner = anchor.window, owner.isVisible
+                    else { return }
+                    guard let popoverWindow = self.hosting?.view.window else { continue }
+                    let trigger = owner.convertToScreen(anchor.convert(anchor.bounds, to: nil))
+                    guard
+                        path.keepsOpen(
+                            at: NSEvent.mouseLocation, trigger: trigger, popover: popoverWindow.frame,
+                            now: ContinuousClock.now)
+                    else {
+                        self.close()
+                        return
+                    }
+                }
+            }
         }
 
         func popoverDidShow(_ notification: Notification) {
@@ -180,6 +218,8 @@ struct MacOS15CardActionPopover<Content: View>: NSViewRepresentable {
         private func finishClose() {
             guard presenting else { return }
             presenting = false
+            hoverTask?.cancel()
+            hoverTask = nil
             let owner = ordering?.ownerWindow
             let ownsPresentation = ordering?.presentationID == id
             removeMonitors()

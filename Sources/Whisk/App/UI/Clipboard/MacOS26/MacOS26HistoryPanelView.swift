@@ -124,6 +124,9 @@ struct MacOS26HistoryPanelView: View {
         return VStack(alignment: .leading, spacing: MacOS26PanelLayout.contentSpacing) {
             MacOS26ClipboardSearchToolbarLayout(field: metrics) {
                 HStack(spacing: 10) {
+                    if store.offersPanelSuggestions, !store.isPinnedWorkspace {
+                        MacOS26ClipboardSuggestions(store: store, actions: actions)
+                    }
                     MacOS26ReturnToLatestButton { returnToLatestRevision += 1 }
                         .disabled(store.state.cards.isEmpty || store.editing != nil)
                     toolbar(prompt: prompt, fieldWidth: metrics.preferredWidth)

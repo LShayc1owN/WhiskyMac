@@ -1028,6 +1028,8 @@
 	<string>Anbieter speichern</string>
 	<key>Save results</key>
 	<string>Speicheroption</string>
+	<key>Save template</key>
+	<string>Vorlage speichern</string>
 	<key>Save the selection as a file</key>
 	<string>Auswahl als Datei sichern</string>
 	<key>Screen sharing</key>
@@ -1208,8 +1210,14 @@
 	<string>Gesalzene Hashwerte und Anzahlen werden auf diesem Mac gespeichert. Der ursprüngliche Zwischenablagetext wird in dieser Übersicht nicht gespeichert.</string>
 	<key>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</key>
 	<string>Gesalzene Hashwerte, Inhaltstypen sowie Anzahl und Datum der Kopier- und Einfügevorgänge werden auf diesem Mac gespeichert. Der ursprüngliche Zwischenablagetext wird nie in dieser Übersicht gespeichert.</string>
+	<key>Suggested cards</key>
+	<string>Vorgeschlagene Karten</string>
+	<key>Suggested pins</key>
+	<string>Vorschläge zum Anheften</string>
 	<key>Suggested template</key>
 	<string>Vorgeschlagene Vorlage</string>
+	<key>Suggestions</key>
+	<string>Vorschläge</string>
 	<key>Summarize</key>
 	<string>Zusammenfassen</string>
 	<key>Summarize the following text faithfully and concisely.</key>

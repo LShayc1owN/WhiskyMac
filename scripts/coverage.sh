@@ -49,8 +49,8 @@ awk '
   }
   /\.swift[[:space:]]/ {
     name = "Shared"
-    if ($0 ~ /App\/UI\/MacOS15\//) name = "macOS 15 UI"
-    if ($0 ~ /App\/UI\/MacOS26\//) name = "macOS 26 UI"
+    if ($0 ~ /App\/UI\/(Clipboard|Settings|Onboarding|Styling|StatusMenu|Factories)\/MacOS15\//) name = "macOS 15 UI"
+    if ($0 ~ /App\/UI\/(Clipboard|Settings|Onboarding|Styling|StatusMenu|Factories)\/MacOS26\//) name = "macOS 26 UI"
     lines[name] += $(NF-5)
     hit[name] += $(NF-5) - $(NF-4)
   }

@@ -1028,6 +1028,8 @@
 	<string>提供元を保存</string>
 	<key>Save results</key>
 	<string>保存方法</string>
+	<key>Save template</key>
+	<string>テンプレートを保存</string>
 	<key>Save the selection as a file</key>
 	<string>選択項目をファイルとして保存</string>
 	<key>Screen sharing</key>
@@ -1208,8 +1210,14 @@
 	<string>ソルト付きハッシュ値と回数はこの Mac に保存されます。この概要にクリップボードの元のテキストは保存されません。</string>
 	<key>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</key>
 	<string>ソルト付きハッシュ値、内容の種類、コピーとペーストの回数および日付はこの Mac に保存されます。この概要にクリップボードの元のテキストが保存されることはありません。</string>
+	<key>Suggested cards</key>
+	<string>おすすめのカード</string>
+	<key>Suggested pins</key>
+	<string>ピン留めのおすすめ</string>
 	<key>Suggested template</key>
 	<string>おすすめのテンプレート</string>
+	<key>Suggestions</key>
+	<string>おすすめ</string>
 	<key>Summarize</key>
 	<string>要約</string>
 	<key>Summarize the following text faithfully and concisely.</key>

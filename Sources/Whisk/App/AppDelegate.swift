@@ -17,7 +17,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let privacy: PrivacyController
     private let statistics: ClipboardStatisticsStore
     private var statisticsUI: AppWindowHandle?
-    private var statisticsWindow: NSWindow? { statisticsUI?.window }
+    private var statisticsWindow: NSWindow? {
+        statisticsUI?.window
+    }
     private let diagnostics: DiagnosticLogStore
     private let logger: ConsoleLogger
     private let defaults: UserDefaults
@@ -116,6 +118,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statistics.setProtected(privacy.isProtected)
         consent.changed = { [weak self] consent in
             self?.statistics.applyConsent(consent.localStatistics)
+            self?.stateStore?.offersPanelSuggestions = consent.localIntelligence
             if !consent.localUsage { self?.usage.revoke() }
             if !consent.localIntelligence {
                 self?.smartPins.clear()
@@ -161,6 +164,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         updateDockIcon()
         let opened = openStore()
         let stateStore = HistoryViewStateStore()
+        stateStore.offersPanelSuggestions = consent.localIntelligence
         stateStore.interfaceTypography = appearance.interfaceTypography
         stateStore.setPrivacyPermissions(
             allowSearch: privacy.allowSearchWhileProtected,
@@ -366,6 +370,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             stateStore.auxiliaryDidChange()
         }
         var guardedActions = actions
+        guardedActions.loadSuggestions = { [weak self, weak stateStore, weak clipboard] in
+            guard let self, let clipboard, let stateStore, stateStore.panelVisible,
+                stateStore.offersPanelSuggestions, let intelligence = self.intelligence
+            else { return [] }
+            self.refreshIntelligence()
+            return intelligence.panelSuggestions(in: clipboard.recommendationItems(visibleOnly: true))
+        }
+        guardedActions.applySuggestion = { [weak self, weak stateStore, weak clipboard] suggestion in
+            guard let clipboard, let stateStore, stateStore.panelVisible, stateStore.offersPanelSuggestions,
+                let intelligence = self?.intelligence
+            else { return false }
+            return intelligence.applyPanelSuggestion(suggestion, in: clipboard.recommendationItems(visibleOnly: true)) {
+                clipboard.togglePin($0.id)
+                return clipboard.item(for: $0.id)?.isPinned == true
+            }
+        }
         guardedActions.revealSecret = { [weak stateStore] in stateStore?.revealSecret($0) }
         guardedActions.redact = { [weak stateStore, weak clipboard] id in
             guard let stateStore, let clipboard, !stateStore.isProtected, stateStore.panelVisible,

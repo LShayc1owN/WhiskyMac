@@ -375,6 +375,37 @@ private final class RecordingProviderFactory {
         #expect(defaults.object(forKey: ClipboardUsageStore.storageKey) == nil)
     }
 
+    @Test func panel_suggestions_apply_only_to_current_visible_sources() throws {
+        let fixture = intelligenceFixture()
+        fixture.consent.setLocalIntelligence(true)
+        fixture.consent.setLocalUsage(true)
+        let pin = anItem(.text("Reuse this order tracking note"))
+        for _ in 0..<3 { fixture.usage.recordCapture(pin) }
+        let samples = [
+            anItem(.text("Hello Ada at 10")),
+            anItem(.text("Hello Grace at 11")),
+            anItem(.text("Hello Lin at 12")),
+        ]
+        let items = samples + [pin]
+        fixture.controller.refresh(items: items)
+        let suggestions = fixture.controller.panelSuggestions(in: items)
+        let template = try #require(suggestions.first { $0.kind == .template })
+        let pinSuggestion = try #require(suggestions.first { $0.kind == .pin })
+
+        #expect(fixture.controller.panelSuggestions(in: Array(samples.dropFirst())).isEmpty)
+        #expect(!fixture.controller.applyPanelSuggestion(template, in: Array(items.dropFirst())) { _ in true })
+        #expect(!fixture.controller.applyPanelSuggestion(pinSuggestion, in: samples) { _ in true })
+        #expect(!fixture.controller.applyPanelSuggestion(pinSuggestion, in: items) { _ in false })
+        #expect(fixture.controller.applyPanelSuggestion(template, in: items) { _ in false })
+        #expect(fixture.controller.templateCards.count == 1)
+        #expect(fixture.controller.applyPanelSuggestion(pinSuggestion, in: items) { $0.id == pin.id })
+
+        fixture.controller.refresh(items: items)
+        #expect(fixture.controller.panelSuggestions(in: items).isEmpty)
+        #expect(!fixture.controller.applyPanelSuggestion(template, in: items) { _ in true })
+        #expect(fixture.controller.templateCards.count == 1)
+    }
+
     @Test func withdrawing_capabilities_closes_sessions_and_notifies_once() throws {
         let item = anItem(.text("Draft source"))
         let provider = RecordingAIProvider()

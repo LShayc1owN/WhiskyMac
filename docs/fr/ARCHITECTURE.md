@@ -36,9 +36,13 @@ Sources/Whisk/
     ├── Presentation/       Fenêtre visible, guide et services d’aperçu communs
     ├── UI/
     │   ├── Contracts/      AppUIFactory · AppWindowHandle · PanelLayout
-    │   ├── Shared/         Ressources de symboles et données d’accessibilité
-    │   ├── MacOS15/        Settings · Clipboard · Preview · Onboarding · Styling
-    │   └── MacOS26/        Settings · Clipboard · Preview · Onboarding · Styling
+    │   ├── Factories/      Fabriques de fenêtres et de vues pour macOS 15 et macOS 26
+    │   ├── Clipboard/      Panneau d’historique · barre d’outils · cartes · épingles · aperçus · dialogues
+    │   ├── Settings/       Fenêtre et pages de réglages
+    │   ├── Onboarding/     Fenêtre et étapes du guide de démarrage
+    │   ├── StatusMenu/     Messages de la barre des menus
+    │   ├── Styling/        Styles de rendu communs à plusieurs fonctionnalités
+    │   └── Shared/         Utilitaires communs aux fonctionnalités et aux versions de macOS
     └── …                   AppDelegate · WhiskyMacMain
 ```
 
@@ -110,8 +114,12 @@ styles et ses règles de disposition. Les poignées de fenêtre conservent
 les barres d’outils et appliquent la taille avant l’affichage.
 
 Le clavier, le cycle de vie, les données, les actions, la protection et
-les services d’aperçu restent communs. Un seul target SwiftPM `Whisk` contient
-les deux arborescences. Le contrôle de dépendances de la CI appelle
+les services d’aperçu restent communs. Le target SwiftPM `Whisk` regroupe les
+sources de l’interface par fonctionnalité, chacune avec ses dossiers
+`MacOS15/` et `MacOS26/`. Par exemple, les vues d’aperçu du presse-papiers
+pour macOS 26 se trouvent dans `App/UI/Clipboard/MacOS26/Preview/`. Les
+utilitaires communs aux deux versions et propres à une fonctionnalité se
+trouvent dans son dossier `Shared/`. Le contrôle de dépendances de la CI appelle
 `scripts/check-ui-boundaries.py` pour vérifier l’isolation des sources et
 la sélection au démarrage. L’option `--self-test` vérifie les cas valides
 et invalides du script.

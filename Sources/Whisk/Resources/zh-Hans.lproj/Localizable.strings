@@ -1028,6 +1028,8 @@
 	<string>保存服务提供方</string>
 	<key>Save results</key>
 	<string>保存方式</string>
+	<key>Save template</key>
+	<string>保存模板</string>
 	<key>Save the selection as a file</key>
 	<string>将所选项目存储为文件</string>
 	<key>Screen sharing</key>
@@ -1208,8 +1210,14 @@
 	<string>在这台 Mac 上保存加盐哈希值和使用次数。摘要中不保存剪贴板原文。</string>
 	<key>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</key>
 	<string>在这台 Mac 上保存加盐哈希值、内容类型、拷贝和粘贴的次数与日期。摘要中不保存剪贴板原文。</string>
+	<key>Suggested cards</key>
+	<string>建议卡片</string>
+	<key>Suggested pins</key>
+	<string>建议置顶</string>
 	<key>Suggested template</key>
 	<string>推荐模板</string>
+	<key>Suggestions</key>
+	<string>建议</string>
 	<key>Summarize</key>
 	<string>总结</string>
 	<key>Summarize the following text faithfully and concisely.</key>

@@ -123,6 +123,9 @@ struct MacOS15HistoryPanelView: View {
         return VStack(alignment: .leading, spacing: MacOS15PanelLayout.contentSpacing) {
             MacOS15ClipboardSearchToolbarLayout(field: metrics) {
                 HStack(spacing: 10) {
+                    if store.offersPanelSuggestions, !store.isPinnedWorkspace {
+                        MacOS15ClipboardSuggestions(store: store, actions: actions)
+                    }
                     MacOS15ReturnToLatestButton { returnToLatestRevision += 1 }
                         .disabled(store.state.cards.isEmpty || store.editing != nil)
                     toolbar(prompt: prompt, fieldWidth: metrics.preferredWidth)

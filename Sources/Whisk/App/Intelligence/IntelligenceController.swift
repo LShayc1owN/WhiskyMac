@@ -187,10 +187,51 @@ final class IntelligenceController: ObservableObject {
         case .groups: texts = groupMembers(id, in: items).compactMap { $0.payload.transformableText }
         case .templates: texts = [templateStore.draft(for: id)?.body].compactMap { $0 }
         }
-        return texts.map { text in
-            let excerpt = text.prefix(120)
-            return String(excerpt) + (excerpt.endIndex == text.endIndex ? "" : "…")
+        return texts.map(excerpt)
+    }
+
+    func panelSuggestions(in items: [ClipboardItem]) -> [ClipboardPanelSuggestion] {
+        guard consent.localIntelligence, !privacy.isProtected else { return [] }
+        let visibleIDs = Set(items.map { $0.id.uuidString })
+        let cards = templates.lazy.compactMap { suggestion -> ClipboardPanelSuggestion? in
+            guard suggestion.memberIDs.allSatisfy(visibleIDs.contains),
+                let draft = self.templateStore.draft(for: suggestion.id)
+            else { return nil }
+            return ClipboardPanelSuggestion(
+                kind: .template, reference: suggestion.id, excerpt: self.excerpt(draft.body))
         }
+        let pinned = pins.lazy.compactMap { suggestion -> ClipboardPanelSuggestion? in
+            guard let text = self.pinSuggestion(suggestion.id, in: items)?.payload.transformableText else { return nil }
+            return ClipboardPanelSuggestion(kind: .pin, reference: suggestion.id, excerpt: self.excerpt(text))
+        }
+        return Array(cards.prefix(3)) + Array(pinned.prefix(3))
+    }
+
+    func applyPanelSuggestion(
+        _ suggestion: ClipboardPanelSuggestion, in items: [ClipboardItem], pin: (ClipboardItem) -> Bool
+    ) -> Bool {
+        guard consent.localIntelligence, !privacy.isProtected else { return false }
+        switch suggestion.kind {
+        case .pin:
+            return approvePinSuggestion(suggestion.reference, in: items, pin: pin)
+        case .template:
+            guard let proposal = templates.first(where: { $0.id == suggestion.reference }),
+                let draft = templateStore.draft(for: proposal.id),
+                excerpt(draft.body) == suggestion.excerpt
+            else { return false }
+            let members = Set(proposal.memberIDs)
+            let sources = items.filter { members.contains($0.id.uuidString) }
+            let candidates = SmartRecommendationEngine.candidates(from: sources, uses: { _ in 0 })
+            guard candidates.count == members.count,
+                SmartRecommendationEngine.templateDraft(from: candidates)?.body == draft.body
+            else { return false }
+            return saveTemplateSuggestion(proposal.id) != nil
+        }
+    }
+
+    private func excerpt(_ text: String) -> String {
+        let sample = text.prefix(120)
+        return String(sample) + (sample.endIndex == text.endIndex ? "" : "…")
     }
 
     func saveTemplateSuggestion(_ id: String) -> TemplateCard? {

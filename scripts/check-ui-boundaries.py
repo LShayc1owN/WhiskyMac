@@ -9,6 +9,8 @@ import unittest
 SELECTOR = Path("App/Composition/AppUISelector.swift")
 ENTRY_POINT = Path("App/WhiskyMacMain.swift")
 FACTORIES = {"MacOS15UIFactory", "MacOS26UIFactory"}
+UI_FEATURES = {"Clipboard", "Settings", "Onboarding", "Styling", "StatusMenu", "Factories"}
+UI_GENERATIONS = {"MacOS15": "15", "MacOS26": "26"}
 SHARED_VIEWS = {
     (Path("App/Panel/PanelController.swift"), "FloatingPanel"),
     (Path("App/Panel/PanelController.swift"), "SplitDialogPanel"),
@@ -41,13 +43,20 @@ VERSION_PROBE = re.compile(r"\b(?:operatingSystemVersion|isOperatingSystemAtLeas
 def check_file(path, source):
     code = NON_CODE.sub(lambda match: re.sub(r"[^\n]", " ", match[0]), source)
     parts = path.parts
-    target = parts[2][-2:] if parts[:2] == ("App", "UI") and len(parts) > 3 and parts[2] in {
-        "MacOS15", "MacOS26"
-    } else None
+    target = None
     problems = []
 
     def reject(offset, reason):
         problems.append(f"{path}:{code.count(chr(10), 0, offset) + 1}: {reason}")
+
+    if parts[:2] == ("App", "UI"):
+        for index, folder in enumerate(parts[2:-1]):
+            if folder not in UI_GENERATIONS:
+                continue
+            if index == 1 and parts[2] in UI_FEATURES:
+                target = UI_GENERATIONS[folder]
+            else:
+                reject(0, "place the generation folder directly inside its App/UI feature folder")
 
     for match in GENERATION.finditer(code):
         if path == SELECTOR and match[0] in FACTORIES:
@@ -86,15 +95,21 @@ def check_file(path, source):
 
 class BoundaryTests(unittest.TestCase):
     def test_generation_references(self):
-        legacy = Path("App/UI/MacOS15/Clipboard/History.swift")
-        modern = Path("App/UI/MacOS26/Clipboard/History.swift")
+        legacy = Path("App/UI/Clipboard/MacOS15/History.swift")
+        modern = Path("App/UI/Clipboard/MacOS26/Cards/History.swift")
         self.assertFalse(check_file(legacy, "struct MacOS15History: View { }"))
         self.assertFalse(check_file(modern, "@available(macOS 26, *) struct MacOS26History: View {}"))
         self.assertTrue(check_file(legacy, "let card = MacOS26History()"))
         self.assertTrue(check_file(legacy, "struct History: View {}"))
         self.assertTrue(check_file(modern, "let card = MacOS15History()"))
-        for folder in ("UI/Contracts", "UI/Shared", "Presentation", "Panel"):
+        for folder in ("UI/Contracts", "UI/Shared", "UI/Clipboard/Shared", "Presentation", "Panel"):
             self.assertTrue(check_file(Path(f"App/{folder}/State.swift"), "let view: MacOS15History"))
+
+    def test_generation_placement(self):
+        factory = Path("App/UI/Factories/MacOS26/MacOS26UIFactory.swift")
+        self.assertFalse(check_file(factory, "class MacOS26UIFactory: AppUIFactory {}"))
+        for folder in ("MacOS15/Clipboard", "Clipboard/Cards/MacOS15", "Shared/MacOS15", "Settings/MacOS15/MacOS26"):
+            self.assertTrue(check_file(Path(f"App/UI/{folder}/History.swift"), ""))
 
     def test_version_selection(self):
         path = Path("App/Panel/History.swift")

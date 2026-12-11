@@ -1028,6 +1028,8 @@
 	<string>Save provider</string>
 	<key>Save results</key>
 	<string>How to save</string>
+	<key>Save template</key>
+	<string>Save template</string>
 	<key>Save the selection as a file</key>
 	<string>Save the selection as a file</string>
 	<key>Screen sharing</key>
@@ -1208,8 +1210,14 @@
 	<string>Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary.</string>
 	<key>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</key>
 	<string>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</string>
+	<key>Suggested cards</key>
+	<string>Suggested cards</string>
+	<key>Suggested pins</key>
+	<string>Suggested pins</string>
 	<key>Suggested template</key>
 	<string>Suggested template</string>
+	<key>Suggestions</key>
+	<string>Suggestions</string>
 	<key>Summarize</key>
 	<string>Summarize</string>
 	<key>Summarize the following text faithfully and concisely.</key>

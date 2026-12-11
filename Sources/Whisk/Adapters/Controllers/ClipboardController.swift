@@ -498,7 +498,9 @@ final class ClipboardController<Board: Pasteboard, Time: Clock, Store: HistorySt
 
     /// Snapshot used by optional local intelligence. Heavy content stays
     /// lazy; callers never persist this list.
-    func recommendationItems() -> [ClipboardItem] { history.items }
+    func recommendationItems(visibleOnly: Bool = false) -> [ClipboardItem] {
+        visibleOnly ? history.items.filter(isVisibleInMainHistory) : history.items
+    }
 
     /// Adds a user-approved result at the top without capture deduplication.
     @discardableResult

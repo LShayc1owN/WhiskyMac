@@ -1028,6 +1028,8 @@
 	<string>儲存服務供應商</string>
 	<key>Save results</key>
 	<string>儲存方式</string>
+	<key>Save template</key>
+	<string>儲存範本</string>
 	<key>Save the selection as a file</key>
 	<string>將所選項目儲存為檔案</string>
 	<key>Screen sharing</key>
@@ -1208,8 +1210,14 @@
 	<string>在這部 Mac 儲存加鹽雜湊值和使用次數。摘要不會儲存剪貼簿原文。</string>
 	<key>Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary.</key>
 	<string>在這部 Mac 儲存加鹽雜湊值、內容類型、拷貝和貼上的次數與日期。摘要不會儲存剪貼簿原文。</string>
+	<key>Suggested cards</key>
+	<string>建議卡片</string>
+	<key>Suggested pins</key>
+	<string>建議置頂</string>
 	<key>Suggested template</key>
 	<string>建議的範本</string>
+	<key>Suggestions</key>
+	<string>建議</string>
 	<key>Summarize</key>
 	<string>摘要</string>
 	<key>Summarize the following text faithfully and concisely.</key>

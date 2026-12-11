@@ -352,6 +352,7 @@ import Testing
             #expect(String(prompt[highlighted.range].characters) == number)
         }
         let fixture = Fixture()
+        fixture.state.offersPanelSuggestions = true
         let host = NSHostingView(
             rootView: MacOS15HistoryPanelView(store: fixture.state, actions: fixture.actions).transaction {
                 $0.disablesAnimations = true
@@ -375,7 +376,7 @@ import Testing
                 $0.convert($0.bounds, to: host)
             }
             let buttons = surfaces.filter { abs($0.height - 36) < 0.5 }.sorted { $0.minX < $1.minX }
-            #expect(buttons.count == 3, "privacy=\(protected), surfaces=\(surfaces)")
+            #expect(buttons.count == (protected ? 3 : 4), "privacy=\(protected), surfaces=\(surfaces)")
             let lastButtons = Array(buttons.suffix(2))
             let hide = try #require(lastButtons.first)
             let byType = try #require(lastButtons.last)
@@ -386,6 +387,11 @@ import Testing
             let search = field.convert(field.bounds, to: host)
             let latest = try #require(buttons.first { abs($0.width - 36) < 0.5 })
             #expect(latest.maxX < search.minX)
+            if !protected {
+                let suggestions = try #require(
+                    buttons.first { abs($0.midY - latest.midY) < 1 && $0.maxX < latest.minX })
+                #expect(suggestions.minX >= host.bounds.minX)
+            }
             let promptWidth = ClipboardSearchPrompt(count: 2).width
             #expect(search.width > promptWidth, "\(language), privacy=\(protected), search=\(search.width)")
             if language == "fr", !protected {
