@@ -51,17 +51,11 @@ extension MacOS26SettingsView {
         case .sensitiveAccess:
             sensitiveAccessSection
         case .clipboardStatistics:
-            if let statistics {
-                MacOS26ClipboardStatisticsSettings(store: statistics, openStatistics: showStatistics)
-            }
+            if let statistics { statisticsSections(statistics) }
         case .privacyData:
             privacyDataSection
-            if let intelligence, !privacy.isProtected {
-                MacOS26IntelligenceSettingsView(
-                    controller: intelligence, consent: consent,
-                    recommendationPreview: recommendationPreview,
-                    approvePinSuggestion: approvePinSuggestion, exportText: exportText)
-            }
+        case .intelligence:
+            intelligenceSections
         case .secretRecognition:
             secretRecognitionSection
         case .network:
@@ -146,8 +140,19 @@ extension MacOS26SettingsView {
 
     private var menuAndDockSection: some View {
         Section {
-            Toggle(localized("Statistics click mode"), isOn: $appearance.statisticsStatusClick.enabled)
-                .macOS26SettingsSearchAnchor("statisticsStatusMode")
+            Toggle(isOn: $appearance.statisticsStatusClick.enabled) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(localized("Statistics click mode"))
+                    Text(
+                        localized(
+                            "Assign one click to the menu and the other to statistics or no action. This replaces the clipboard shortcut on the menu bar icon."
+                        )
+                    )
+                    .font(typography.font(.caption))
+                    .foregroundStyle(.secondary)
+                }
+            }
+            .macOS26SettingsSearchAnchor("statisticsStatusMode")
             if appearance.statisticsStatusClick.enabled {
                 MacOS26MenuRow(
                     localized("Click to open the menu"), selection: $appearance.statisticsStatusClick.menuButton,
@@ -843,91 +848,6 @@ extension MacOS26SettingsView {
                 .font(typography.font(.caption)).foregroundStyle(.secondary)
         } header: {
             Text(localized("Secret Recognition"))
-        }
-    }
-
-    private var privacyDataSection: some View {
-        Section {
-            Toggle(isOn: Binding(get: { consent.localStatistics }, set: consent.setLocalStatistics)) {
-                optionalDataLabel(
-                    localized("Record clipboard statistics"), symbol: "chart.bar.xaxis",
-                    detail: localized(
-                        "Counts and known sizes stay on this Mac. No clipboard text is stored in the totals."))
-            }
-            .macOS26SettingsSearchAnchor("privacyData")
-
-            Toggle(isOn: Binding(get: { consent.localUsage }, set: consent.setLocalUsage)) {
-                optionalDataLabel(
-                    localized("Record clipboard usage frequency"), symbol: "chart.line.uptrend.xyaxis",
-                    detail: localized(
-                        "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
-                    ))
-            }
-            .macOS26SettingsSearchAnchor("localUsageConsent")
-
-            Toggle(isOn: Binding(get: { consent.localIntelligence }, set: consent.setLocalIntelligence)) {
-                optionalDataLabel(
-                    localized("Local intelligent organization"), symbol: "rectangle.3.group",
-                    detail: localized(
-                        "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
-                    ))
-            }
-            .macOS26SettingsSearchAnchor("localIntelligenceConsent")
-
-            Toggle(isOn: Binding(get: { consent.externalAI }, set: consent.setExternalAI)) {
-                optionalDataLabel(
-                    localized("External AI processing"), symbol: "sparkles",
-                    detail: localized(
-                        "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
-                    ))
-            }
-            .macOS26SettingsSearchAnchor("externalAIConsent")
-
-            Button(localized("Delete optional data…"), systemImage: "trash", role: .destructive) {
-                confirmingOptionalDataDeletion = true
-            }
-            .macOS26SettingsAction()
-            .disabled(
-                !consent.localStatistics && !consent.localUsage && !consent.localIntelligence
-                    && !consent.externalAI
-            )
-            .confirmationDialog(
-                localized("Revoke optional data consent and delete its data?"),
-                isPresented: $confirmingOptionalDataDeletion
-            ) {
-                Button(localized("Revoke and delete"), role: .destructive) { consent.revokeAllOptionalData() }
-                Button(localized("Cancel"), role: .cancel) {}
-            } message: {
-                Text(
-                    localized(
-                        "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed."
-                    )
-                )
-            }
-        } header: {
-            Text(localized("Privacy and Data"))
-        } footer: {
-            Text(
-                localized(
-                    "Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste."
-                )
-            )
-        }
-    }
-
-    private func optionalDataLabel(_ title: String, symbol: String, detail: String) -> some View {
-        HStack(alignment: .top, spacing: typography.room(8)) {
-            Image(systemName: symbol)
-                .foregroundStyle(accent)
-                .frame(width: typography.room(22))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: typography.room(4)) {
-                Text(title)
-                Text(detail)
-                    .font(typography.font(.caption))
-                    .foregroundStyle(.secondary)
-            }
-            .fixedSize(horizontal: false, vertical: true)
         }
     }
 

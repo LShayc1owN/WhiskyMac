@@ -29,6 +29,11 @@ enum ClipboardStatisticsMetric: CaseIterable, Identifiable {
 
     func value(_ total: ClipboardAppTotal) -> UInt64 { self == .count ? total.count : total.bytes }
 
+    func amount(_ value: UInt64, incomplete: UInt64) -> String {
+        guard self == .size, incomplete > 0 else { return formatted(value) }
+        return value == 0 ? localized("Unknown size") : formatted(value) + "+"
+    }
+
     func formatted(_ amount: UInt64) -> String {
         switch self {
         case .count:
@@ -47,8 +52,15 @@ struct ClipboardStatisticsChart {
         let name: String
         let value: UInt64
         let incompleteCount: UInt64
+        let secondaryValue: UInt64
+
+        var bundleID: String? {
+            guard case .app(let bundleID) = id else { return nil }
+            return bundleID
+        }
     }
 
+    let metric: ClipboardStatisticsMetric
     let entries: [Entry]
     let tiles: [Entry]
     let total: UInt64
@@ -56,8 +68,11 @@ struct ClipboardStatisticsChart {
     private let denominator: Double
 
     init(totals: [String: ClipboardAppTotal], metric: ClipboardStatisticsMetric) {
+        self.metric = metric
         entries = totals.map { key, value in
-            Entry(id: .app(key), name: value.name, value: metric.value(value), incompleteCount: value.incompleteCount)
+            Entry(
+                id: .app(key), name: value.name, value: metric.value(value), incompleteCount: value.incompleteCount,
+                secondaryValue: metric == .count ? value.bytes : value.count)
         }.sorted { lhs, rhs in
             if lhs.value != rhs.value { return lhs.value > rhs.value }
             if lhs.name != rhs.name { return lhs.name < rhs.name }
@@ -75,7 +90,8 @@ struct ClipboardStatisticsChart {
                 Entry(
                     id: .other, name: localized("Other apps"),
                     value: remainder.reduce(0) { $0.addingClamped($1.value) },
-                    incompleteCount: remainder.reduce(0) { $0.addingClamped($1.incompleteCount) }))
+                    incompleteCount: remainder.reduce(0) { $0.addingClamped($1.incompleteCount) },
+                    secondaryValue: remainder.reduce(0) { $0.addingClamped($1.secondaryValue) }))
         }
         tiles = visible
     }
@@ -85,6 +101,26 @@ struct ClipboardStatisticsChart {
     func tileID(for entry: Entry) -> Entry.ID? {
         guard entry.value > 0 else { return nil }
         return tiles.contains { $0.id == entry.id } ? entry.id : .other
+    }
+
+    var formattedTotal: String { metric.amount(total, incomplete: incompleteCount) }
+
+    func details(_ entry: Entry) -> String {
+        let formatted = metric.amount(entry.value, incomplete: entry.incompleteCount)
+        guard total > 0, entry.value > 0 || entry.incompleteCount == 0 else { return formatted }
+        let percent = share(entry).formatted(
+            .percent.precision(.fractionLength(1)).locale(AppLocalization.interfaceLocale))
+        return formatted + " · " + percent
+    }
+
+    func secondaryDetails(_ entry: Entry) -> String {
+        let other: ClipboardStatisticsMetric = metric == .count ? .size : .count
+        return other.title + " · " + other.amount(entry.secondaryValue, incomplete: entry.incompleteCount)
+    }
+
+    func entry(for id: Entry.ID?) -> Entry? {
+        guard let id else { return nil }
+        return id == .other ? tiles.last(where: { $0.id == .other }) : entries.first { $0.id == id }
     }
 
     /// Split the longer axis into nearly balanced groups. Each cut is

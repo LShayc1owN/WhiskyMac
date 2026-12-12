@@ -40,7 +40,6 @@ struct MacOS26SettingsView: View {
     @State var resetCategories = Set(ShortcutResetCategory.allCases)
     @StateObject var resetUndo = ShortcutResetUndo()
     @State var confirmingClearHistory = false
-    @State var confirmingOptionalDataDeletion = false
     @State var cardSizeDraft = SizeSettingDraft()
     @State var tagSizeDraft = SizeSettingDraft()
     @State var systemColorScheme = AppearanceMode.systemColorScheme
@@ -446,19 +445,15 @@ struct MacOS26SettingsView: View {
 
     private var detailHeading: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(displayedPage == .about ? selectedSectionID.title.localized : displayedPage.title)
+            Text(selectedSectionID.detailTitle)
                 .font(typography.font(size: 24, weight: .semibold))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             if selectedSectionID != .aboutApp {
-                Text(
-                    selectedSectionID == .licenses
-                        ? localized("Read the licenses and notices included with WhiskyMac.")
-                        : displayedPage.summary
-                )
-                .font(typography.font(.callout))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+                Text(selectedSectionID.detailSummary)
+                    .font(typography.font(.callout))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

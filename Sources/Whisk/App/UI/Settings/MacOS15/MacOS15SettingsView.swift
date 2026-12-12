@@ -51,7 +51,6 @@ struct MacOS15SettingsView: View {
     @State private var sidebarDragStart: CGFloat?
     @State private var detectionCoverageExpanded = false
     @State private var temporarySessionsExpanded = false
-    @State private var confirmingOptionalDataDeletion = false
     @State var selectedPage = SettingsPage.general
     @SettingsAccessibility private var accessibility
     @Environment(\.colorScheme) private var scheme
@@ -65,7 +64,7 @@ struct MacOS15SettingsView: View {
     @Namespace private var sidebarIndicatorNamespace
     @Namespace private var topSectionIndicatorNamespace
 
-    private var accent: Color { .macOS15ReadableAccent(in: scheme, color: appearance.nsAccent) }
+    var accent: Color { .macOS15ReadableAccent(in: scheme, color: appearance.nsAccent) }
 
     private var visiblePages: [SettingsPage] {
         SettingsPage.visiblePages(showsDeveloperTools: developerMode.showsTools)
@@ -504,12 +503,12 @@ struct MacOS15SettingsView: View {
 
     private var pageHeading: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(contentTitle)
+            Text(selectedSectionID.detailTitle)
                 .font(typography.font(size: 24, weight: .semibold))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             if selectedSectionID != .aboutApp {
-                Text(contentSummary)
+                Text(selectedSectionID.detailSummary)
                     .font(typography.font(.callout))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -518,20 +517,6 @@ struct MacOS15SettingsView: View {
         .padding(.horizontal, 24)
         .padding(.top, 22)
         .padding(.bottom, 14)
-    }
-
-    private var contentTitle: String {
-        guard displayedPage == .about else { return displayedPage.title }
-        switch selectedSectionID {
-        case .aboutApp: return localized("About this App")
-        case .aboutDeveloper: return localized("About the developer")
-        default: return localized("Licenses and notices")
-        }
-    }
-
-    private var contentSummary: String {
-        selectedSectionID == .licenses
-            ? localized("Read the licenses and notices included with WhiskyMac.") : selectedPage.summary
     }
 
     private var pageTransition: AnyTransition {
@@ -697,18 +682,11 @@ struct MacOS15SettingsView: View {
             case .sensitiveAccess: sensitiveAccessSection
             case .secretRecognition: secretRecognitionSection
             case .clipboardStatistics:
-                if let statistics {
-                    MacOS15ClipboardStatisticsSettings(
-                        store: statistics, consent: consent, openStatistics: showStatistics)
-                }
+                if let statistics { statisticsSections(statistics) }
             case .privacyData:
                 privacyDataSection
-                if let intelligence, !privacy.isProtected {
-                    MacOS15IntelligenceSettingsView(
-                        controller: intelligence, consent: consent,
-                        recommendationPreview: recommendationPreview,
-                        approvePinSuggestion: approvePinSuggestion, exportText: exportText)
-                }
+            case .intelligence:
+                intelligenceSections
             case .network: networkSection
             default: EmptyView()
             }
@@ -1027,12 +1005,42 @@ struct MacOS15SettingsView: View {
                 ))
         }
         Section {
-            MacOS15SettingsPicker(
-                localized("Menu bar icon click"), selection: $appearance.statusClick, display: \.label
-            ) {
-                ForEach(StatusClickAction.allCases) { option in Text(option.label).tag(option) }
+            Toggle(isOn: $appearance.statisticsStatusClick.enabled) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(localized("Statistics click mode"))
+                    Text(
+                        localized(
+                            "Assign one click to the menu and the other to statistics or no action. This replaces the clipboard shortcut on the menu bar icon."
+                        )
+                    )
+                    .font(typography.font(.caption))
+                    .foregroundStyle(.secondary)
+                }
             }
-            .macOS15SettingsSearchAnchor("statusClick")
+            .macOS15SettingsSearchAnchor("statisticsStatusMode")
+            if appearance.statisticsStatusClick.enabled {
+                MacOS15SettingsPicker(
+                    localized("Click to open the menu"), selection: $appearance.statisticsStatusClick.menuButton,
+                    display: \.label
+                ) {
+                    ForEach(StatisticsStatusClick.MenuButton.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS15SettingsSearchAnchor("statisticsMenuButton")
+                MacOS15SettingsPicker(
+                    localized("Other mouse button"), selection: $appearance.statisticsStatusClick.otherButton,
+                    display: \.label
+                ) {
+                    ForEach(StatisticsStatusClick.OtherButton.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS15SettingsSearchAnchor("statisticsOtherButton")
+            } else {
+                MacOS15SettingsPicker(
+                    localized("Menu bar icon click"), selection: $appearance.statusClick, display: \.label
+                ) {
+                    ForEach(StatusClickAction.allCases) { option in Text(option.label).tag(option) }
+                }
+                .macOS15SettingsSearchAnchor("statusClick")
+            }
             MacOS15SettingsPicker(localized("Dock icon"), selection: $appearance.dockIcon, display: \.label) {
                 ForEach(DockIconMode.allCases) { option in Text(option.label).tag(option) }
             }
@@ -1042,7 +1050,7 @@ struct MacOS15SettingsView: View {
         } footer: {
             Text(
                 localized(
-                    "Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only."
+                    "Follow windows shows the Dock icon while an app window is open."
                 ))
         }
         Section {
@@ -1461,91 +1469,6 @@ struct MacOS15SettingsView: View {
                 .font(typography.font(.caption)).foregroundStyle(.secondary)
         } header: {
             Text(localized("Secret Recognition"))
-        }
-    }
-
-    private var privacyDataSection: some View {
-        Section {
-            Toggle(isOn: Binding(get: { consent.localStatistics }, set: consent.setLocalStatistics)) {
-                optionalDataLabel(
-                    localized("Record clipboard statistics"), symbol: "chart.bar.xaxis",
-                    detail: localized(
-                        "Counts and known sizes stay on this Mac. No clipboard text is stored in the totals."))
-            }
-            .macOS15SettingsSearchAnchor("privacyData")
-
-            Toggle(isOn: Binding(get: { consent.localUsage }, set: consent.setLocalUsage)) {
-                optionalDataLabel(
-                    localized("Record clipboard usage frequency"), symbol: "chart.line.uptrend.xyaxis",
-                    detail: localized(
-                        "Stores salted digests, content type, copy and paste counts and dates on this Mac. Original clipboard text is never stored in this summary."
-                    ))
-            }
-            .macOS15SettingsSearchAnchor("localUsageConsent")
-
-            Toggle(isOn: Binding(get: { consent.localIntelligence }, set: consent.setLocalIntelligence)) {
-                optionalDataLabel(
-                    localized("Local intelligent organization"), symbol: "rectangle.3.group",
-                    detail: localized(
-                        "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
-                    ))
-            }
-            .macOS15SettingsSearchAnchor("localIntelligenceConsent")
-
-            Toggle(isOn: Binding(get: { consent.externalAI }, set: consent.setExternalAI)) {
-                optionalDataLabel(
-                    localized("External AI processing"), symbol: "sparkles",
-                    detail: localized(
-                        "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
-                    ))
-            }
-            .macOS15SettingsSearchAnchor("externalAIConsent")
-
-            Button(localized("Delete optional data…"), systemImage: "trash", role: .destructive) {
-                confirmingOptionalDataDeletion = true
-            }
-            .macOS15SettingsAction()
-            .disabled(
-                !consent.localStatistics && !consent.localUsage && !consent.localIntelligence
-                    && !consent.externalAI
-            )
-            .confirmationDialog(
-                localized("Revoke optional data consent and delete its data?"),
-                isPresented: $confirmingOptionalDataDeletion
-            ) {
-                Button(localized("Revoke and delete"), role: .destructive) { consent.revokeAllOptionalData() }
-                Button(localized("Cancel"), role: .cancel) {}
-            } message: {
-                Text(
-                    localized(
-                        "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed."
-                    )
-                )
-            }
-        } header: {
-            Text(localized("Privacy and Data"))
-        } footer: {
-            Text(
-                localized(
-                    "Every optional use starts disabled. Turning one off deletes the data it created. Refusing these options does not limit clipboard history, search, pinning or paste."
-                )
-            )
-        }
-    }
-
-    private func optionalDataLabel(_ title: String, symbol: String, detail: String) -> some View {
-        HStack(alignment: .top, spacing: typography.room(8)) {
-            Image(systemName: symbol)
-                .foregroundStyle(accent)
-                .frame(width: typography.room(22))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: typography.room(4)) {
-                Text(title)
-                Text(detail)
-                    .font(typography.font(.caption))
-                    .foregroundStyle(.secondary)
-            }
-            .fixedSize(horizontal: false, vertical: true)
         }
     }
 

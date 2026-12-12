@@ -30,6 +30,8 @@
 	<string>Un po’ di ispirazione</string>
 	<key>A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically.</key>
 	<string>Il fornitore riceve il testo oscurato solo dopo che hai verificato il contenuto esatto da inviare e confermato l’invio. Nessun caricamento avviene automaticamente.</string>
+	<key>AI and organization</key>
+	<string>IA e organizzazione</string>
 	<key>AI assistance</key>
 	<string>Assistenza dell’IA</string>
 	<key>AI providers</key>
@@ -96,8 +98,6 @@
 	<string>Consenti la ricerca in modalità privacy</string>
 	<key>Allow type and tag filtering in Privacy Mode</key>
 	<string>Consenti filtri per tipo e tag in modalità privacy</string>
-	<key>Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically.</key>
-	<string>Il fornitore selezionato riceve il testo oscurato solo dopo che hai verificato il contenuto esatto da inviare e confermato l’invio. I contenuti degli appunti non vengono mai caricati automaticamente.</string>
 	<key>Always hide content</key>
 	<string>Nascondi sempre il contenuto</string>
 	<key>Always show</key>
@@ -110,8 +110,6 @@
 	<string>Stile dell’icona dell’app</string>
 	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</key>
 	<string>I nomi delle app, i conteggi e le dimensioni restano su questo Mac. La registrazione inizia quando la attivi. Disattivandola, i totali vengono cancellati.</string>
-	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals.</key>
-	<string>I nomi delle app, i conteggi e le dimensioni restano su questo Mac. La registrazione inizia quando attivi l’opzione. Disattivandola revochi il consenso e cancelli i totali.</string>
 	<key>Appearance</key>
 	<string>Aspetto</string>
 	<key>Appearance and card size</key>
@@ -126,6 +124,8 @@
 	<string>Applica un’icona e un colore abbinati. Puoi modificarli separatamente.</string>
 	<key>Apply interface font size to plain text</key>
 	<string>Applica la dimensione del testo dell’interfaccia al testo semplice</string>
+	<key>Assign one click to the menu and the other to statistics or no action. This replaces the clipboard shortcut on the menu bar icon.</key>
+	<string>Un pulsante apre il menu, l’altro mostra le statistiche o non fa nulla. L’icona nella barra dei menu non aprirà più gli appunti.</string>
 	<key>Automatic detection covers only supported Zoom and Teams screen sharing sessions.</key>
 	<string>Il rilevamento automatico copre solo le sessioni di condivisione schermo supportate di Zoom e Teams.</string>
 	<key>Automatic detection is limited. Turn on privacy protection before sharing sensitive content.</key>
@@ -154,6 +154,8 @@
 	<string>Fiori d’arancio e malto</string>
 	<key>Blue tag</key>
 	<string>Etichetta blu</string>
+	<key>By app</key>
+	<string>Per app</string>
 	<key>By line</key>
 	<string>Per riga</string>
 	<key>By paragraph</key>
@@ -210,6 +212,8 @@
 	<string>Cancella gli elementi non fissati</string>
 	<key>Clear all clipboard statistics?</key>
 	<string>Cancellare tutte le statistiche degli appunti?</string>
+	<key>Clear selection</key>
+	<string>Annulla selezione</string>
 	<key>Clear statistics</key>
 	<string>Cancella le statistiche</string>
 	<key>Clear the search</key>
@@ -254,6 +258,8 @@
 	<string>Etichette colorate</string>
 	<key>Comma (, / ，)</key>
 	<string>Virgola (, / ，)</string>
+	<key>Compare copies and content size by app. Clipboard text is excluded from these totals.</key>
+	<string>Confronta le copie e le dimensioni dei contenuti per app. Il testo degli appunti non viene salvato nelle statistiche.</string>
 	<key>Complete every variable before exporting.</key>
 	<string>Compila tutte le variabili prima di esportare.</string>
 	<key>Complete original</key>
@@ -340,6 +346,10 @@
 	<string>Elimina i dati delle funzioni facoltative…</string>
 	<key>Delete the selection</key>
 	<string>Elimina la selezione</string>
+	<key>Delete this provider and its saved credential?</key>
+	<string>Eliminare questo fornitore e la sua credenziale salvata?</string>
+	<key>Delete this template?</key>
+	<string>Eliminare questo modello?</string>
 	<key>Dependencies and credits</key>
 	<string>Dipendenze e riconoscimenti</string>
 	<key>Deselect all</key>
@@ -446,8 +456,6 @@
 	<string>Filtri</string>
 	<key>Find and reuse anything you copy.</key>
 	<string>Ritrova e riusa ciò che copi.</string>
-	<key>Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them.</key>
-	<string>Individua su questo Mac le schede da fissare o raggruppare. La cronologia cambia solo dopo la tua approvazione.</string>
 	<key>Finds pin, template and group suggestions locally. Nothing changes until you approve it.</key>
 	<string>Propone localmente schede da fissare, modelli e gruppi. Qualsiasi modifica richiede la tua approvazione.</string>
 	<key>Fine-tune what stays visible</key>
@@ -534,6 +542,8 @@
 	<string>Area visibile al passaggio del puntatore</string>
 	<key>Hover to filter</key>
 	<string>Filtra al passaggio del puntatore</string>
+	<key>Hover to inspect an app. Click to keep it selected.</key>
+	<string>Passa il puntatore su un’app per i dettagli. Fai clic per mantenerla selezionata.</string>
 	<key>How sensitive access works</key>
 	<string>Come vengono gestiti gli elementi sensibili</string>
 	<key>Human contributors</key>
@@ -594,6 +604,8 @@
 	<string>Avvia al login</string>
 	<key>Launch at login needs the installed WhiskyMac.app: %@</key>
 	<string>Installa WhiskyMac.app per avviarlo al login: %@</string>
+	<key>Leave blank to keep the saved credential.</key>
+	<string>Lascia vuoto per conservare la credenziale salvata.</string>
 	<key>Left click</key>
 	<string>Clic sinistro</string>
 	<key>Legal file is unavailable.</key>
@@ -728,6 +740,8 @@
 	<string>Disattivato</string>
 	<key>Older cards are temporarily hidden. New copies will appear here.</key>
 	<string>Le schede meno recenti sono temporaneamente nascoste. I nuovi elementi copiati appariranno qui.</string>
+	<key>On</key>
+	<string>Attivo</string>
 	<key>One or two characters — a two-character binding like gg runs on the double tap. Esc, Tab, / and 1–9 are fixed.</key>
 	<string>Usa uno o due caratteri. Per «gg» premi g due volte. Esc, Tab, / e 1–9 sono riservati.</string>
 	<key>Online content</key>
@@ -908,6 +922,8 @@
 	<string>Copie registrate</string>
 	<key>Recording settings</key>
 	<string>Registrazione della cronologia</string>
+	<key>Recording stays on. Clipboard history is kept.</key>
+	<string>La registrazione resta attiva. La cronologia degli appunti viene conservata.</string>
 	<key>Red tag</key>
 	<string>Etichetta rossa</string>
 	<key>Redacted result</key>
@@ -976,6 +992,8 @@
 	<string>Mostra nel Finder</string>
 	<key>Reveal the selected files in Finder</key>
 	<string>Mostra i file selezionati nel Finder</string>
+	<key>Review optional features or select one to change its settings.</key>
+	<string>Controlla le funzioni facoltative o selezionane una per modificarne le impostazioni.</string>
 	<key>Review permissions</key>
 	<string>Rivedi permessi</string>
 	<key>Review request</key>
@@ -998,8 +1016,6 @@
 	<string>Il testo formattato conserva le dimensioni originali.</string>
 	<key>Right click</key>
 	<string>Clic secondario</string>
-	<key>Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.</key>
-	<string>Un clic secondario apre il menu. «Quando ci sono finestre aperte» mostra l’icona nel Dock solo se è aperta la finestra delle impostazioni o di benvenuto.</string>
 	<key>Right-click the menu bar icon for settings and pinned items.</key>
 	<string>Fai clic destro sull’icona nella barra dei menu per aprire le impostazioni o gli elementi fissati.</string>
 	<key>Rollover tick</key>
@@ -1162,6 +1178,8 @@
 	<string>Gruppi suggeriti</string>
 	<key>Smart Pins</key>
 	<string>Schede da fissare</string>
+	<key>Smart Pins also need usage frequency.</key>
+	<string>I suggerimenti di fissaggio richiedono anche la frequenza d’uso.</string>
 	<key>Smart Templates</key>
 	<string>Modelli suggeriti</string>
 	<key>Soft button</key>
@@ -1200,8 +1218,6 @@
 	<string>Avvio e caricamento</string>
 	<key>Statistics click mode</key>
 	<string>Modalità clic per le statistiche</string>
-	<key>Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed.</key>
-	<string>Le statistiche, i riepiloghi d’uso, i suggerimenti locali, le configurazioni dei fornitori di IA e le credenziali di IA salvate vengono eliminati. La cronologia degli appunti viene conservata.</string>
 	<key>Step %lld of %lld: %@</key>
 	<string>Passaggio %lld di %lld: %@</string>
 	<key>Storage management</key>
@@ -1296,8 +1312,6 @@
 	<string>Impossibile applicare il suggerimento. Riprova.</string>
 	<key>The suggestion could not be saved. Try again.</key>
 	<string>Impossibile salvare il suggerimento. Riprova.</string>
-	<key>The summary contains counts and salted identifiers only. It never contains clipboard text.</key>
-	<string>Il riepilogo contiene solo i conteggi e gli identificatori con sale. Non contiene mai il testo degli appunti.</string>
 	<key>Theme color</key>
 	<string>Colore del tema</string>
 	<key>Theme preview</key>
@@ -1326,6 +1340,8 @@
 	<string>WhiskyMac si basa su Whisk. Questa nota indica gli autori originali, le modifiche di WhiskyMac e i materiali di terze parti inclusi.</string>
 	<key>This policy describes clipboard history, optional local processing, external AI and network use.</key>
 	<string>L’informativa descrive la cronologia degli appunti, l’elaborazione locale facoltativa, l’IA esterna e l’uso della rete.</string>
+	<key>This removes statistics, usage summaries, suggestions, templates, providers and API credentials. Clipboard history is kept.</key>
+	<string>Verranno eliminati statistiche, riepiloghi di utilizzo, suggerimenti, modelli, fornitori e credenziali API. La cronologia degli appunti verrà conservata.</string>
 	<key>This shortcut is unavailable or duplicated. Choose another combination.</key>
 	<string>Questa abbreviazione non è disponibile o è duplicata. Scegli un’altra combinazione.</string>
 	<key>This shortcut is used by another action</key>
@@ -1338,6 +1354,8 @@
 	<string>Aggiungi o rimuovi la selezione dalla sequenza di incolla</string>
 	<key>Tools for testing WhiskyMac.</key>
 	<string>Strumenti per testare WhiskyMac.</string>
+	<key>Top apps</key>
+	<string>Prime 4 app</string>
 	<key>Top tabs</key>
 	<string>Schede in alto</string>
 	<key>Tracked reusable items</key>
@@ -1354,28 +1372,30 @@
 	<string>Prova</string>
 	<key>Try it with your own clipboard</key>
 	<string>Prova con i tuoi appunti</string>
+	<key>Turn off and delete</key>
+	<string>Disattiva ed elimina</string>
 	<key>Turn off privacy protection</key>
 	<string>Disattiva la protezione della privacy</string>
 	<key>Turn on External AI processing before adding a provider.</key>
 	<string>Attiva l’elaborazione con IA esterna prima di aggiungere un fornitore.</string>
 	<key>Turn on External AI processing before testing a provider.</key>
 	<string>Attiva l’elaborazione con IA esterna prima di testare un fornitore.</string>
-	<key>Turn on External AI processing to configure a provider.</key>
-	<string>Attiva l’elaborazione con IA esterna per configurare un fornitore.</string>
 	<key>Turn on Privacy Mode before sharing. Revealed or pasted content can still appear on screen.</key>
 	<string>Attiva la modalità Privacy prima di condividere. I contenuti mostrati o incollati possono comunque apparire sullo schermo.</string>
-	<key>Turn on clipboard usage frequency to see this summary.</key>
-	<string>Attiva la registrazione della frequenza d’uso degli appunti per vedere il riepilogo.</string>
 	<key>Turn on local intelligent organization to expand templates.</key>
 	<string>Attiva l’organizzazione intelligente in locale per espandere i modelli.</string>
-	<key>Turn on local intelligent organization to manage templates.</key>
-	<string>Attiva l’organizzazione intelligente in locale per gestire i modelli.</string>
-	<key>Turn on local intelligent organization to see recommendations.</key>
-	<string>Attiva l’organizzazione intelligente in locale per vedere i suggerimenti.</string>
 	<key>Turn on privacy protection</key>
 	<string>Attiva la protezione della privacy</string>
 	<key>Turn on protection when screen sharing is detected</key>
 	<string>Attiva la protezione se viene rilevata la condivisione dello schermo</string>
+	<key>Turning this off clears all clipboard statistics.</key>
+	<string>La disattivazione cancella tutte le statistiche degli appunti.</string>
+	<key>Turning this off deletes all provider settings and saved API credentials.</key>
+	<string>La disattivazione elimina tutte le impostazioni dei fornitori e le credenziali API salvate.</string>
+	<key>Turning this off deletes local suggestions, saved templates and their usage counts.</key>
+	<string>La disattivazione elimina i suggerimenti locali, i modelli salvati e i relativi conteggi di utilizzo.</string>
+	<key>Turning this off deletes usage summaries and stops Smart Pins.</key>
+	<string>La disattivazione elimina i riepiloghi di utilizzo e interrompe i suggerimenti di fissaggio.</string>
 	<key>Two actions share the same shortcut.</key>
 	<string>Due azioni usano la stessa abbreviazione.</string>
 	<key>Type shortcut…</key>
@@ -1414,6 +1434,8 @@
 	<string>Maiuscolo</string>
 	<key>Usage summary</key>
 	<string>Riepilogo d’uso</string>
+	<key>Usage tracking, local organization and external AI are independent. Local features work without an AI provider.</key>
+	<string>Il monitoraggio, l’organizzazione locale e l’IA esterna sono indipendenti. Le funzioni locali non richiedono un fornitore di IA.</string>
 	<key>Use Card size to resize clipboard cards.</key>
 	<string>Usa «Dimensione delle schede» per ridimensionare le schede degli appunti.</string>
 	<key>Use a text card’s menu to edit or split its contents.</key>
@@ -1482,8 +1504,8 @@
 	<string>Puoi continuare e concedere le autorizzazioni in seguito.</string>
 	<key>You can paste directly into the active app.</key>
 	<string>Puoi incollare direttamente nell’app attiva.</string>
-	<key>You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data.</key>
-	<string>Puoi revocare ciascun consenso ed eliminare i dati corrispondenti in Impostazioni › Privacy › Privacy e dati.</string>
+	<key>You can revoke any choice and delete its data in Settings › Privacy.</key>
+	<string>Puoi revocare ciascun consenso ed eliminare i dati corrispondenti in Impostazioni › Privacy.</string>
 	<key>Your Beta is newer than the latest Release. Waiting for a newer Release.</key>
 	<string>La beta installata è più recente dell’ultima versione stabile. Potrai aggiornare quando uscirà una versione stabile più recente.</string>
 	<key>Your everyday snippet</key>

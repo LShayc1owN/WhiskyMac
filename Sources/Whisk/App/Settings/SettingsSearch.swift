@@ -59,6 +59,7 @@ struct SettingsSearchEntry: Identifiable {
         case .secretRecognition: ContentCategory.secret.symbolName
         case .clipboardStatistics: "chart.bar.xaxis"
         case .privacyData: "hand.raised.circle"
+        case .intelligence: "sparkles"
         case .network: "network"
         case .resetShortcuts: "arrow.counterclockwise"
         case .licenses: "doc.text"
@@ -245,23 +246,32 @@ struct SettingsSearchIndex {
             add("maskSecrets", .secretRecognition, settingsSearchText("Secret masking"))
             add("classifySecrets", .secretRecognition, settingsSearchText("Categorize secrets"))
         }
-        add("statisticsConsent", .clipboardStatistics, settingsSearchText("Record clipboard statistics"))
+        add(
+            "statisticsConsent", .clipboardStatistics, settingsSearchText("Record clipboard statistics"),
+            keywords: settingsSearchText("Show statistics"))
         add(
             "privacyData", .privacyData, settingsSearchText("Privacy and Data"),
             keywords: settingsSearchText("consent authorization data processing"))
-        add("localUsageConsent", .privacyData, settingsSearchText("Record clipboard usage frequency"))
-        add("localIntelligenceConsent", .privacyData, settingsSearchText("Local intelligent organization"))
-        add("externalAIConsent", .privacyData, settingsSearchText("External AI processing"))
+        add("deleteOptionalData", .privacyData, settingsSearchText("Delete optional data…"))
+        add("localUsageConsent", .intelligence, settingsSearchText("Record clipboard usage frequency"))
+        add("localIntelligenceConsent", .intelligence, settingsSearchText("Local intelligent organization"))
+        add("externalAIConsent", .intelligence, settingsSearchText("External AI processing"))
         if context.showsIntelligence {
-            add("usageSummary", .privacyData, settingsSearchText("Usage summary"))
+            add("usageSummary", .intelligence, settingsSearchText("Usage summary"))
             let recommendationAnchor = context.localIntelligenceEnabled ? nil : "localIntelligenceConsent"
-            add("smartPinSuggestions", .privacyData, settingsSearchText("Smart Pins"), anchor: recommendationAnchor)
-            add("smartGroupSuggestions", .privacyData, settingsSearchText("Smart Groups"), anchor: recommendationAnchor)
+            add("smartPinSuggestions", .intelligence, settingsSearchText("Smart Pins"), anchor: recommendationAnchor)
             add(
-                "smartTemplateSuggestions", .privacyData, settingsSearchText("Smart Templates"),
+                "smartGroupSuggestions", .intelligence, settingsSearchText("Smart Groups"), anchor: recommendationAnchor
+            )
+            add(
+                "smartTemplateSuggestions", .intelligence, settingsSearchText("Smart Templates"),
                 anchor: recommendationAnchor)
-            add("templateCards", .privacyData, settingsSearchText("Template cards"))
-            add("aiProviders", .privacyData, settingsSearchText("AI providers"))
+            add(
+                "templateCards", .intelligence, settingsSearchText("Template cards"),
+                keywords: settingsSearchText("Create template"), anchor: recommendationAnchor)
+            add(
+                "aiProviders", .intelligence, settingsSearchText("AI providers"),
+                keywords: settingsSearchText("Add provider"))
         }
         add("linkPreviews", .network, settingsSearchText("Fetch link previews"))
         for action in KeyAction.allCases {

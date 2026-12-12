@@ -118,11 +118,12 @@ struct SettingsSearchTests {
         #expect(
             SettingsPage.privacy.sections(isProtected: false) == [
                 .screenSharingProtection, .sensitiveAccess, .secretRecognition, .clipboardStatistics, .privacyData,
-                .network,
+                .intelligence, .network,
             ])
         #expect(
             SettingsPage.privacy.sections(isProtected: true) == [
-                .screenSharingProtection, .secretRecognition, .clipboardStatistics, .privacyData, .network,
+                .screenSharingProtection, .secretRecognition, .clipboardStatistics, .privacyData, .intelligence,
+                .network,
             ])
         for anchor in ["manualPrivacy", "privacySearch", "privacySources"] {
             #expect(
@@ -138,10 +139,12 @@ struct SettingsSearchTests {
         #expect(!enabled.contains { ["usageSummary", "smartPinSuggestions", "aiProviders"].contains($0.id) })
         context.showsIntelligence = true
         let intelligent = SettingsSearchIndex.entries(context: context)
-        #expect(intelligent.first { $0.id == "localUsageConsent" }?.destination.section == .privacyData)
+        #expect(intelligent.first { $0.id == "localUsageConsent" }?.destination.section == .intelligence)
+        #expect(intelligent.first { $0.id == "externalAIConsent" }?.destination.section == .intelligence)
+        #expect(intelligent.first { $0.id == "privacyData" }?.destination.section == .privacyData)
         #expect(
             intelligent.first { $0.id == "aiProviders" }?.destination
-                == SettingsDestination(section: .privacyData, anchor: "aiProviders"))
+                == SettingsDestination(section: .intelligence, anchor: "aiProviders"))
         #expect(
             intelligent.first { $0.id == "smartPinSuggestions" }?.destination.anchor == "localIntelligenceConsent")
         context.localIntelligenceEnabled = true

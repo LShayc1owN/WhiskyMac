@@ -30,6 +30,8 @@
 	<string>一点灵感</string>
 	<key>A provider receives redacted text only after you review the exact payload and confirm it. Nothing is uploaded automatically.</key>
 	<string>只有在你核对实际发送的内容并确认后，服务提供方才会收到脱敏文本。应用不会自动上传。</string>
+	<key>AI and organization</key>
+	<string>AI 与智能整理</string>
 	<key>AI assistance</key>
 	<string>AI 辅助翻译</string>
 	<key>AI providers</key>
@@ -96,8 +98,6 @@
 	<string>隐私模式下允许搜索</string>
 	<key>Allow type and tag filtering in Privacy Mode</key>
 	<string>隐私模式下允许类型与标签筛选</string>
-	<key>Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically.</key>
-	<string>只有在你核对实际发送的内容并确认后，所选服务提供方才会收到脱敏文本。剪贴板内容不会自动上传。</string>
 	<key>Always hide content</key>
 	<string>始终隐藏内容</string>
 	<key>Always show</key>
@@ -110,8 +110,6 @@
 	<string>App 图标样式</string>
 	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.</key>
 	<string>App 名称、次数和体积只保存在这台 Mac 上。开启后开始记录，关闭会清空统计。</string>
-	<key>App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals.</key>
-	<string>应用名称、次数和大小只保存在这台 Mac 上。开启后才会开始记录。关闭即撤回授权并清空统计。</string>
 	<key>Appearance</key>
 	<string>外观</string>
 	<key>Appearance and card size</key>
@@ -126,6 +124,8 @@
 	<string>一键应用配套的图标和强调色，两项也可分别调整。</string>
 	<key>Apply interface font size to plain text</key>
 	<string>将界面字号应用到纯文本</string>
+	<key>Assign one click to the menu and the other to statistics or no action. This replaces the clipboard shortcut on the menu bar icon.</key>
+	<string>一个鼠标按键打开菜单，另一个可打开统计或不执行操作。启用后，点按菜单栏图标将不再打开剪贴板。</string>
 	<key>Automatic detection covers only supported Zoom and Teams screen sharing sessions.</key>
 	<string>自动识别仅支持部分 Zoom 和 Teams 屏幕共享场景。</string>
 	<key>Automatic detection is limited. Turn on privacy protection before sharing sensitive content.</key>
@@ -154,6 +154,8 @@
 	<string>橙花麦芽</string>
 	<key>Blue tag</key>
 	<string>蓝色标签</string>
+	<key>By app</key>
+	<string>按应用统计</string>
 	<key>By line</key>
 	<string>按行</string>
 	<key>By paragraph</key>
@@ -210,6 +212,8 @@
 	<string>清除未置顶项目</string>
 	<key>Clear all clipboard statistics?</key>
 	<string>清空所有剪贴板统计？</string>
+	<key>Clear selection</key>
+	<string>取消选择</string>
 	<key>Clear statistics</key>
 	<string>清空统计</string>
 	<key>Clear the search</key>
@@ -254,6 +258,8 @@
 	<string>彩色标签</string>
 	<key>Comma (, / ，)</key>
 	<string>逗号（, / ，）</string>
+	<key>Compare copies and content size by app. Clipboard text is excluded from these totals.</key>
+	<string>按来源应用查看拷贝次数和内容体积。统计中不保存剪贴板原文。</string>
 	<key>Complete every variable before exporting.</key>
 	<string>请填写所有变量后再导出。</string>
 	<key>Complete original</key>
@@ -340,6 +346,10 @@
 	<string>删除可选功能数据…</string>
 	<key>Delete the selection</key>
 	<string>删除所选项目</string>
+	<key>Delete this provider and its saved credential?</key>
+	<string>删除此服务提供方及其已保存的凭据？</string>
+	<key>Delete this template?</key>
+	<string>删除此模板？</string>
 	<key>Dependencies and credits</key>
 	<string>依赖与致谢</string>
 	<key>Deselect all</key>
@@ -446,8 +456,6 @@
 	<string>筛选器</string>
 	<key>Find and reuse anything you copy.</key>
 	<string>随时找回并使用拷贝过的内容。</string>
-	<key>Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them.</key>
-	<string>在这台 Mac 上生成置顶与分组建议。建议只供参考，确认后才会修改历史记录。</string>
 	<key>Finds pin, template and group suggestions locally. Nothing changes until you approve it.</key>
 	<string>在本机生成置顶、模板和分组建议。确认后才会应用。</string>
 	<key>Fine-tune what stays visible</key>
@@ -534,6 +542,8 @@
 	<string>悬浮查看范围</string>
 	<key>Hover to filter</key>
 	<string>悬浮筛选</string>
+	<key>Hover to inspect an app. Click to keep it selected.</key>
+	<string>悬停查看应用详情，点按固定选择。</string>
 	<key>How sensitive access works</key>
 	<string>敏感访问如何处理拷贝</string>
 	<key>Human contributors</key>
@@ -594,6 +604,8 @@
 	<string>登录时启动</string>
 	<key>Launch at login needs the installed WhiskyMac.app: %@</key>
 	<string>登录时启动需要先安装 WhiskyMac.app：%@</string>
+	<key>Leave blank to keep the saved credential.</key>
+	<string>留空即可保留已保存的凭据。</string>
 	<key>Left click</key>
 	<string>左键单击</string>
 	<key>Legal file is unavailable.</key>
@@ -728,6 +740,8 @@
 	<string>未启用</string>
 	<key>Older cards are temporarily hidden. New copies will appear here.</key>
 	<string>旧卡片已暂时隐藏，新复制的内容会显示在这里。</string>
+	<key>On</key>
+	<string>已启用</string>
 	<key>One or two characters — a two-character binding like gg runs on the double tap. Esc, Tab, / and 1–9 are fixed.</key>
 	<string>可设置一个或两个字符。像 gg 这样的双字符绑定需连续按两次。Esc、Tab、/ 和 1–9 为固定按键。</string>
 	<key>Online content</key>
@@ -908,6 +922,8 @@
 	<string>记录次数</string>
 	<key>Recording settings</key>
 	<string>记录设置</string>
+	<key>Recording stays on. Clipboard history is kept.</key>
+	<string>清空后会继续统计，剪贴板历史会保留。</string>
 	<key>Red tag</key>
 	<string>红色标签</string>
 	<key>Redacted result</key>
@@ -976,6 +992,8 @@
 	<string>在访达中显示</string>
 	<key>Reveal the selected files in Finder</key>
 	<string>在访达中显示所选文件</string>
+	<key>Review optional features or select one to change its settings.</key>
+	<string>查看可选功能的启用状态，点按任一项即可调整设置。</string>
 	<key>Review permissions</key>
 	<string>检查权限</string>
 	<key>Review request</key>
@@ -998,8 +1016,6 @@
 	<string>富文本保留原来的字号。</string>
 	<key>Right click</key>
 	<string>右键点按</string>
-	<key>Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.</key>
-	<string>右键始终打开菜单。“跟随窗口”仅在设置、欢迎等普通窗口打开时显示程序坞图标。</string>
 	<key>Right-click the menu bar icon for settings and pinned items.</key>
 	<string>右键点击菜单栏图标，即可打开设置或固定项目。</string>
 	<key>Rollover tick</key>
@@ -1162,6 +1178,8 @@
 	<string>智能分组建议</string>
 	<key>Smart Pins</key>
 	<string>智能置顶建议</string>
+	<key>Smart Pins also need usage frequency.</key>
+	<string>智能置顶建议还需要记录使用频率。</string>
 	<key>Smart Templates</key>
 	<string>智能模板建议</string>
 	<key>Soft button</key>
@@ -1200,8 +1218,6 @@
 	<string>启动与加载</string>
 	<key>Statistics click mode</key>
 	<string>统计点击模式</string>
-	<key>Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed.</key>
-	<string>将删除统计、使用情况摘要、本机建议、AI 服务提供方配置和已保存的 AI 凭据。剪贴板历史会保留。</string>
 	<key>Step %lld of %lld: %@</key>
 	<string>第 %lld 步，共 %lld 步：%@</string>
 	<key>Storage management</key>
@@ -1296,8 +1312,6 @@
 	<string>无法应用建议，请重试。</string>
 	<key>The suggestion could not be saved. Try again.</key>
 	<string>无法保存建议，请重试。</string>
-	<key>The summary contains counts and salted identifiers only. It never contains clipboard text.</key>
-	<string>摘要只包含使用次数和加盐标识符，不含剪贴板文本。</string>
 	<key>Theme color</key>
 	<string>主题色</string>
 	<key>Theme preview</key>
@@ -1326,6 +1340,8 @@
 	<string>WhiskyMac 基于 Whisk。本声明列出原作者、WhiskyMac 的修改，以及随附的第三方素材。</string>
 	<key>This policy describes clipboard history, optional local processing, external AI and network use.</key>
 	<string>本政策说明剪贴板历史、可选的本机处理、外部 AI 和网络使用方式。</string>
+	<key>This removes statistics, usage summaries, suggestions, templates, providers and API credentials. Clipboard history is kept.</key>
+	<string>将删除统计、使用情况摘要、建议、模板、服务提供方配置和 API 凭据。剪贴板历史会保留。</string>
 	<key>This shortcut is unavailable or duplicated. Choose another combination.</key>
 	<string>这个快捷键不可用或存在重复，请换一个组合。</string>
 	<key>This shortcut is used by another action</key>
@@ -1338,6 +1354,8 @@
 	<string>将所选项目加入或移出粘贴队列</string>
 	<key>Tools for testing WhiskyMac.</key>
 	<string>用于测试 WhiskyMac 的调试工具。</string>
+	<key>Top apps</key>
+	<string>排名前四的应用</string>
 	<key>Top tabs</key>
 	<string>顶部标签栏</string>
 	<key>Tracked reusable items</key>
@@ -1354,28 +1372,30 @@
 	<string>上手练习</string>
 	<key>Try it with your own clipboard</key>
 	<string>用自己的剪贴板试一试</string>
+	<key>Turn off and delete</key>
+	<string>关闭并删除</string>
 	<key>Turn off privacy protection</key>
 	<string>关闭隐私保护</string>
 	<key>Turn on External AI processing before adding a provider.</key>
 	<string>添加服务提供方前，请先开启「使用外部 AI 处理」。</string>
 	<key>Turn on External AI processing before testing a provider.</key>
 	<string>测试服务提供方前，请先开启「使用外部 AI 处理」。</string>
-	<key>Turn on External AI processing to configure a provider.</key>
-	<string>开启「使用外部 AI 处理」后即可配置服务提供方。</string>
 	<key>Turn on Privacy Mode before sharing. Revealed or pasted content can still appear on screen.</key>
 	<string>共享前打开隐私模式。主动显示或粘贴的内容仍可能出现在屏幕上。</string>
-	<key>Turn on clipboard usage frequency to see this summary.</key>
-	<string>开启「记录剪贴板使用频率」后即可查看摘要。</string>
 	<key>Turn on local intelligent organization to expand templates.</key>
 	<string>开启「本机智能整理」后即可展开模板。</string>
-	<key>Turn on local intelligent organization to manage templates.</key>
-	<string>开启「本机智能整理」后即可管理模板。</string>
-	<key>Turn on local intelligent organization to see recommendations.</key>
-	<string>开启「本机智能整理」后即可查看建议。</string>
 	<key>Turn on privacy protection</key>
 	<string>开启隐私保护</string>
 	<key>Turn on protection when screen sharing is detected</key>
 	<string>自动识别环境开启保护</string>
+	<key>Turning this off clears all clipboard statistics.</key>
+	<string>关闭后会清空所有剪贴板统计。</string>
+	<key>Turning this off deletes all provider settings and saved API credentials.</key>
+	<string>关闭后会删除所有服务提供方配置和已保存的 API 凭据。</string>
+	<key>Turning this off deletes local suggestions, saved templates and their usage counts.</key>
+	<string>关闭后会删除本机建议、已保存的模板及其使用次数。</string>
+	<key>Turning this off deletes usage summaries and stops Smart Pins.</key>
+	<string>关闭后会删除使用情况摘要，并停止生成智能置顶建议。</string>
 	<key>Two actions share the same shortcut.</key>
 	<string>两个操作使用了相同的快捷键。</string>
 	<key>Type shortcut…</key>
@@ -1414,6 +1434,8 @@
 	<string>大写</string>
 	<key>Usage summary</key>
 	<string>使用情况摘要</string>
+	<key>Usage tracking, local organization and external AI are independent. Local features work without an AI provider.</key>
+	<string>使用频率、本机整理和外部 AI 可分别开启。本机功能无需配置 AI 服务。</string>
 	<key>Use Card size to resize clipboard cards.</key>
 	<string>剪贴板卡片的大小可在「卡片大小」中调整。</string>
 	<key>Use a text card’s menu to edit or split its contents.</key>
@@ -1482,8 +1504,8 @@
 	<string>可以先继续，稍后再授权。</string>
 	<key>You can paste directly into the active app.</key>
 	<string>可以直接粘贴到当前应用。</string>
-	<key>You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data.</key>
-	<string>在「设置 › 隐私 › 隐私与数据」中可以撤回授权并删除对应数据。</string>
+	<key>You can revoke any choice and delete its data in Settings › Privacy.</key>
+	<string>在「设置 › 隐私」中可以撤回授权并删除对应数据。</string>
 	<key>Your Beta is newer than the latest Release. Waiting for a newer Release.</key>
 	<string>当前 Beta 比最新的 Release 更新，等下一次正式发布后再升级。</string>
 	<key>Your everyday snippet</key>

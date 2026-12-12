@@ -666,7 +666,7 @@ struct MacOS26OnboardingView: View {
             }
             Text(
                 localized(
-                    "You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data."
+                    "You can revoke any choice and delete its data in Settings › Privacy."
                 )
             )
             .font(typography.font(.caption))

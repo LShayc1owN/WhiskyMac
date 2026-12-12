@@ -63,6 +63,34 @@ import Testing
         try await checkHidingOptions(useNativeOptions: false)
     }
 
+    @Test func interactive_hover_surface_accepts_input_without_becoming_key() async throws {
+        _ = NSApplication.shared
+        let owner = NSWindow(
+            contentRect: NSRect(x: -10000, y: 0, width: 120, height: 36),
+            styleMask: .borderless, backing: .buffered, defer: false)
+        owner.isReleasedWhenClosed = false
+        let ordering = CardPopoverCoordinator()
+        var dismissed = false
+        let surface = MacOS15HistoryHoverPanel(presented: true, onDismiss: { dismissed = true }) {
+            Button("Apply sample") {}.padding(12).macOS15HistoryHoverSurface()
+        }
+        .environment(\.cardPopoverCoordinator, ordering)
+        owner.contentView = NSHostingView(rootView: surface)
+        owner.orderFront(nil)
+        defer { owner.contentView = nil; owner.close() }
+        let keyWindow = NSApp.keyWindow
+        try await Task.sleep(for: .milliseconds(200))
+
+        let panel = try #require(ordering.menuWindow)
+        #expect(panel.parent === owner && panel.isVisible && !panel.ignoresMouseEvents)
+        #expect(!panel.canBecomeKey && !panel.canBecomeMain)
+        #expect(NSApp.keyWindow === keyWindow)
+        let content = try #require(panel.contentView)
+        #expect(content.acceptsFirstMouse(for: nil))
+        #expect(ordering.handleKey(try #require(aKeyEvent(kVK_Escape))))
+        #expect(dismissed && !panel.isVisible && panel.parent == nil)
+    }
+
     @Test(.enabled(if: ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26))
     func macos26_type_list_time_picker_and_hover_text_fit_in_all_supported_languages() async throws {
         try await checkHidingOptions(useNativeOptions: true)

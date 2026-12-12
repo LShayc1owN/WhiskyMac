@@ -31213,53 +31213,6 @@
         }
       }
     },
-    "Right-click always opens the menu. Follow windows shows the Dock icon for Settings and welcome windows only.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein Rechtsklick öffnet das Menü. „Bei geöffneten Fenstern“ zeigt das Dock-Symbol nur an, solange die Einstellungen oder das Willkommensfenster geöffnet sind."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right-click to open the menu. “When windows are open” shows the Dock icon only while a Settings or welcome window is open."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faites un clic droit pour afficher le menu. Avec « Si une fenêtre est ouverte », l’icône du Dock s’affiche uniquement quand les réglages ou le guide de bienvenue sont ouverts."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un clic secondario apre il menu. «Quando ci sono finestre aperte» mostra l’icona nel Dock solo se è aperta la finestra delle impostazioni o di benvenuto."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "右クリックでメニューが開きます。「ウインドウを開いているとき」を選ぶと、設定画面かウェルカムガイドを開いている間だけDockアイコンが表示されます。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "右键始终打开菜单。“跟随窗口”仅在设置、欢迎等普通窗口打开时显示程序坞图标。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按右鍵一定會開啟選單。「跟隨視窗」只在設定或歡迎視窗開啟時顯示 Dock 圖示。"
-          }
-        }
-      }
-    },
     "%lld related cards": {
       "extractionState": "manual",
       "localizations": {
@@ -31759,6 +31712,53 @@
         }
       }
     },
+    "AI and organization": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI and organization"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI und Organisation"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IA et organisation"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IA e organizzazione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIと整理"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 与智能整理"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 與智慧整理"
+          }
+        }
+      }
+    },
     "AI providers": {
       "extractionState": "manual",
       "localizations": {
@@ -32041,53 +32041,6 @@
         }
       }
     },
-    "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allows a selected provider to receive redacted text only after you review the exact payload and confirm it. Clipboard content is never uploaded automatically."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le fournisseur choisi ne reçoit le texte expurgé qu’après vérification et confirmation du contenu exact à envoyer. Le contenu du presse-papiers n’est jamais envoyé automatiquement."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der gewählte Anbieter erhält den bereinigten Text erst, nachdem du den genauen Inhalt geprüft und den Versand bestätigt hast. Zwischenablageinhalte werden nie automatisch hochgeladen."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il fornitore selezionato riceve il testo oscurato solo dopo che hai verificato il contenuto esatto da inviare e confermato l’invio. I contenuti degli appunti non vengono mai caricati automaticamente."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只有在你核对实际发送的内容并确认后，所选服务提供方才会收到脱敏文本。剪贴板内容不会自动上传。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你檢查實際傳送的內容並確認後，選取的服務供應商才會收到去識別化文字。剪貼簿內容不會自動上傳。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "実際に送信する内容を確認して承認すると、機密情報を伏せたテキストが選択した提供元に送られます。クリップボードの内容が自動でアップロードされることはありません。"
-          }
-        }
-      }
-    },
     "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off clears the totals.": {
       "extractionState": "manual",
       "localizations": {
@@ -32131,53 +32084,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "App 名稱、次數與大小只儲存在這部 Mac 上。開啟後開始記錄，關閉會清除統計。"
-          }
-        }
-      }
-    },
-    "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App names, counts and sizes stay on this Mac. Recording starts when you turn it on. Turning it off revokes this consent and clears the totals."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les noms d’apps, les compteurs et les tailles restent sur ce Mac. L’enregistrement commence à l’activation. Si vous désactivez l’option, vous retirez votre consentement et les totaux sont effacés."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App-Namen, Anzahlen und Größen bleiben auf diesem Mac. Die Aufzeichnung beginnt beim Einschalten. Beim Ausschalten widerrufst du deine Einwilligung und die Summen werden gelöscht."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I nomi delle app, i conteggi e le dimensioni restano su questo Mac. La registrazione inizia quando attivi l’opzione. Disattivandola revochi il consenso e cancelli i totali."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "应用名称、次数和大小只保存在这台 Mac 上。开启后才会开始记录。关闭即撤回授权并清空统计。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App 名稱、次數和大小只會儲存在這部 Mac。開啟後才會開始記錄。關閉即撤回同意並清除統計。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アプリ名、回数、サイズはこの Mac に保存されます。オンにすると記録を開始し、オフにすると同意が取り消され、集計データが消去されます。"
           }
         }
       }
@@ -33071,53 +32977,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "次のテキストから、具体的に対応すべき項目を抽出してください。"
-          }
-        }
-      }
-    },
-    "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Finds pin and group suggestions on this Mac. Suggestions are recommendations only and never change history until you approve them."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Repère sur ce Mac les cartes à épingler ou à regrouper. L’historique ne change qu’après votre approbation."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ermittelt auf diesem Mac Vorschläge zum Anheften und Gruppieren. Der Verlauf ändert sich erst nach deiner Zustimmung."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Individua su questo Mac le schede da fissare o raggruppare. La cronologia cambia solo dopo la tua approvazione."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在这台 Mac 上生成置顶与分组建议。建议只供参考，确认后才会修改历史记录。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在這部 Mac 上產生置頂與群組建議。建議僅供參考，確認後才會變更記錄。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この Mac 上で、ピン留めやグループ化に適したカードを提案します。承認するまで履歴は変更されません。"
           }
         }
       }
@@ -35096,53 +34955,6 @@
         }
       }
     },
-    "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistics, usage summaries, local suggestions, AI providers and saved AI credentials are removed. Clipboard history is not changed."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les statistiques, les résumés d’utilisation, les suggestions locales, les configurations des fournisseurs d’IA et leurs identifiants enregistrés sont supprimés. L’historique du presse-papiers est conservé."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistiken, Nutzungsübersichten, lokale Vorschläge, KI-Anbieter und gespeicherte KI-Zugangsdaten werden gelöscht. Der Zwischenablageverlauf bleibt erhalten."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le statistiche, i riepiloghi d’uso, i suggerimenti locali, le configurazioni dei fornitori di IA e le credenziali di IA salvate vengono eliminati. La cronologia degli appunti viene conservata."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "将删除统计、使用情况摘要、本机建议、AI 服务提供方配置和已保存的 AI 凭据。剪贴板历史会保留。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "將刪除統計、使用情況摘要、本機建議、AI 服務供應商設定和已儲存的 AI 憑證。剪貼簿記錄會保留。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "統計、使用状況の概要、この Mac で作成した提案、AI 提供元の設定、保存済みの AI 認証情報が削除されます。クリップボード履歴は保持されます。"
-          }
-        }
-      }
-    },
     "Stores salted digests and counts on this Mac. Original clipboard text is not stored in this summary.": {
       "extractionState": "manual",
       "localizations": {
@@ -36130,53 +35942,6 @@
         }
       }
     },
-    "The summary contains counts and salted identifiers only. It never contains clipboard text.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The summary contains counts and salted identifiers only. It never contains clipboard text."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le résumé contient uniquement les compteurs et les identifiants salés. Il ne contient aucun texte du presse-papiers."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Übersicht enthält nur Anzahlen und gesalzene Kennungen. Sie enthält keinen Zwischenablagetext."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il riepilogo contiene solo i conteggi e gli identificatori con sale. Non contiene mai il testo degli appunti."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "摘要只包含使用次数和加盐标识符，不含剪贴板文本。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "摘要只包含使用次數和加鹽識別碼，不含剪貼簿文字。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この概要には、回数とソルト付き識別子だけが含まれます。クリップボードのテキストは含まれません。"
-          }
-        }
-      }
-    },
     "These optional features start off. Clipboard history, search, pinning and paste work without them.": {
       "extractionState": "manual",
       "localizations": {
@@ -36647,100 +36412,6 @@
         }
       }
     },
-    "Turn on External AI processing to configure a provider.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn on External AI processing to configure a provider."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activez le traitement par une IA externe pour configurer un fournisseur."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktiviere die Verarbeitung durch externe KI, um einen Anbieter einzurichten."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attiva l’elaborazione con IA esterna per configurare un fornitore."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启「使用外部 AI 处理」后即可配置服务提供方。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟「使用外部 AI 處理」後即可設定服務供應商。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "提供元を設定するには「外部 AI による処理」をオンにしてください。"
-          }
-        }
-      }
-    },
-    "Turn on clipboard usage frequency to see this summary.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn on clipboard usage frequency to see this summary."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activez le suivi de la fréquence d’utilisation du presse-papiers pour voir ce résumé."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktiviere die Erfassung der Nutzungshäufigkeit der Zwischenablage, um diese Übersicht zu sehen."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attiva la registrazione della frequenza d’uso degli appunti per vedere il riepilogo."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启「记录剪贴板使用频率」后即可查看摘要。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟「記錄剪貼簿使用頻率」後即可查看摘要。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この概要を表示するには「クリップボードの使用頻度を記録」をオンにしてください。"
-          }
-        }
-      }
-    },
     "Turn on local intelligent organization to expand templates.": {
       "extractionState": "manual",
       "localizations": {
@@ -36784,100 +36455,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "テンプレートを展開するには「この Mac でスマートに整理」をオンにしてください。"
-          }
-        }
-      }
-    },
-    "Turn on local intelligent organization to manage templates.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn on local intelligent organization to manage templates."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activez l’organisation intelligente locale pour gérer les modèles."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktiviere die intelligente Organisation auf diesem Mac, um Vorlagen zu verwalten."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attiva l’organizzazione intelligente in locale per gestire i modelli."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启「本机智能整理」后即可管理模板。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟「本機智慧整理」後即可管理範本。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "テンプレートを管理するには「この Mac でスマートに整理」をオンにしてください。"
-          }
-        }
-      }
-    },
-    "Turn on local intelligent organization to see recommendations.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn on local intelligent organization to see recommendations."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activez l’organisation intelligente locale pour consulter les suggestions."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktiviere die intelligente Organisation auf diesem Mac, um Vorschläge zu sehen."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attiva l’organizzazione intelligente in locale per vedere i suggerimenti."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启「本机智能整理」后即可查看建议。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟「本機智慧整理」後即可查看建議。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "提案を表示するには「この Mac でスマートに整理」をオンにしてください。"
           }
         }
       }
@@ -37023,49 +36600,49 @@
         }
       }
     },
-    "You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data.": {
+    "You can revoke any choice and delete its data in Settings › Privacy.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can revoke any choice and delete its data in Settings › Privacy › Privacy and Data."
+            "value": "You can revoke any choice and delete its data in Settings › Privacy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous pouvez retirer chaque consentement et supprimer les données correspondantes dans Réglages › Confidentialité › Confidentialité et données."
+            "value": "Vous pouvez retirer chaque consentement et supprimer les données correspondantes dans Réglages › Confidentialité."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unter „Einstellungen › Datenschutz › Datenschutz und Daten“ kannst du jede Einwilligung widerrufen und die zugehörigen Daten löschen."
+            "value": "Unter „Einstellungen › Datenschutz“ kannst du jede Einwilligung widerrufen und die zugehörigen Daten löschen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puoi revocare ciascun consenso ed eliminare i dati corrispondenti in Impostazioni › Privacy › Privacy e dati."
+            "value": "Puoi revocare ciascun consenso ed eliminare i dati corrispondenti in Impostazioni › Privacy."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在「设置 › 隐私 › 隐私与数据」中可以撤回授权并删除对应数据。"
+            "value": "在「设置 › 隐私」中可以撤回授权并删除对应数据。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "你可以在「設定 › 隱私 › 隱私與資料」中撤回同意並刪除相關資料。"
+            "value": "你可以在「設定 › 隱私」中撤回同意並刪除相關資料。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「設定」›「プライバシー」›「プライバシーとデータ」で、同意を取り消し、関連データを削除できます。"
+            "value": "「設定」›「プライバシー」で、同意を取り消し、関連データを削除できます。"
           }
         }
       }
@@ -37113,6 +36690,946 @@
           "stringUnit": {
             "state": "translated",
             "value": "同意 許可 承認 データ処理"
+          }
+        }
+      }
+    },
+    "On": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已启用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已啟用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オン"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attivo"
+          }
+        }
+      }
+    },
+    "By app": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By app"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按应用统计"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依 App 統計"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ別"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach App"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par app"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per app"
+          }
+        }
+      }
+    },
+    "Top apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top apps"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排名前四的应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排名前四的 App"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上位4つのアプリ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top 4 Apps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 premières apps"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prime 4 app"
+          }
+        }
+      }
+    },
+    "Hover to inspect an app. Click to keep it selected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hover to inspect an app. Click to keep it selected."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "悬停查看应用详情，点按固定选择。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移入指標查看 App 詳細資訊，按一下以保持選取。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポインタを合わせて詳細を表示し、クリックで選択を固定できます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Details den Zeiger über eine App bewegen. Zum Auswählen klicken."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Survolez une app pour voir les détails. Cliquez pour maintenir la sélection."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passa il puntatore su un’app per i dettagli. Fai clic per mantenerla selezionata."
+          }
+        }
+      }
+    },
+    "Clear selection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear selection"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消选择"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消選取"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択を解除"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswahl aufheben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer la sélection"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla selezione"
+          }
+        }
+      }
+    },
+    "Recording stays on. Clipboard history is kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording stays on. Clipboard history is kept."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清空后会继续统计，剪贴板历史会保留。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除後會繼續統計，剪貼簿記錄會保留。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録は継続し、クリップボード履歴は保持されます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Erfassung bleibt aktiv. Der Verlauf bleibt erhalten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’enregistrement reste actif. L’historique du presse-papiers est conservé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La registrazione resta attiva. La cronologia degli appunti viene conservata."
+          }
+        }
+      }
+    },
+    "Smart Pins also need usage frequency.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart Pins also need usage frequency."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能置顶建议还需要记录使用频率。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智慧釘選建議也需要記錄使用頻率。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ピン留めの提案には使用頻度の記録も必要です。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intelligente Pins benötigen auch die Nutzungshäufigkeit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les suggestions d’épinglage nécessitent aussi la fréquence d’utilisation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I suggerimenti di fissaggio richiedono anche la frequenza d’uso."
+          }
+        }
+      }
+    },
+    "Leave blank to keep the saved credential.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave blank to keep the saved credential."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留空即可保留已保存的凭据。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留空即可保留已儲存的憑證。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空欄のままにすると保存済みの認証情報が使われます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer lassen, um die gespeicherten Zugangsdaten zu behalten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissez ce champ vide pour conserver l’identifiant enregistré."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lascia vuoto per conservare la credenziale salvata."
+          }
+        }
+      }
+    },
+    "Delete this provider and its saved credential?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this provider and its saved credential?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除此服务提供方及其已保存的凭据？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除此服務供應商及其已儲存的憑證？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このプロバイダと保存済みの認証情報を削除しますか？"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Anbieter und seine gespeicherten Zugangsdaten löschen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer ce fournisseur et son identifiant enregistré ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminare questo fornitore e la sua credenziale salvata?"
+          }
+        }
+      }
+    },
+    "Delete this template?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this template?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除此模板？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除此範本？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このテンプレートを削除しますか？"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Vorlage löschen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer ce modèle ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminare questo modello?"
+          }
+        }
+      }
+    },
+    "Turn off and delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off and delete"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭并删除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉並刪除"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフにして削除"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deaktivieren und löschen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactiver et supprimer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattiva ed elimina"
+          }
+        }
+      }
+    },
+    "Turning this off clears all clipboard statistics.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning this off clears all clipboard statistics."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭后会清空所有剪贴板统计。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉後會清除所有剪貼簿統計。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフにするとクリップボードの統計がすべて消去されます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Deaktivieren werden alle Statistiken zur Zwischenablage gelöscht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La désactivation efface toutes les statistiques du presse-papiers."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La disattivazione cancella tutte le statistiche degli appunti."
+          }
+        }
+      }
+    },
+    "Turning this off deletes usage summaries and stops Smart Pins.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning this off deletes usage summaries and stops Smart Pins."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭后会删除使用情况摘要，并停止生成智能置顶建议。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉後會刪除使用摘要，並停止產生智慧釘選建議。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフにすると使用状況の概要が削除され、ピン留めの提案が停止します。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Deaktivieren werden Nutzungsübersichten gelöscht und keine Pins mehr vorgeschlagen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La désactivation supprime les résumés d’utilisation et arrête les suggestions d’épinglage."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La disattivazione elimina i riepiloghi di utilizzo e interrompe i suggerimenti di fissaggio."
+          }
+        }
+      }
+    },
+    "Turning this off deletes local suggestions, saved templates and their usage counts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning this off deletes local suggestions, saved templates and their usage counts."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭后会删除本机建议、已保存的模板及其使用次数。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉後會刪除本機建議、已儲存的範本及其使用次數。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフにするとローカルの提案、保存したテンプレートとその使用回数が削除されます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Deaktivieren werden lokale Vorschläge, gespeicherte Vorlagen und deren Nutzungszähler gelöscht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La désactivation supprime les suggestions locales, les modèles enregistrés et leurs compteurs d’utilisation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La disattivazione elimina i suggerimenti locali, i modelli salvati e i relativi conteggi di utilizzo."
+          }
+        }
+      }
+    },
+    "Turning this off deletes all provider settings and saved API credentials.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning this off deletes all provider settings and saved API credentials."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭后会删除所有服务提供方配置和已保存的 API 凭据。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉後會刪除所有服務供應商設定和已儲存的 API 憑證。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフにするとすべてのプロバイダ設定と保存済みのAPI認証情報が削除されます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Deaktivieren werden alle Anbietereinstellungen und gespeicherten API-Zugangsdaten gelöscht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La désactivation supprime tous les réglages des fournisseurs et les identifiants d’API enregistrés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La disattivazione elimina tutte le impostazioni dei fornitori e le credenziali API salvate."
+          }
+        }
+      }
+    },
+    "This removes statistics, usage summaries, suggestions, templates, providers and API credentials. Clipboard history is kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This removes statistics, usage summaries, suggestions, templates, providers and API credentials. Clipboard history is kept."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将删除统计、使用情况摘要、建议、模板、服务提供方配置和 API 凭据。剪贴板历史会保留。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將刪除統計、使用摘要、建議、範本、服務供應商設定及 API 憑證。剪貼簿記錄會保留。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "統計、使用状況の概要、提案、テンプレート、プロバイダ設定、API認証情報を削除します。クリップボード履歴は保持されます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistiken, Nutzungsübersichten, Vorschläge, Vorlagen, Anbieter und API-Zugangsdaten werden gelöscht. Der Verlauf bleibt erhalten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les statistiques, résumés d’utilisation, suggestions, modèles, fournisseurs et identifiants d’API seront supprimés. L’historique du presse-papiers sera conservé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verranno eliminati statistiche, riepiloghi di utilizzo, suggerimenti, modelli, fornitori e credenziali API. La cronologia degli appunti verrà conservata."
+          }
+        }
+      }
+    },
+    "Assign one click to the menu and the other to statistics or no action. This replaces the clipboard shortcut on the menu bar icon.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assign one click to the menu and the other to statistics or no action. This replaces the clipboard shortcut on the menu bar icon."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一个鼠标按键打开菜单，另一个可打开统计或不执行操作。启用后，点按菜单栏图标将不再打开剪贴板。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一個滑鼠按鍵開啟選單，另一個可開啟統計或不執行動作。啟用後，按一下選單列圖像將不再開啟剪貼簿。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "片方のボタンでメニューを開き、もう片方で統計を開くか、何もしないように設定します。メニューバーのアイコンからクリップボードは開けなくなります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Taste öffnet das Menü, die andere die Statistik oder nichts. Das Menüleistensymbol öffnet dann nicht mehr die Zwischenablage."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un bouton ouvre le menu, l’autre affiche les statistiques ou ne fait rien. L’icône de la barre des menus n’ouvre alors plus le presse-papiers."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un pulsante apre il menu, l’altro mostra le statistiche o non fa nulla. L’icona nella barra dei menu non aprirà più gli appunti."
+          }
+        }
+      }
+    },
+    "Compare copies and content size by app. Clipboard text is excluded from these totals.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare copies and content size by app. Clipboard text is excluded from these totals."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按来源应用查看拷贝次数和内容体积。统计中不保存剪贴板原文。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依來源 App 檢視拷貝次數和內容大小。統計不會儲存剪貼簿原文。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ別にコピー回数とデータサイズを比較します。クリップボードのテキストは統計に保存されません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopien und Datengröße nach App vergleichen. Die Statistik speichert keinen Text aus der Zwischenablage."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparez le nombre de copies et le volume par app. Le texte du presse-papiers est exclu des statistiques."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confronta le copie e le dimensioni dei contenuti per app. Il testo degli appunti non viene salvato nelle statistiche."
+          }
+        }
+      }
+    },
+    "Review optional features or select one to change its settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review optional features or select one to change its settings."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看可选功能的启用状态，点按任一项即可调整设置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢視選用功能的啟用狀態，按一下任一項即可調整設定。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オプション機能の状態を確認できます。項目を選択すると設定を変更できます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optionale Funktionen prüfen oder auswählen, um ihre Einstellungen zu ändern."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez les fonctions facultatives ou sélectionnez-en une pour modifier ses réglages."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla le funzioni facoltative o selezionane una per modificarne le impostazioni."
+          }
+        }
+      }
+    },
+    "Usage tracking, local organization and external AI are independent. Local features work without an AI provider.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage tracking, local organization and external AI are independent. Local features work without an AI provider."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用频率、本机整理和外部 AI 可分别开启。本机功能无需配置 AI 服务。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用頻率、本機整理與外部 AI 可分別啟用。本機功能無需設定 AI 服務。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用頻度の記録、ローカル整理、外部AIは個別に設定できます。ローカル機能にはAIプロバイダが不要です。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutzungserfassung, lokale Organisation und externe KI sind unabhängig. Lokale Funktionen benötigen keinen KI-Anbieter."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le suivi d’utilisation, l’organisation locale et l’IA externe sont indépendants. Les fonctions locales ne nécessitent aucun fournisseur d’IA."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il monitoraggio, l’organizzazione locale e l’IA esterna sono indipendenti. Le funzioni locali non richiedono un fornitore di IA."
           }
         }
       }

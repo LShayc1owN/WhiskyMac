@@ -41,8 +41,9 @@ controls while Privacy Mode is active.
 ## Consent and withdrawal
 
 `SettingsUIContext.consent` and `OnboardingUIContext.consent` carry the single
-`PrivacyConsentStore`. Add the same four independent controls to the macOS 26
-onboarding page and Privacy & Data settings section:
+`PrivacyConsentStore`. The onboarding page presents four independent controls.
+Under Privacy settings, Clipboard Statistics owns `localStatistics` and AI
+and Organization owns the other three:
 
 - `localStatistics`
 - `localUsage`

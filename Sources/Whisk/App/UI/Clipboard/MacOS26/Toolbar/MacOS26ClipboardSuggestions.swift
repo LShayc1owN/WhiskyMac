@@ -49,9 +49,13 @@ struct MacOS26ClipboardSuggestions: View {
         .onChange(of: presented) { _, open in
             if !open { suggestions = [] }
         }
-        .macOS26CardActionPopover(isPresented: $presented, tracksHover: tracksHover) {
-            MacOS26ClipboardSuggestionList(suggestions: suggestions, apply: actions.applySuggestion) {
-                presented = false
+        .background {
+            MacOS26HistoryHoverPanel(
+                presented: presented, tracksHover: tracksHover, onDismiss: { presented = false }
+            ) {
+                MacOS26ClipboardSuggestionList(suggestions: suggestions, apply: actions.applySuggestion) {
+                    presented = false
+                }
             }
         }
     }
@@ -99,6 +103,7 @@ private struct MacOS26ClipboardSuggestionList: View {
                 if let index, suggestions.indices.contains(index) { proxy.scrollTo(suggestions[index].id) }
             }
         }
+        .macOS26HistoryHoverSurface()
         .onAppear {
             keyboard?.install(registration) { code in
                 guard !suggestions.isEmpty else { return false }

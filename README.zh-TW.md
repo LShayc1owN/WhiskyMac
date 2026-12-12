@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/LShayc1owN/WhiskyMac@main/docs/media/whiskymac-readme-social-preview.png"><img src="https://cdn.jsdelivr.net/gh/LShayc1owN/WhiskyMac@main/docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac 功能預覽" width="900"></a></p>
 <p align="center"><strong><big>WhiskyMac</big></strong></p>
-<p align="center"><a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" height="40" alt="請我喝杯咖啡 / Buy me a coffee"></a></p>
+<p align="center"><a href="https://www.buymeacoffee.com/funclinkrev"><strong>☕ 請我喝杯咖啡</strong></a></p>
 <p align="center">WhiskyMac 是一款本地優先、適用於 macOS 15 及更新版本的剪貼簿管理工具。<br>可搜尋、篩選、釘選、拆分並重複使用複製過的文字、圖片、連結、檔案與顏色，內建隱私保護。</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
