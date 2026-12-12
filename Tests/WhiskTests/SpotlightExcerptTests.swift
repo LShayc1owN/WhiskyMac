@@ -31,7 +31,7 @@ import Testing
     @Test func preparing_an_image_marker_does_not_load_original_bytes() {
         let ref = StoredBytes(
             key: "unused", byteCount: 99,
-            read: {
+            read: { _ in
                 Issue.record("Unexpected original read"); return Data()
             }, matches: { _ in false })
         #expect(SpotlightExcerpt(.storedImage(ref)) == .image)

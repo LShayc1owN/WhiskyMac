@@ -5,17 +5,17 @@ import Foundation
 final class StoredBytes: Hashable, @unchecked Sendable {
     let key: String
     let byteCount: Int
-    private let reader: @Sendable () throws -> Data
+    private let reader: @Sendable (Bool) throws -> Data
     private let matcher: @Sendable (Data) -> Bool
 
     init(
-        key: String, byteCount: Int, read: @escaping @Sendable () throws -> Data,
+        key: String, byteCount: Int, read: @escaping @Sendable (Bool) throws -> Data,
         matches: @escaping @Sendable (Data) -> Bool
     ) {
         self.key = key; self.byteCount = byteCount; reader = read; matcher = matches
     }
 
-    func read() throws -> Data { try reader() }
+    func read(cacheResult: Bool = true) throws -> Data { try reader(cacheResult) }
     func matches(_ data: Data) -> Bool { data.count == byteCount && matcher(data) }
     static func == (lhs: StoredBytes, rhs: StoredBytes) -> Bool { lhs.key == rhs.key }
     func hash(into hasher: inout Hasher) { hasher.combine(key) }
@@ -37,10 +37,10 @@ enum BinaryContent: Hashable, Sendable {
         return nil
     }
 
-    func read() throws -> Data {
+    func read(cacheResult: Bool = true) throws -> Data {
         switch self {
         case .inline(let data): return data
-        case .stored(let reference): return try reference.read()
+        case .stored(let reference): return try reference.read(cacheResult: cacheResult)
         }
     }
 

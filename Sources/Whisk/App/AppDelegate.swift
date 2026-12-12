@@ -49,6 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var thumbnailPreparation: PanelThumbnailPreparation?
     private var pollTimer: Timer?
     private var memoryPressure: DispatchSourceMemoryPressure?
+    private let idleMemory = IdleMemoryRelief()
     private var sharingMonitor: SharingMonitor?
     private var windowObserver: NSObjectProtocol?
     private var colorObserver: NSObjectProtocol?
@@ -101,6 +102,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.onboardingUI = nil
             }
             self.updateDockIcon(excluding: window)
+            self.scheduleIdleMemoryRelief()
         }
         colorObserver = MainRunLoop.observe(NSColor.systemColorsDidChangeNotification) { [weak self] _ in
             self?.applyAppearance(forceColor: true)
@@ -155,7 +157,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         stateStore.contentCacheVisibility = { [weak self, weak clipboard] visible in
             clipboard?.setContentCacheEnabled(visible)
             self?.thumbnailPreparation?.setPanelVisible(visible)
-            if !visible { LinkPreviewStore.shared.releaseCache() }
+            if visible {
+                self?.idleMemory.cancel()
+            } else {
+                LinkPreviewStore.shared.releaseCache()
+                self?.scheduleIdleMemoryRelief()
+            }
         }
         clipboard.setContentCacheEnabled(false)
         let pressure = DispatchSource.makeMemoryPressureSource(eventMask: [.normal, .warning, .critical], queue: .main)
@@ -789,7 +796,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         onboardingUI = nil
     }
 
+    private func scheduleIdleMemoryRelief() {
+        idleMemory.schedule { [weak self] in
+            guard let self else { return false }
+            return self.stateStore?.panelVisible == false && self.settingsWindow?.isVisible != true
+                && self.onboardingWindow?.isVisible != true && NSApp.modalWindow == nil
+        }
+    }
+
     private func showOnboarding(fromBeginning: Bool = false) {
+        idleMemory.cancel()
         if let window = onboardingWindow, window.isVisible {
             if fromBeginning { onboardingState?.restart() }
             NSApp.activate(ignoringOtherApps: true)
@@ -891,6 +907,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func showSettings(destination requested: SettingsDestination?) {
+        idleMemory.cancel()
         let destination = requested.flatMap {
             $0.resolvedSection(isProtected: privacy.isProtected, showsDeveloperTools: developerMode.showsTools) != nil
                 ? $0 : nil
@@ -979,6 +996,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        idleMemory.cancel()
         settingsUI?.release()
         onboardingUI?.release()
         copySoundPlayer.stop()

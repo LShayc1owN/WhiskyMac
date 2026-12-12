@@ -86,7 +86,7 @@ import Testing
         let unneeded = BinaryContent.stored(
             StoredBytes(
                 key: "unneeded", byteCount: 100,
-                read: {
+                read: { _ in
                     Issue.record("Unexpected original read"); return Data()
                 },
                 matches: { _ in false }))
@@ -99,7 +99,7 @@ import Testing
         let bytes = Data(#"{\rtf1\ansi\b Bold}"#.utf8)
         let wanted = BinaryContent.stored(
             StoredBytes(
-                key: "wanted", byteCount: bytes.count, read: { bytes }, matches: { $0 == bytes }))
+                key: "wanted", byteCount: bytes.count, read: { _ in bytes }, matches: { $0 == bytes }))
         #expect(await reader.read(wanted, maximumBytes: bytes.count) == bytes)
     }
 }

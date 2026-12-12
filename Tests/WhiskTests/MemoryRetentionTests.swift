@@ -4,6 +4,42 @@ import Testing
 
 @testable import Whisk
 
+@MainActor
+@Suite struct IdleMemoryReliefTests {
+    @Test func quick_reopening_and_superseded_closes_do_not_start_reclamation() async {
+        let relief = IdleMemoryRelief(
+            delay: .zero,
+            footprint: {
+                Issue.record("Unexpected footprint query"); return .max
+            },
+            reclaim: { Issue.record("Unexpected reclamation") })
+        let superseded = relief.schedule { true }
+        let cancelled = relief.schedule { true }
+        relief.cancel()
+        await superseded?.value
+        await cancelled?.value
+        await relief.schedule { false }?.value
+    }
+
+    @Test func only_an_idle_high_footprint_reclaims_off_main_and_starts_the_cooldown() async {
+        var bytes: UInt64 = 64 * 1024 * 1024 - 1
+        await confirmation(expectedCount: 1) { reclaimed in
+            let relief = IdleMemoryRelief(
+                delay: .zero, footprint: { bytes },
+                reclaim: {
+                    #expect(!Thread.isMainThread)
+                    reclaimed()
+                })
+            await relief.schedule { true }?.value
+            bytes += 1
+            let aboveThreshold = relief.schedule { true }
+            #expect(aboveThreshold != nil)
+            await aboveThreshold?.value
+            #expect(relief.schedule { true } == nil)
+        }
+    }
+}
+
 /// Round-two memory work: presenter pruning, incremental content saves,
 /// undo restoration, and the bounded icon cache. Nothing touches the real
 /// pasteboard, user history or preferences.

@@ -74,7 +74,7 @@ extension CaptureWorkTests {
 
     @Test func exact_recopy_reuses_stored_revisions_and_preserves_distinct_unicode_bytes() throws {
         let raw = Data("formatted".utf8)
-        let ref = StoredBytes(key: "revision", byteCount: raw.count, read: { raw }, matches: { $0 == raw })
+        let ref = StoredBytes(key: "revision", byteCount: raw.count, read: { _ in raw }, matches: { $0 == raw })
         let old = ClipboardItem(
             id: UUID(), payload: .text("é"), source: nil, copiedAt: .distantPast, isPinned: true, richText: .stored(ref)
         )

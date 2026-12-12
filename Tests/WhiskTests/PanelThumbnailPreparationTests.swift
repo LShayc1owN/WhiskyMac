@@ -44,7 +44,7 @@ import Testing
         let clock = FakeClock()
         let reference = StoredBytes(
             key: "opaque", byteCount: 12,
-            read: {
+            read: { _ in
                 Issue.record("Listing thumbnails opened an original"); return Data()
             }, matches: { _ in false })
         let formats = (0..<2).map { _ in
@@ -91,7 +91,7 @@ import Testing
         let reads = WorkerCalls()
         let reference = StoredBytes(
             key: "red-png", byteCount: bytes.count,
-            read: {
+            read: { _ in
                 reads.record(); return bytes
             }, matches: { $0 == bytes })
         let item = anItem(.storedImage(reference))
@@ -285,7 +285,7 @@ import Testing
         let images = ImageThumbnailStore(queue: queue) { _, _ in result }
         let reference = StoredBytes(
             key: "available-on-second-read", byteCount: 1,
-            read: {
+            read: { _ in
                 calls.record()
                 if calls.count == 1 { throw HistoryStoreError.unreadable("temporarily unavailable") }
                 return Data([1])

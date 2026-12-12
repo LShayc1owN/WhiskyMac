@@ -42,6 +42,40 @@ import Testing
         #expect(store.contentStorage.readCount == 2)
     }
 
+    @MainActor
+    @Test func scrolling_caches_only_the_thumbnail_and_reuses_an_explicitly_read_original() async throws {
+        let (directory, store) = try database()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let png = ViewFixtures.png
+        let original = anItem(.image(png))
+        try store.save([original])
+        let item = try #require(store.loadList().first)
+        guard case .storedImage(let reference) = item.payload else {
+            Issue.record("Missing disk reference")
+            return
+        }
+        let thumbnails = ImageThumbnailStore()
+        func thumbnail(_ limit: Int) async -> NSImage? {
+            let request = ImageThumbnailRequest(id: item.id, content: .stored(reference), maxPixelSize: limit)
+            return await withCheckedContinuation { continuation in
+                thumbnails.load(request) { continuation.resume(returning: $0) }
+            }
+        }
+
+        let card = try #require(await thumbnail(512))
+        #expect(await thumbnail(512) === card)
+        #expect(store.contentStorage.readCount == 1)
+        #expect(store.contentStorage.cachedBytes == 0)
+        #expect(thumbnails.cachedCount == 1)
+
+        #expect(try item.payload.materialized() == original.payload)
+        #expect(store.contentStorage.cachedBytes == png.count)
+        #expect(await thumbnail(1024) != nil)
+        #expect(store.contentStorage.readCount == 2)
+        store.setContentCacheEnabled(false)
+        #expect(store.contentStorage.cachedBytes == 0)
+    }
+
     @Test func caches_deduplicate_reads_evict_by_bytes_and_skip_oversized_content() throws {
         let (directory, store) = try database(cache: 4096)
         defer { try? FileManager.default.removeItem(at: directory) }

@@ -147,7 +147,11 @@ final class ImageThumbnailStore: ObservableObject {
         let decoder = self.decoder
         let operation = BlockOperation { [weak self] in
             guard !cancellation.isCancelled else { return }
-            let decoded = autoreleasepool { Result { decoder(try request.content.read(), request.maxPixelSize) } }
+            // The decoded bitmap has its own cache. Reuse an existing original, but
+            // scrolling through cards should not fill a second cache with their bytes.
+            let decoded = autoreleasepool {
+                Result { decoder(try request.content.read(cacheResult: false), request.maxPixelSize) }
+            }
             guard !cancellation.isCancelled else { return }
             DispatchQueue.main.async { [weak self] in
                 self?.complete(key, generation: generation, decoded: decoded)

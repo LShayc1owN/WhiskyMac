@@ -67,7 +67,7 @@ final class SQLiteContentStorage: @unchecked Sendable {
         if let old = references[key]?.value { return old }
         let reference = StoredBytes(
             key: key, byteCount: byteCount,
-            read: { [self] in try read(key: key, expectedBytes: byteCount) },
+            read: { [self] cacheResult in try read(key: key, expectedBytes: byteCount, cacheResult: cacheResult) },
             matches: { Self.digest($0) == key })
         references[key] = WeakReference(reference)
         return reference
@@ -118,7 +118,7 @@ final class SQLiteContentStorage: @unchecked Sendable {
         return (entry.data, cacheGeneration)
     }
 
-    private func read(key: String, expectedBytes: Int) throws -> Data {
+    private func read(key: String, expectedBytes: Int, cacheResult: Bool) throws -> Data {
         let lookup = cached(key)
         if let data = lookup.data { return data }
         // This lock can wait for SQLite or a large checksum. Panel visibility,
@@ -148,7 +148,7 @@ final class SQLiteContentStorage: @unchecked Sendable {
         guard Self.digest(data) == key else { throw HistoryStoreError.unreadable("original content checksum mismatch") }
         lock.lock(); defer { lock.unlock() }
         reads += 1
-        if cacheEnabled, lookup.generation == cacheGeneration, data.count <= byteLimit {
+        if cacheResult, cacheEnabled, lookup.generation == cacheGeneration, data.count <= byteLimit {
             while !cache.isEmpty, cost + data.count > byteLimit || cache.count >= countLimit {
                 guard let oldest = cache.min(by: { $0.value.access < $1.value.access })?.key,
                     let removed = cache.removeValue(forKey: oldest)
