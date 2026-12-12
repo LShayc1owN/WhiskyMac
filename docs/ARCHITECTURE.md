@@ -35,9 +35,13 @@ Sources/Whisk/
     ├── Presentation/       Shared viewport, onboarding and preview services
     ├── UI/
     │   ├── Contracts/      AppUIFactory · AppWindowHandle · PanelLayout
-    │   ├── Shared/         Symbol resource lookup and accessibility inputs
-    │   ├── MacOS15/        Settings · Clipboard · Preview · Onboarding · Styling
-    │   └── MacOS26/        Settings · Clipboard · Preview · Onboarding · Styling
+    │   ├── Factories/      macOS 15 and macOS 26 window and view factories
+    │   ├── Clipboard/      History panel · toolbar · cards · pinned items · previews · dialogs
+    │   ├── Settings/       Settings window and pages
+    │   ├── Onboarding/     Onboarding window and steps
+    │   ├── StatusMenu/     Menu bar messages
+    │   ├── Styling/        Rendering styles shared across features
+    │   └── Shared/         Helpers shared across features and macOS versions
     └── …                   AppDelegate · WhiskyMacMain
 ```
 
@@ -108,7 +112,11 @@ preview services. The panel coordinator retains responsibility for visibility,
 focus, keyboard routing and teardown. Protected hosting still receives masked
 state, and content actions still pass through the shared privacy guards.
 
-The generations are folders in the single `Whisk` SwiftPM target.
+The single `Whisk` SwiftPM target groups UI sources by feature first. Each
+feature keeps its generation-specific files under `MacOS15/` and `MacOS26/`.
+For example, clipboard preview views for macOS 26 live under
+`App/UI/Clipboard/MacOS26/Preview/`. Generation-independent helpers that
+belong to one feature sit in that feature's `Shared/` folder.
 `scripts/check-ui-boundaries.py`, called by the existing dependency check,
 enforces source references, UI placement and selection at startup. Swift
 availability annotations still control access to platform APIs. Run the

@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/media/whiskymac-readme-social-preview.png" alt="WhiskyMac overview" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/LShayc1owN/WhiskyMac@main/docs/media/whiskymac-readme-social-preview.png"><img src="https://cdn.jsdelivr.net/gh/LShayc1owN/WhiskyMac@main/docs/media/whiskymac-readme-social-preview.png" alt="Panoramica di WhiskyMac" width="900"></a></p>
 <p align="center"><strong><big>WhiskyMac</big></strong></p>
-<p align="center"><a href="https://www.buymeacoffee.com/funclinkrev"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&amp;emoji=&amp;slug=funclinkrev&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" height="40" alt="Buy me a coffee"></a></p>
+<p align="center"><a href="https://www.buymeacoffee.com/funclinkrev"><strong>☕ Offrimi un caffè</strong></a></p>
 <p align="center">WhiskyMac è un gestore degli appunti local-first per macOS 15 e successivi.<br>Cerca, filtra, fissa, dividi e riutilizza testi, immagini, link, file e colori copiati, con protezioni della privacy integrate.</p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a></p>
 
