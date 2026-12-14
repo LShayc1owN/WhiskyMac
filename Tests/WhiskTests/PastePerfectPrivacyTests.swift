@@ -391,6 +391,9 @@ private final class RecordingProviderFactory {
         let suggestions = fixture.controller.panelSuggestions(in: items)
         let template = try #require(suggestions.first { $0.kind == .template })
         let pinSuggestion = try #require(suggestions.first { $0.kind == .pin })
+        #expect(ClipboardSuggestionSymbol(suggestions: []) == .empty)
+        #expect(ClipboardSuggestionSymbol(suggestions: [pinSuggestion, pinSuggestion]) == .single)
+        #expect(ClipboardSuggestionSymbol(suggestions: suggestions) == .multiple)
 
         #expect(fixture.controller.panelSuggestions(in: Array(samples.dropFirst())).isEmpty)
         #expect(!fixture.controller.applyPanelSuggestion(template, in: Array(items.dropFirst())) { _ in true })

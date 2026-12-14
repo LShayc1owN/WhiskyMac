@@ -13,6 +13,7 @@ struct MacOS26ClipboardSuggestions: View {
     @State private var presented = false
     @State private var tracksHover = false
     @State private var suggestions: [ClipboardPanelSuggestion] = []
+    @State private var symbol = ClipboardSuggestionSymbol.loading
 
     private var canOpen: Bool {
         store.panelVisible && !store.isProtected && !store.isPinnedWorkspace && store.offersPanelSuggestions
@@ -23,19 +24,31 @@ struct MacOS26ClipboardSuggestions: View {
         Button {
             if presented { presented = false } else { show(forHover: false) }
         } label: {
-            Label(localized("Suggestions"), systemImage: "sparkles")
-                .font(typography.font(.callout).weight(.semibold))
-                .fixedSize()
-                .padding(.horizontal, typography.room(12))
-                .frame(height: max(36, typography.lineHeight(14) + 18))
-                .background(MacOS26ClipboardMaterialSurface(shape: Capsule(), material: .underWindowBackground))
-                .contentShape(Capsule())
+            Label {
+                Text(localized("Suggestions"))
+            } icon: {
+                MacOS26ClipboardSuggestionIcon(symbol: symbol, pointSize: typography.points(15))
+            }
+            .font(typography.font(.callout).weight(.semibold))
+            .fixedSize()
+            .padding(.horizontal, typography.room(12))
+            .frame(height: max(36, typography.lineHeight(14) + 18))
+            .background(MacOS26ClipboardMaterialSurface(shape: Capsule(), material: .underWindowBackground))
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .macOS26LinkPointer()
         .disabled(!canOpen || (store.cardMenuOpen && !presented))
         .accessibilityIdentifier("clipboardSuggestions")
         .onHover { hovering = $0 }
+        .task(id: canOpen ? store.historyVisibilityRevision : nil) {
+            guard canOpen else { return }
+            symbol = .loading
+            // Let the panel finish appearing before fetching local suggestions.
+            try? await Task.sleep(for: .milliseconds(80))
+            guard !Task.isCancelled, !presented else { return }
+            symbol = ClipboardSuggestionSymbol(suggestions: actions.loadSuggestions())
+        }
         .task(id: hovering && canOpen) {
             guard hovering, canOpen, !presented, !store.cardMenuOpen else { return }
             try? await Task.sleep(for: .milliseconds(200))
@@ -53,7 +66,7 @@ struct MacOS26ClipboardSuggestions: View {
             MacOS26HistoryHoverPanel(
                 presented: presented, tracksHover: tracksHover, onDismiss: { presented = false }
             ) {
-                MacOS26ClipboardSuggestionList(suggestions: suggestions, apply: actions.applySuggestion) {
+                MacOS26ClipboardSuggestionList(suggestions: suggestions, apply: apply) {
                     presented = false
                 }
             }
@@ -63,8 +76,16 @@ struct MacOS26ClipboardSuggestions: View {
     private func show(forHover: Bool) {
         guard canOpen, !presented, !store.cardMenuOpen else { return }
         suggestions = actions.loadSuggestions()
+        symbol = ClipboardSuggestionSymbol(suggestions: suggestions)
         tracksHover = forHover
         presented = true
+    }
+
+    private func apply(_ suggestion: ClipboardPanelSuggestion) -> Bool {
+        guard canOpen, presented, actions.applySuggestion(suggestion) else { return false }
+        let remaining = suggestions.filter { $0.id != suggestion.id }
+        symbol = ClipboardSuggestionSymbol(suggestions: remaining)
+        return true
     }
 }
 

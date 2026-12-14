@@ -32,4 +32,11 @@ import Testing
         let symbols = try #require(Bundle(url: symbolsURL))
         #expect(NSImage(symbolName: "WhiskyMac", bundle: symbols, variableValue: 0) != nil)
     }
+
+    @Test(arguments: ClipboardSuggestionSymbol.allCases)
+    func suggestion_symbol_loads_from_the_resource_bundle(state: ClipboardSuggestionSymbol) throws {
+        let bundle = try #require(AppSymbol.bundle)
+        let symbol = try #require(NSImage(symbolName: state.rawValue, bundle: bundle, variableValue: 0))
+        #expect(symbol.size.width > 0 && symbol.size.height > 0)
+    }
 }

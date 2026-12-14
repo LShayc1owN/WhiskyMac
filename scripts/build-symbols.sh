@@ -13,5 +13,9 @@ xcrun actool --compile "$SYMBOL_OUTPUT" --platform macosx \
   "$ROOT/Assets/Symbols/LemonOpenSlice.xcassets" \
   "$ROOT/Assets/Symbols/CitrusLeaf.xcassets" \
   "$ROOT/Assets/Symbols/LemonLeaf.xcassets" \
-  "$ROOT/Assets/Symbols/LemonFruit.xcassets"
+  "$ROOT/Assets/Symbols/LemonFruit.xcassets" \
+  "$ROOT/Assets/Symbols/AISuggestionEmpty.xcassets" \
+  "$ROOT/Assets/Symbols/AISuggestionSingle.xcassets" \
+  "$ROOT/Assets/Symbols/AISuggestionMultiple.xcassets" \
+  "$ROOT/Assets/Symbols/AISuggestionLoading.xcassets"
 cp "$SYMBOL_OUTPUT/Assets.car" "$ROOT/Sources/Whisk/WhiskyMacSymbols.bundle/Contents/Resources/Assets.car"

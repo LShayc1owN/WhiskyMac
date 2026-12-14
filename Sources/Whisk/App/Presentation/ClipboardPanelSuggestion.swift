@@ -8,3 +8,18 @@ struct ClipboardPanelSuggestion: Identifiable, Equatable {
     let excerpt: String
     var id: String { "\(kind.rawValue).\(reference)" }
 }
+
+enum ClipboardSuggestionSymbol: String, CaseIterable {
+    case empty = "AISuggestionEmpty"
+    case single = "AISuggestionSingle"
+    case multiple = "AISuggestionMultiple"
+    case loading = "AISuggestionLoading"
+
+    init(suggestions: [ClipboardPanelSuggestion]) {
+        switch Set(suggestions.map(\.kind)).count {
+        case 0: self = .empty
+        case 1: self = .single
+        default: self = .multiple
+        }
+    }
+}
