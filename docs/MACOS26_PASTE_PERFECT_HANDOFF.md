@@ -42,8 +42,9 @@ controls while Privacy Mode is active.
 
 `SettingsUIContext.consent` and `OnboardingUIContext.consent` carry the single
 `PrivacyConsentStore`. The onboarding page presents four independent controls.
-Under Privacy settings, Clipboard Statistics owns `localStatistics` and AI
-and Organization owns the other three:
+Under Data Management, Clipboard Statistics owns `localStatistics` and AI
+and Organization owns the other three. The Privacy and Data link opens
+the existing overview in Privacy, where users can review all four choices.
 
 - `localStatistics`
 - `localUsage`

@@ -326,6 +326,8 @@
 	<string>ショートカットとVimのキー操作をカスタマイズ</string>
 	<key>Dark</key>
 	<string>ダーク</string>
+	<key>Data Management</key>
+	<string>データ管理</string>
 	<key>Data handling specification</key>
 	<string>データ取り扱い仕様</string>
 	<key>Date and time</key>
@@ -644,6 +646,8 @@
 	<string>コピーした内容を、次に使うときまで。</string>
 	<key>Make the settings and clipboard cards feel at home.</key>
 	<string>設定画面のレイアウト、アクセントカラー、カードサイズを調整します。</string>
+	<key>Manage clipboard statistics, local organization and external AI.</key>
+	<string>クリップボード統計、ローカル整理、外部AIを管理します。</string>
 	<key>Manage privacy protection and automatic detection in Settings.</key>
 	<string>プライバシー保護と自動検出は「設定」で管理できます。</string>
 	<key>Manage what stays visible and which clicks are allowed.</key>

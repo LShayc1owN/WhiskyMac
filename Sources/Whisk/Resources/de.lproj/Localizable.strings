@@ -326,6 +326,8 @@
 	<string>Alle Kurzbefehle und Vim anpassen</string>
 	<key>Dark</key>
 	<string>Dunkel</string>
+	<key>Data Management</key>
+	<string>Datenverwaltung</string>
 	<key>Data handling specification</key>
 	<string>Spezifikation zur Datenverarbeitung</string>
 	<key>Date and time</key>
@@ -644,6 +646,8 @@
 	<string>Platz für deine nächste Idee.</string>
 	<key>Make the settings and clipboard cards feel at home.</key>
 	<string>Passe die Navigation, die Akzentfarbe und die Kartengröße an.</string>
+	<key>Manage clipboard statistics, local organization and external AI.</key>
+	<string>Zwischenablage-Statistik, lokale Organisation und externe KI verwalten.</string>
 	<key>Manage privacy protection and automatic detection in Settings.</key>
 	<string>Verwalte den Privatsphärenschutz und die automatische Erkennung in den Einstellungen.</string>
 	<key>Manage what stays visible and which clicks are allowed.</key>

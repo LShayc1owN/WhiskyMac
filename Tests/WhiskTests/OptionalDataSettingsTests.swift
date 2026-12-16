@@ -8,6 +8,23 @@ import Testing
 
 @MainActor
 @Suite(.serialized) struct OptionalDataSettingsTests {
+    @Test func data_management_keeps_the_privacy_overview_as_a_link_only() throws {
+        let page = SettingsPage.dataManagement
+        #expect(SettingsPage.visiblePages(showsDeveloperTools: false).contains(page))
+        #expect(page.linkedSections == [.privacyData])
+        let target = try #require(page.linkedSections.first)
+        let link = SettingsDestination(section: target)
+        #expect(link.page == .privacy)
+        for protected in [false, true] {
+            #expect(page.sections(isProtected: protected) == [.clipboardStatistics, .intelligence])
+            #expect(link.resolvedSection(isProtected: protected) == .privacyData)
+            let context = SettingsSearchContext(isProtected: protected, showsIntelligence: !protected)
+            let matches = SettingsSearchIndex.matches(page.label, context: context)
+            #expect(Set(matches.map(\.section)) == [.clipboardStatistics, .intelligence])
+            #expect(matches.allSatisfy { $0.path.hasPrefix(page.label + " › ") })
+        }
+    }
+
     @Test func privacy_overview_links_to_each_independent_control() {
         let entries = SettingsSearchIndex.entries(context: SettingsSearchContext())
         #expect(entries.first { $0.id == "privacyData" }?.destination.anchor == "privacyData")
@@ -15,6 +32,7 @@ import Testing
         let empty = PrivacyConsent()
         for feature in OptionalDataFeature.allCases {
             #expect(!feature.isEnabled(in: empty))
+            #expect(feature.destination.page == .dataManagement)
             #expect(entries.first { $0.id == feature.anchor }?.destination == feature.destination)
         }
         let mixed = PrivacyConsent(localStatistics: true, localUsage: false, localIntelligence: true, externalAI: false)
@@ -131,12 +149,15 @@ import Testing
                 (app.0, ClipboardAppTotal(name: app.1, count: UInt64(count), bytes: UInt64(count * 1600)))
             })
         let size = CGSize(width: 840, height: 720)
-        func settings(_ section: SettingsSectionID, store: ClipboardStatisticsStore) -> some View {
+        func settings(
+            _ section: SettingsSectionID, store: ClipboardStatisticsStore,
+            search: SettingsSearchModel = SettingsSearchModel()
+        ) -> some View {
             MacOS15SettingsView(
                 store: KeyBindingsStore(defaults: defaults), general: GeneralSettingsStore(defaults: defaults),
                 loginItem: LoginItemManager(), vimBindings: VimBindingsStore(defaults: defaults),
                 privacy: privacy, appearance: appearance, updateChecker: UpdateChecker(defaults: defaults),
-                consent: consent, statistics: store, intelligence: controller, selectedSection: section,
+                search: search, consent: consent, statistics: store, intelligence: controller, selectedSection: section,
                 selectedPage: section.page)
         }
         let off = ClipboardStatisticsStore(defaults: defaults, consent: consent)
@@ -168,7 +189,10 @@ import Testing
             try await Task.sleep(for: .milliseconds(20))
         }
         for section in [SettingsSectionID.clipboardStatistics, .intelligence, .privacyData, .menuAndDock] {
-            try await render(settings(section, store: store), size, folder, section.rawValue)
+            let search = SettingsSearchModel()
+            try await render(
+                settings(section, store: store, search: search), size, folder, section.rawValue,
+                linkCheck: section == .clipboardStatistics ? (search, .sidebar) : nil)
         }
         let window = MacOS15ClipboardStatisticsView(store: store, appearance: appearance, openSettings: {})
         try await render(window.environment(\.colorScheme, .light), CGSize(width: 720, height: 620), folder, "chart")
@@ -176,9 +200,10 @@ import Testing
             window.environment(\.colorScheme, .dark), CGSize(width: 720, height: 620), folder, "chart-dark")
         appearance.navigation = .top
         for section in [SettingsSectionID.clipboardStatistics, .intelligence, .privacyData] {
+            let search = SettingsSearchModel()
             try await render(
-                settings(section, store: store).environment(\.colorScheme, .light), size, folder,
-                section.rawValue + "-light")
+                settings(section, store: store, search: search).environment(\.colorScheme, .light), size, folder,
+                section.rawValue + "-light", linkCheck: section == .intelligence ? (search, .top) : nil)
         }
         privacy.setProtected(true)
         try await render(settings(.intelligence, store: store), size, folder, "intelligence-protected")
@@ -193,7 +218,10 @@ import Testing
         try await render(window, CGSize(width: 380, height: 420), folder, "protected")
     }
 
-    private func render<V: View>(_ view: V, _ size: CGSize, _ folder: URL, _ name: String) async throws {
+    private func render<V: View>(
+        _ view: V, _ size: CGSize, _ folder: URL, _ name: String,
+        linkCheck: (SettingsSearchModel, SettingsNavigation)? = nil
+    ) async throws {
         let window = NSWindow(
             contentRect: CGRect(origin: .zero, size: size), styleMask: .borderless,
             backing: .buffered, defer: false)
@@ -213,14 +241,15 @@ import Testing
             try png.write(to: folder.appendingPathComponent(name + suffix + ".png"))
         }
         try capture("")
-        if name == "chart" {
+        if linkCheck != nil || name == "chart" {
             window.setFrameOrigin(NSPoint(x: -10_000, y: 0))
             window.orderFront(nil)
-            // Select the largest tile, then switch units with the native picker.
+        }
+        func click(x: CGFloat, y: CGFloat) async throws {
             for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
                 let click = try #require(
                     NSEvent.mouseEvent(
-                        with: type, location: CGPoint(x: 120, y: size.height - 165), modifierFlags: [],
+                        with: type, location: CGPoint(x: x, y: size.height - y), modifierFlags: [],
                         timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
                         context: nil,
                         eventNumber: 0, clickCount: 1, pressure: 1))
@@ -228,6 +257,23 @@ import Testing
             }
             try await Task.sleep(for: .milliseconds(60))
             host.layoutSubtreeIfNeeded()
+        }
+        if let (search, layout) = linkCheck {
+            // Coordinates refer to the fixed 840 × 720 Simplified Chinese snapshots above.
+            let sidebar = layout == .sidebar
+            try await click(x: sidebar ? 78 : 265, y: sidebar ? 336 : 72)
+            #expect(search.destination == SettingsDestination(section: .privacyData))
+            try capture("-privacy")
+            // Follow the overview's statistics or external AI row back into Data Management.
+            try await click(x: sidebar ? 355 : 110, y: sidebar ? 135 : 358)
+            let feature: OptionalDataFeature = sidebar ? .statistics : .provider
+            #expect(search.destination == feature.destination)
+            try capture("-return")
+            return
+        }
+        if name == "chart" {
+            // Select the largest tile, then switch units with the native picker.
+            try await click(x: 120, y: 165)
             try capture("-selected")
             func picker(in view: NSView) -> NSSegmentedControl? {
                 if let picker = view as? NSSegmentedControl { return picker }

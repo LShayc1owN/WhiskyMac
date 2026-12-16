@@ -6,7 +6,7 @@
 import Foundation
 
 enum SettingsPage: String, CaseIterable, Identifiable {
-    case general, appearance, history, interactions, privacy, shortcuts, about, debug
+    case general, appearance, history, interactions, privacy, dataManagement, shortcuts, about, debug
     var id: String {
         rawValue
     }
@@ -22,6 +22,8 @@ enum SettingsPage: String, CaseIterable, Identifiable {
             localized("Interactions")
         case .privacy:
             localized("Privacy")
+        case .dataManagement:
+            localized("Data Management")
         case .shortcuts:
             localized("Shortcuts")
         case .about:
@@ -45,6 +47,8 @@ enum SettingsPage: String, CaseIterable, Identifiable {
             localized("Choose what clicking or hovering over a clipboard card does.")
         case .privacy:
             localized("Control what is recorded, displayed and fetched online.")
+        case .dataManagement:
+            localized("Manage clipboard statistics, local organization and external AI.")
         case .shortcuts:
             localized("Set up shortcuts for quick access and keyboard navigation.")
         case .about:
@@ -61,6 +65,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .history: "clock"
         case .interactions: "cursorarrow.click"
         case .privacy: "hand.raised.fill"
+        case .dataManagement: "cylinder.split.1x2"
         case .shortcuts: "command"
         case .about: "info.circle"
         }
@@ -72,8 +77,8 @@ enum SettingsSectionID: String, CaseIterable, Identifiable {
     case statusIcons, navigation, colors, cards, filterTags
     case retention, clearHistory
     case filters, normalInteractions, privacyInteractions, pinnedItems
-    case screenSharingProtection, sensitiveAccess, secretRecognition, clipboardStatistics, privacyData, intelligence,
-        network
+    case screenSharingProtection, sensitiveAccess, secretRecognition, privacyData, network
+    case clipboardStatistics, intelligence
     case globalShortcuts, panelShortcuts, vim, resetShortcuts
     case aboutApp, aboutDeveloper, licenses
     case debugging
@@ -87,9 +92,8 @@ enum SettingsSectionID: String, CaseIterable, Identifiable {
         case .statusIcons, .navigation, .colors, .cards, .filterTags: .appearance
         case .retention, .clearHistory: .history
         case .filters, .normalInteractions, .privacyInteractions, .pinnedItems: .interactions
-        case .screenSharingProtection, .sensitiveAccess, .secretRecognition, .clipboardStatistics, .privacyData,
-            .network, .intelligence:
-            .privacy
+        case .screenSharingProtection, .sensitiveAccess, .secretRecognition, .privacyData, .network: .privacy
+        case .clipboardStatistics, .intelligence: .dataManagement
         case .globalShortcuts, .panelShortcuts, .vim, .resetShortcuts: .shortcuts
         case .aboutApp, .aboutDeveloper, .licenses: .about
         }
@@ -132,6 +136,11 @@ enum SettingsSectionID: String, CaseIterable, Identifiable {
 }
 
 extension SettingsPage {
+    /// Links appear after the page's own sections without changing selection or section indices.
+    var linkedSections: [SettingsSectionID] {
+        self == .dataManagement ? [.privacyData] : []
+    }
+
     static func visiblePages(showsDeveloperTools: Bool) -> [SettingsPage] {
         allCases.filter { $0 != .debug || showsDeveloperTools }
     }

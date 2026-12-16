@@ -117,13 +117,11 @@ struct SettingsSearchTests {
         #expect(!hidden.contains { $0.id == "statisticsOtherButton" })
         #expect(
             SettingsPage.privacy.sections(isProtected: false) == [
-                .screenSharingProtection, .sensitiveAccess, .secretRecognition, .clipboardStatistics, .privacyData,
-                .intelligence, .network,
+                .screenSharingProtection, .sensitiveAccess, .secretRecognition, .privacyData, .network,
             ])
         #expect(
             SettingsPage.privacy.sections(isProtected: true) == [
-                .screenSharingProtection, .secretRecognition, .clipboardStatistics, .privacyData, .intelligence,
-                .network,
+                .screenSharingProtection, .secretRecognition, .privacyData, .network,
             ])
         for anchor in ["manualPrivacy", "privacySearch", "privacySources"] {
             #expect(

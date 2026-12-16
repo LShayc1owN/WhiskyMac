@@ -326,6 +326,8 @@
 	<string>Customize all shortcuts and Vim navigation</string>
 	<key>Dark</key>
 	<string>Dark</string>
+	<key>Data Management</key>
+	<string>Data Management</string>
 	<key>Data handling specification</key>
 	<string>Data handling specification</string>
 	<key>Date and time</key>
@@ -644,6 +646,8 @@
 	<string>Make space for what’s next.</string>
 	<key>Make the settings and clipboard cards feel at home.</key>
 	<string>Adjust the settings layout, accent color, and card size.</string>
+	<key>Manage clipboard statistics, local organization and external AI.</key>
+	<string>Manage clipboard statistics, local organization and external AI.</string>
 	<key>Manage privacy protection and automatic detection in Settings.</key>
 	<string>Manage privacy protection and automatic detection in Settings.</string>
 	<key>Manage what stays visible and which clicks are allowed.</key>

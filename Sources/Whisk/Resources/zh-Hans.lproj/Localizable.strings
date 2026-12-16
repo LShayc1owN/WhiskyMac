@@ -326,6 +326,8 @@
 	<string>自定义全部快捷键与 Vim 导航</string>
 	<key>Dark</key>
 	<string>深色</string>
+	<key>Data Management</key>
+	<string>数据管理</string>
 	<key>Data handling specification</key>
 	<string>数据处理说明</string>
 	<key>Date and time</key>
@@ -644,6 +646,8 @@
 	<string>给下一个灵感，留个位置。</string>
 	<key>Make the settings and clipboard cards feel at home.</key>
 	<string>调整导航布局、强调色与卡片大小。</string>
+	<key>Manage clipboard statistics, local organization and external AI.</key>
+	<string>管理剪贴板统计、本机智能整理和外部 AI。</string>
 	<key>Manage privacy protection and automatic detection in Settings.</key>
 	<string>可在设置中管理隐私保护和自动识别。</string>
 	<key>Manage what stays visible and which clicks are allowed.</key>

@@ -326,6 +326,8 @@
 	<string>自訂全部快速鍵與 Vim 導覽</string>
 	<key>Dark</key>
 	<string>深色</string>
+	<key>Data Management</key>
+	<string>資料管理</string>
 	<key>Data handling specification</key>
 	<string>資料處理說明</string>
 	<key>Date and time</key>
@@ -644,6 +646,8 @@
 	<string>給下一個靈感，留個位置。</string>
 	<key>Make the settings and clipboard cards feel at home.</key>
 	<string>自訂設定頁配置、強調顏色與卡片大小。</string>
+	<key>Manage clipboard statistics, local organization and external AI.</key>
+	<string>管理剪貼簿統計、本機智慧整理和外部 AI。</string>
 	<key>Manage privacy protection and automatic detection in Settings.</key>
 	<string>可在設定中管理隱私保護和自動偵測。</string>
 	<key>Manage what stays visible and which clicks are allowed.</key>

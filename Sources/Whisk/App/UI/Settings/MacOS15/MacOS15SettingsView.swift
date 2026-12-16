@@ -282,6 +282,7 @@ struct MacOS15SettingsView: View {
                             .accessibilityIdentifier("settingsSection.\(section.rawValue)")
                             .id(section)
                     }
+                    sectionLinks
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 6)
@@ -450,6 +451,7 @@ struct MacOS15SettingsView: View {
                 .accessibilityIdentifier("settingsSection.\(section.rawValue)")
                 .id(section)
             }
+            sectionLinks
         }
         .padding(.leading, 12)
         .animation(
@@ -462,6 +464,33 @@ struct MacOS15SettingsView: View {
                 .frame(width: 2)
                 .padding(.vertical, 6)
                 .accessibilityHidden(true)
+        }
+    }
+
+    private var sectionLinks: some View {
+        let sidebar = appearance.navigation == .sidebar
+        return ForEach(displayedPage.linkedSections) { target in
+            Button {
+                search.navigate(to: SettingsDestination(section: target))
+            } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "return.right").accessibilityHidden(true)
+                    Text(target.title.localized)
+                }
+                .font(typography.font(size: 12, weight: .medium))
+                .foregroundStyle(accent)
+                .fixedSize(horizontal: !sidebar, vertical: true)
+                .frame(maxWidth: sidebar ? .infinity : nil, alignment: .leading)
+                .padding(.horizontal, sidebar ? 8 : 11)
+                .padding(.vertical, sidebar ? 7 : 8)
+                .contentShape(.rect)
+            }
+            .buttonStyle(MacOS15SettingsHoverButtonStyle(isKeyboardFocused: focusedNavigation == .section(target)))
+            .focused($focusedNavigation, equals: .section(target))
+            .onMoveCommand { moveSection($0, from: target) }
+            .accessibilityLabel("\(target.page.label) › \(target.title.localized)")
+            .accessibilityIdentifier("settingsLink.\(target.rawValue)")
+            .id(target)
         }
     }
 
@@ -541,9 +570,10 @@ struct MacOS15SettingsView: View {
     }
 
     private func moveSection(_ direction: MoveCommandDirection, from section: SettingsSectionID) {
-        guard let next = adjacent(sectionIDs, to: section, direction: direction) else { return }
+        guard let next = adjacent(sectionIDs + displayedPage.linkedSections, to: section, direction: direction)
+        else { return }
         focusedNavigation = .section(next)
-        selectedSection = next
+        if next.page == displayedPage { selectedSection = next }
     }
 
     private func adjacent<Item: Equatable>(_ items: [Item], to current: Item, direction: MoveCommandDirection) -> Item?
@@ -582,7 +612,7 @@ struct MacOS15SettingsView: View {
 
     private var settingsForm: some View {
         Group(sections: sections) { pageSections in
-            if displayedPage == .privacy || displayedPage == .appearance {
+            if displayedPage == .privacy || displayedPage == .dataManagement || displayedPage == .appearance {
                 VStack(alignment: .leading, spacing: 18) {
                     ForEach(pageSections) { section in
                         MacOS15SettingsSurfaceGroup(section: section)
@@ -681,13 +711,17 @@ struct MacOS15SettingsView: View {
             case .screenSharingProtection: screenSharingProtectionSection
             case .sensitiveAccess: sensitiveAccessSection
             case .secretRecognition: secretRecognitionSection
-            case .clipboardStatistics:
-                if let statistics { statisticsSections(statistics) }
             case .privacyData:
                 privacyDataSection
+            case .network: networkSection
+            default: EmptyView()
+            }
+        case .dataManagement:
+            switch selectedSectionID {
+            case .clipboardStatistics:
+                if let statistics { statisticsSections(statistics) }
             case .intelligence:
                 intelligenceSections
-            case .network: networkSection
             default: EmptyView()
             }
         case .shortcuts:

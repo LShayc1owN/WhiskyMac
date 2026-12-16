@@ -326,6 +326,8 @@
 	<string>Personnaliser les raccourcis et Vim</string>
 	<key>Dark</key>
 	<string>Sombre</string>
+	<key>Data Management</key>
+	<string>Gestion des données</string>
 	<key>Data handling specification</key>
 	<string>Spécification du traitement des données</string>
 	<key>Date and time</key>
@@ -644,6 +646,8 @@
 	<string>Faites place à votre prochaine idée.</string>
 	<key>Make the settings and clipboard cards feel at home.</key>
 	<string>Adaptez la navigation, les couleurs et la taille des cartes.</string>
+	<key>Manage clipboard statistics, local organization and external AI.</key>
+	<string>Gérez les statistiques du presse-papiers, l’organisation locale et l’IA externe.</string>
 	<key>Manage privacy protection and automatic detection in Settings.</key>
 	<string>Gérez la protection de la vie privée et la détection automatique dans les réglages.</string>
 	<key>Manage what stays visible and which clicks are allowed.</key>

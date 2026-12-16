@@ -255,6 +255,7 @@ struct MacOS26SettingsView: View {
                 sidebarSection(section)
                     .anchorPreference(key: MacOS26SidebarSectionBounds.self, value: .bounds) { [section: $0] }
             }
+            sectionLinks
         }
         .overlayPreferenceValue(MacOS26SidebarSectionBounds.self) { bounds in
             GeometryReader { geometry in
@@ -411,8 +412,39 @@ struct MacOS26SettingsView: View {
                     .macOS26SettingsKeyboardFocus(isFocused: focusedNavigation == .section(section), cornerRadius: 7)
                     .id(section)
             }
+            sectionLinks
         }
         .fixedSize(horizontal: true, vertical: false)
+    }
+
+    private var sectionLinks: some View {
+        let sidebar = appearance.navigation == .sidebar
+        return ForEach(displayedPage.linkedSections) { target in
+            Button {
+                search.navigate(to: SettingsDestination(section: target))
+            } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "return.right").accessibilityHidden(true)
+                    Text(target.title.localized)
+                }
+                .font(typography.font(size: 12, weight: .medium))
+                .foregroundStyle(accent)
+                .fixedSize(horizontal: !sidebar, vertical: true)
+                .frame(maxWidth: sidebar ? .infinity : nil, alignment: .leading)
+                .padding(.leading, sidebar ? 10 : 11)
+                .padding(.trailing, sidebar ? 0 : 11)
+                .padding(.vertical, sidebar ? 6 : 0)
+                .frame(minHeight: sidebar ? 29 : navigationRowHeight)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .focused($focusedNavigation, equals: .section(target))
+            .onMoveCommand { moveSection($0, from: target) }
+            .accessibilityLabel("\(target.page.label) › \(target.title.localized)")
+            .accessibilityIdentifier("settingsLink.\(target.rawValue)")
+            .macOS26SettingsKeyboardFocus(isFocused: focusedNavigation == .section(target), cornerRadius: 7)
+            .id(target)
+        }
     }
 
     private var detail: some View {
@@ -485,9 +517,10 @@ struct MacOS26SettingsView: View {
     }
 
     private func moveSection(_ direction: MoveCommandDirection, from section: SettingsSectionID) {
-        guard let nextSection = adjacent(sectionIDs, to: section, direction: direction) else { return }
+        guard let nextSection = adjacent(sectionIDs + displayedPage.linkedSections, to: section, direction: direction)
+        else { return }
         focusedNavigation = .section(nextSection)
-        selectedSection = nextSection
+        if nextSection.page == displayedPage { selectedSection = nextSection }
     }
 
     private func adjacent<Item: Equatable>(_ items: [Item], to current: Item, direction: MoveCommandDirection) -> Item?
