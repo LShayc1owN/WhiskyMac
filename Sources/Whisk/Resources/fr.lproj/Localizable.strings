@@ -928,6 +928,8 @@
 	<string>Actions sur l’élément sensible</string>
 	<key>Separate window</key>
 	<string>Fenêtre séparée</string>
+	<key>Set Double-click to Do nothing to run the single-click action immediately.</key>
+	<string>Réglez « Double-clic » sur « Ne rien faire » pour exécuter immédiatement l’action du clic simple.</string>
 	<key>Set up later</key>
 	<string>Configurer plus tard</string>
 	<key>Set up shortcuts for quick access and keyboard navigation.</key>

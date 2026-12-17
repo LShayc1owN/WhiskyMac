@@ -3,19 +3,21 @@
 import SwiftUI
 
 extension InteractionBindings {
-    /// An ordinary copy dismisses the panel. Wait for a second click only
-    /// when it can perform a different action on this card.
-    func cardClicks(on card: CardViewState? = nil) -> AnyGesture<CardAction> {
-        let single = TapGesture().map { singleClick }
+    func waitsForSecondClick(on card: CardViewState? = nil) -> Bool {
+        guard doubleClick != .none else { return false }
+        // An ordinary copy can dismiss the panel immediately when there is
+        // no alternative action available for a double-click.
+        guard singleClick == .copy else { return true }
         let editUnavailable =
             card.map {
                 !$0.transformable && !$0.contentHidden && !$0.isSplitGroup && $0.variantCount == 1
             } ?? false
-        if singleClick == .copy,
-            doubleClick == .none || doubleClick == .copy || (doubleClick == .edit && editUnavailable)
-        {
-            return AnyGesture(single)
-        }
+        return doubleClick != .copy && !(doubleClick == .edit && editUnavailable)
+    }
+
+    func cardClicks(on card: CardViewState? = nil) -> AnyGesture<CardAction> {
+        let single = TapGesture().map { singleClick }
+        guard waitsForSecondClick(on: card) else { return AnyGesture(single) }
         return AnyGesture(
             TapGesture(count: 2).exclusively(before: single).map { value in
                 switch value {

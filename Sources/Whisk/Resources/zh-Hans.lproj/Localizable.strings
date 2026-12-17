@@ -930,6 +930,8 @@
 	<string>敏感拷贝操作</string>
 	<key>Separate window</key>
 	<string>单窗口</string>
+	<key>Set Double-click to Do nothing to run the single-click action immediately.</key>
+	<string>将「连按两次」设为「不执行操作」后，点按会立即执行，无需等待第二次点击。</string>
 	<key>Set up later</key>
 	<string>稍后设置</string>
 	<key>Set up shortcuts for quick access and keyboard navigation.</key>

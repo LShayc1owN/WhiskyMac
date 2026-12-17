@@ -30229,6 +30229,53 @@
           }
         }
       }
+    },
+    "Set Double-click to Do nothing to run the single-click action immediately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stelle „Doppelklick“ auf „Nichts tun“, damit ein einfacher Klick die Aktion sofort ausführt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Double-click to Do nothing to run the single-click action immediately."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglez « Double-clic » sur « Ne rien faire » pour exécuter immédiatement l’action du clic simple."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imposta «Doppio clic» su «Non fare nulla» per eseguire subito l’azione del clic singolo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ダブルクリック」を「何もしない」に設定すると、シングルクリックの操作がすぐに実行されます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将「连按两次」设为「不执行操作」后，点按会立即执行，无需等待第二次点击。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將「按兩下」設為「不執行操作」後，按一下就會立即執行，無須等待第二次點按。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -928,6 +928,8 @@
 	<string>機密項目の操作</string>
 	<key>Separate window</key>
 	<string>別ウインドウ</string>
+	<key>Set Double-click to Do nothing to run the single-click action immediately.</key>
+	<string>「ダブルクリック」を「何もしない」に設定すると、シングルクリックの操作がすぐに実行されます。</string>
 	<key>Set up later</key>
 	<string>あとで設定</string>
 	<key>Set up shortcuts for quick access and keyboard navigation.</key>

@@ -930,6 +930,8 @@
 	<string>敏感內容操作</string>
 	<key>Separate window</key>
 	<string>獨立視窗</string>
+	<key>Set Double-click to Do nothing to run the single-click action immediately.</key>
+	<string>將「按兩下」設為「不執行操作」後，按一下就會立即執行，無須等待第二次點按。</string>
 	<key>Set up later</key>
 	<string>稍後設定</string>
 	<key>Set up shortcuts for quick access and keyboard navigation.</key>

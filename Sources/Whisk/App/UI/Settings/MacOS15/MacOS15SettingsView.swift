@@ -1068,6 +1068,9 @@ struct MacOS15SettingsView: View {
                 localized("Double click"), key: \.doubleClick, bindings: bindings, privacyMode: privacyMode
             )
             .macOS15SettingsSearchAnchor(privacyMode ? "private.double" : "normal.double")
+            Text(localized("Set Double-click to Do nothing to run the single-click action immediately."))
+                .font(typography.font(.caption))
+                .foregroundStyle(.secondary)
             interactionPicker(localized("Right click"), key: \.rightClick, bindings: bindings, privacyMode: privacyMode)
                 .macOS15SettingsSearchAnchor(privacyMode ? "private.right" : "normal.right")
             Text(localized("Hover preview")).font(typography.font(.caption)).foregroundStyle(.secondary)

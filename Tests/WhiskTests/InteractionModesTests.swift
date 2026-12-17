@@ -10,6 +10,20 @@ import Testing
 
 @MainActor
 @Suite struct InteractionModes {
+    @Test func waits_for_a_second_click_only_when_a_double_click_can_change_the_action() throws {
+        let item = anItem(.text("Synthetic card"))
+        let card = try #require(HistoryPresenter().present(items: [item], query: "", now: item.copiedAt).cards.first)
+        for action in CardAction.allCases {
+            let bindings = InteractionBindings(singleClick: action, doubleClick: .none)
+            #expect(!bindings.waitsForSecondClick(on: card))
+            #expect(!bindings.waitsForSecondClick())
+        }
+        #expect(InteractionBindings(singleClick: .preview, doubleClick: .paste).waitsForSecondClick(on: card))
+        #expect(InteractionBindings(singleClick: .none, doubleClick: .menu).waitsForSecondClick())
+        #expect(!InteractionBindings(singleClick: .copy, doubleClick: .copy).waitsForSecondClick(on: card))
+        #expect(InteractionBindings(singleClick: .copy, doubleClick: .edit).waitsForSecondClick(on: card))
+    }
+
     @Test func legacy_settings_migrate_once_and_modes_remain_independent() throws {
         let sandbox = try IsolatedDefaults()
         let old = InteractionBindings(
