@@ -1114,6 +1114,8 @@
 	<string>敏感內容操作</string>
 	<key>Separate window</key>
 	<string>獨立視窗</string>
+	<key>Set Double-click to Do nothing to run the single-click action immediately.</key>
+	<string>將「按兩下」設為「不執行操作」後，按一下就會立即執行，無須等待第二次點按。</string>
 	<key>Set up later</key>
 	<string>稍後設定</string>
 	<key>Set up shortcuts for quick access and keyboard navigation.</key>
@@ -1482,8 +1484,6 @@
 	<string>歡迎</string>
 	<key>Welcome Guide</key>
 	<string>歡迎指南</string>
-	<key>When Double click is set to No action, a single click runs immediately without waiting for the double-click interval.</key>
-	<string>When Double click is set to No action, a single click runs immediately without waiting for the double-click interval.</string>
 	<key>Where are settings and my pinned items?</key>
 	<string>在哪裡開啟設定和固定項目？</string>
 	<key>Whisk is the upstream project for WhiskyMac.</key>

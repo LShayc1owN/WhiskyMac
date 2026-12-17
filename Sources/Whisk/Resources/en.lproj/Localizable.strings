@@ -1114,6 +1114,8 @@
 	<string>Sensitive item actions</string>
 	<key>Separate window</key>
 	<string>Separate window</string>
+	<key>Set Double-click to Do nothing to run the single-click action immediately.</key>
+	<string>Set Double-click to Do nothing to run the single-click action immediately.</string>
 	<key>Set up later</key>
 	<string>Set up later</string>
 	<key>Set up shortcuts for quick access and keyboard navigation.</key>
@@ -1482,8 +1484,6 @@
 	<string>Welcome</string>
 	<key>Welcome Guide</key>
 	<string>Welcome Guide</string>
-	<key>When Double click is set to No action, a single click runs immediately without waiting for the double-click interval.</key>
-	<string>When Double click is set to No action, a single click runs immediately without waiting for the double-click interval.</string>
 	<key>Where are settings and my pinned items?</key>
 	<string>Where are settings and my pinned items?</string>
 	<key>Whisk is the upstream project for WhiskyMac.</key>

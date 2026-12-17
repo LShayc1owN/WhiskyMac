@@ -495,6 +495,9 @@ extension MacOS26SettingsView {
                 localized("Double click"), key: \.doubleClick, bindings: bindings, privacyMode: privacyMode
             )
             .macOS26SettingsSearchAnchor(privacyMode ? "private.double" : "normal.double")
+            Text(localized("Set Double-click to Do nothing to run the single-click action immediately."))
+                .font(typography.font(.caption))
+                .foregroundStyle(.secondary)
             interactionPicker(localized("Right click"), key: \.rightClick, bindings: bindings, privacyMode: privacyMode)
                 .macOS26SettingsSearchAnchor(privacyMode ? "private.right" : "normal.right")
             Text(localized("Hover preview")).font(typography.font(.caption)).foregroundStyle(.secondary)
@@ -531,18 +534,10 @@ extension MacOS26SettingsView {
                     localized(
                         "Click to copy or paste. When you turn on privacy protection, use the card menu to show the full card or hover to see a small area. Protection triggered by detection keeps cards hidden."
                     ))
-                Text(
-                    localized(
-                        "When Double click is set to No action, a single click runs immediately without waiting for the double-click interval."
-                    ))
             } else {
                 Text(localized("Select or hover over a card to show Copy, Paste, and Actions on its right."))
                 Text(localized("Pasting needs Accessibility permission. Without it, use Command-V after copying."))
                 Text(localized("Pause over a card to preview it without clicking."))
-                Text(
-                    localized(
-                        "When Double click is set to No action, a single click runs immediately without waiting for the double-click interval."
-                    ))
             }
         }
     }
