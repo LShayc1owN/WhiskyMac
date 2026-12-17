@@ -37727,7 +37727,54 @@
           }
         }
       }
+    },
+    "When Double click is set to No action, a single click runs immediately without waiting for the double-click interval.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Double click is set to No action, a single click runs immediately without waiting for the double-click interval."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Double click is set to No action, a single click runs immediately without waiting for the double-click interval."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Double click is set to No action, a single click runs immediately without waiting for the double-click interval."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Double click is set to No action, a single click runs immediately without waiting for the double-click interval."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Double click is set to No action, a single click runs immediately without waiting for the double-click interval."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Double click is set to No action, a single click runs immediately without waiting for the double-click interval."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Double click is set to No action, a single click runs immediately without waiting for the double-click interval."
+          }
+        }
+      }
     }
-},
+  },
   "version": "1.0"
 }

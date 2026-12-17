@@ -10,6 +10,13 @@ import Testing
 
 @MainActor
 @Suite struct InteractionModes {
+    @Test func no_double_click_action_is_an_immediate_single_click_configuration() {
+        let immediate = InteractionBindings(singleClick: .paste, doubleClick: .none)
+        let delayed = InteractionBindings(singleClick: .paste, doubleClick: .preview)
+        #expect(immediate.usesImmediateSingleClick)
+        #expect(!delayed.usesImmediateSingleClick)
+    }
+
     @Test func legacy_settings_migrate_once_and_modes_remain_independent() throws {
         let sandbox = try IsolatedDefaults()
         let old = InteractionBindings(

@@ -1482,6 +1482,8 @@
 	<string>Willkommen</string>
 	<key>Welcome Guide</key>
 	<string>Willkommensanleitung</string>
+	<key>When Double click is set to No action, a single click runs immediately without waiting for the double-click interval.</key>
+	<string>When Double click is set to No action, a single click runs immediately without waiting for the double-click interval.</string>
 	<key>Where are settings and my pinned items?</key>
 	<string>Wo sind Einstellungen und angeheftete Einträge?</string>
 	<key>Whisk is the upstream project for WhiskyMac.</key>

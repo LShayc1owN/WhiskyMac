@@ -3,6 +3,8 @@
 import SwiftUI
 
 extension InteractionBindings {
+    var usesImmediateSingleClick: Bool { doubleClick == .none }
+
     /// An ordinary copy dismisses the panel. Wait for a second click only
     /// when it can perform a different action on this card.
     func cardClicks(on card: CardViewState? = nil) -> AnyGesture<CardAction> {
@@ -11,8 +13,9 @@ extension InteractionBindings {
             card.map {
                 !$0.transformable && !$0.contentHidden && !$0.isSplitGroup && $0.variantCount == 1
             } ?? false
-        if singleClick == .copy,
-            doubleClick == .none || doubleClick == .copy || (doubleClick == .edit && editUnavailable)
+        if usesImmediateSingleClick
+            || (singleClick == .copy
+                && (doubleClick == .copy || (doubleClick == .edit && editUnavailable)))
         {
             return AnyGesture(single)
         }
